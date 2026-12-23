@@ -82,3 +82,5 @@ footer{font-size:13px}
 #pad{width:100%;border:1px dashed #7993b3;background:#f8fbff;touch-action:none;cursor:crosshair;margin-bottom:10px}
 #signature{margin:auto;padding:22px}
 #sign{background:#1d446c;color:white}
+#parts a{display:block;color:#19655a;margin:12px}
+dialog button{margin-bottom:6px}

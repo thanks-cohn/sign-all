@@ -218,6 +218,56 @@ def exercise(p):
     assert not p.evaluate('localStorage.length')
     p.click('#cancel')
     print('Signing and refusal checks passed')
+    p.click('#pages')
+    p.click('#turn')
+    expect(p.locator('footer')).to_contain_text('plain PDF')
+    load('10.pdf')
+    upload('#image')
+    p.click('#pages')
+    expect(p.locator('footer')).to_contain_text('pending marks')
+    with save('before.pdf') as doc: assert doc[0].get_images()
+    def pages(op,value=None):
+        p.click('#pages')
+        if value:
+            p.once('dialog',lambda d:d.accept(value) if d.type=='prompt' else d.accept())
+        if op=='merge':
+            with p.expect_file_chooser() as fc:p.click('#merge')
+            fc.value.set_files(fixtures/'1.pdf')
+        else:p.click('#'+op)
+        expect(p.locator('#name')).to_contain_text('Unsaved')
+    def order(doc,ids):
+        assert len(doc)==len(ids)
+        for i,num in enumerate(ids):
+            assert doc[i].get_text().strip()=='Sample page '+str(num)
+    pages('turn')
+    with save('turned.pdf') as doc:
+        order(doc,range(1,11))
+        assert doc[0].rotation==90 and doc[0].get_images()
+    pages('move','3')
+    with save('moved.pdf') as doc:
+        order(doc,[2,3,1,*range(4,11)])
+        assert doc[2].get_images() and not doc[0].get_images()
+    pages('remove','yes')
+    with save('removed.pdf') as doc:
+        order(doc,[3,1,*range(4,11)])
+        assert doc[1].get_images()
+    pages('extract','1-3')
+    with save('extracted.pdf') as doc:
+        order(doc,[3,1,4])
+        assert doc[1].get_images()
+    pages('merge')
+    with save('merged.pdf') as doc:
+        order(doc,[3,1,4,1])
+        assert doc[1].get_images() and not doc[3].get_images()
+    p.click('#pages')
+    p.click('#split')
+    for i,ids in enumerate([[3],[1,4,1]]):
+        with p.expect_download() as dl:p.locator('#parts a').nth(i).click()
+        with fitz.open(dl.value.path()) as doc:
+            order(doc,ids)
+            if i:assert doc[0].get_images()
+    p.locator('#organize form button').click()
+    print('Page tools passed')
 
 with sync_playwright() as pw,tempfile.TemporaryDirectory() as profile:
     hashes=lambda:[hashlib.sha256(p.read_bytes()).digest() for p in sorted(fixtures.glob('*.pdf'))]

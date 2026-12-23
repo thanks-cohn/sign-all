@@ -106,8 +106,8 @@ function thumbnails(session) {
   }
 }
 
-async function openFile(file,internal=false) {
-  if(!internal && (busy || (current?.marks.length && !confirm('Discard unsaved edits?'))))return
+async function openFile(file,internal=false,dirty=false) {
+  if(!internal && (busy || ((current?.dirty || current?.marks.length) && !confirm('Discard unsaved edits?'))))return
   if (!file) return
   const ticket = ++generation
   ++searchId
@@ -123,7 +123,7 @@ async function openFile(file,internal=false) {
     task = getDocument({data:bytes.slice(),useWasm:false,isEvalSupported:false,stopAtErrors:true,
       cMapUrl:local('cmaps/'),standardFontDataUrl:local('standard_fonts/'),wasmUrl:local('decoders/'),
       useWorkerFetch:true,enableXfa:false})
-    const session = pending = {task,name:file.name,bytes}
+    const session = pending = {dirty,task,name:file.name,bytes}
     session.doc = await task.promise
     if(ticket!==generation) {task.destroy();return}
     if(session.doc.numPages>500) throw Error('500 page limit')
@@ -214,7 +214,7 @@ action('cancel',s=>{s.undo=[];s.marks=[];drawMarks(s)})
 window.addEventListener('keydown',e=>{
   if(e.key==='Escape' && current){current.selected=null;drawMarks(current)}
 })
-window.onbeforeunload=e=>{if(current?.marks.length){e.preventDefault();e.returnValue=true}}
+window.onbeforeunload=e=>{if((current?.dirty || current?.marks.length)){e.preventDefault();e.returnValue=true}}
 
 async function transaction(s,produce,download){
   busy=true
@@ -226,7 +226,7 @@ async function transaction(s,produce,download){
   try{
     const bytes=await produce()
     const file=new File([bytes],s.name,{type:'application/pdf'})
-    if(!await openFile(file,true))return
+    if(!await openFile(file,true,!download))return
     if(download){
       const a=document.createElement('a')
       a.href=URL.createObjectURL(file)
@@ -247,3 +247,48 @@ $('#import').onclick=()=>{
   $('#signature').close()
   $('#picture').click()
 }
+
+import {change} from './pages.js'
+const organizer=$('#organize')
+action('pages',s=>{
+  if(s.marks.length)throw Error('Save a copy or cancel pending marks before using Pages.')
+  $('#pageInfo').textContent='Page '+s.number+' of '+s.doc.numPages+' · Plain PDFs only. Choose Save a copy after changing pages. Extract replaces the working view.'
+  organizer.showModal()
+})
+organizer.onclose=()=>{
+  for(const a of $('#parts').children)URL.revokeObjectURL(a.href)
+  $('#parts').replaceChildren()
+}
+for(const op of ['turn','remove','move','extract']){
+  action(op,s=>{
+    const value=op==='move'?prompt('Destination page'):op==='extract'?prompt('Pages to keep, e.g. 2-4'):true
+    if(!value || (op==='remove' && !confirm('Remove page '+s.number+' from the working copy?')))return
+    organizer.close()
+    return transaction(s,()=>change(s,op,value),false)
+  })
+}
+action('merge',()=>$('#second').click())
+$('#second').onchange=e=>{
+  const other=e.target.files[0]
+  e.target.value=''
+  if(!other)return
+  organizer.close()
+  transaction(current,()=>change(current,'merge',other),false).catch(e=>status(e.message))
+}
+action('split',async s=>{
+  busy=true
+  $('#split').disabled=true
+  try{
+    const parts=await change(s,'split')
+    if(!organizer.open || current!==s)return
+    parts.forEach((part,i)=>{
+      const a=document.createElement('a')
+      a.href=URL.createObjectURL(new Blob([part],{type:'application/pdf'}))
+      a.download='Sign-All-part-'+(i+1)+'.pdf'
+      a.textContent='Download part '+(i+1)
+      $('#parts').append(a)
+    })
+  }catch(error){organizer.close();throw error}
+  finally{busy=false}
+})
+organizer.addEventListener('close',()=>$('#split').disabled=false)

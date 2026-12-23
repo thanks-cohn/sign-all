@@ -39,7 +39,7 @@ export function remember(s){
 export function drawMarks(s){
   const sheet=$('.sheet')
   sheet.querySelectorAll('.mark,.drawing').forEach(el=>el.remove())
-  $('#name').textContent=(s.marks.length?'● Unsaved · ':'')+s.name
+  $('#name').textContent=(s.dirty||s.marks.length?'● Unsaved · ':'')+s.name
   $('#undo').disabled=!s.undo.length
   $('#delete').disabled=!s.marks.includes(s.selected)
   for(const m of s.marks){

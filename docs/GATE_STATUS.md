@@ -70,3 +70,6 @@ Gate 2 PASS at 22d2543 [CI](https://github.com/thanks-cohn/sign-all/actions/runs
 925ff3b follow-up [CI](https://github.com/thanks-cohn/sign-all/actions/runs/51457065424) toolbar locator matched Chrome profile Sign in instead of Sign-All and navigation assertion failed. No app execution. Narrow to hyphenated extension name and scan extra positions. Prior 22d2543 installed result retained.
 
 Gate 3 PASS at 89fcac0 [CI](https://github.com/thanks-cohn/sign-all/actions/runs/51457307049), one installed suite and 12 transforms passed, artifact 17713254580. A qualified foundation. All edit and sign checks passed offline. Owner tests pending.
+
+## Gate 4 — native requested
+0.4.0 4804424/2438918 bytes SHA256 ba8d34e7987401644c95330b1fbf853733fc39fb10a0f40ecfb47b49495acd91. python build.py and test.py --component passed, including all prior checks and independent rotate, move, delete, extract, append, both split downloads, marked page identity, pending and form refusals. Last good 89fcac0.
