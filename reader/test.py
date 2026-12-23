@@ -23,6 +23,7 @@ def toolbar(original):
         click(1280-offset,65)
         ImageGrab.grab().save('/tmp/menu.png')
         data=subprocess.check_output(['tesseract','/tmp/menu.png','stdout','tsv'],text=True)
+        print('menu',offset,' '.join(r['text'] for r in csv.DictReader(io.StringIO(data),delimiter='\t'))[:150])
         for row in csv.DictReader(io.StringIO(data),delimiter='\t'):
             if 'sign' in row['text'].lower() and int(row['top'])>80:
                 click(int(row['left'])+5,int(row['top'])+5)
@@ -52,6 +53,10 @@ def exercise(p):
     p.locator('.textLayer span').first.click(click_count=3)
     assert 'Sample' in p.evaluate('getSelection().toString()')
     p.keyboard.press('Control+c')
+    p.keyboard.press('Control+f')
+    expect(p.locator('#query')).to_be_focused()
+    p.keyboard.press('Control+v')
+    expect(p.locator('#query')).to_have_value('Sample page 1')
     p.fill('#query','page 87')
     p.click('#find')
     check(87)
@@ -83,7 +88,9 @@ with sync_playwright() as pw,tempfile.TemporaryDirectory() as profile:
     if not component: args+=['--disable-extensions-except='+str(root),'--load-extension='+str(root)]
     ctx=pw.chromium.launch_persistent_context(profile,executable_path='/usr/bin/chromium' if component else os.getenv("CHROME_PATH"),channel=None if component or os.getenv("CHROME_PATH") else "chromium",headless=component,offline=True,no_viewport=True,args=args,timeout=12000)
     issues=[]
-    ctx.on('pageerror',lambda e:issues.append(str(e)))
+    ctx.on('weberror',lambda e:issues.append(str(e.error)))
+    ctx.on('console',lambda m:issues.append(m.text[:150]) if m.type=='error' or any(token in m.text for token in ['fake worker','WebAssembly','Content Security Policy']) else None)
+    ctx.on('request',lambda r:issues.append(r.url) if '.wasm' in r.url else None)
     ctx.on('console',lambda m:print(m.type,m.text[:240]) if m.type in ['error','warning'] else None)
     ctx.on('request',lambda r:issues.append(r.url) if r.url.startswith(('http:','https:')) and not r.url.startswith('https://fixture.invalid/') else None)
     original=ctx.pages[0]

@@ -5,16 +5,16 @@ This ledger is the live GitHub handoff for [CODEX_BUILD_REQUEST.md](../CODEX_BUI
 | Gate | Scope | Status | Verified source commit | CI / installed ZIP / checksum |
 | --- | --- | --- | --- | --- |
 | 0 | Preflight / source and architecture | PASS | 6341642 | — |
-| 1 | Open and read | IN PROGRESS | — | — |
+| 1 | Open and read | PASS | 8d7d9c6 | [artifact](https://github.com/thanks-cohn/sign-all/actions/runs/51455830695/artifacts/17713008792) |
 | 2 | Edit | NOT STARTED | — | — |
 | 3 | Sign (A foundation) | NOT STARTED | — | — |
 | 4 | Page tools | NOT STARTED | — | — |
 | 5 | Forms | NOT STARTED | — | — |
 | 6 | Integrated B product candidate | NOT STARTED | — | — |
 
-**Last qualified gate:** None.  
-**Last known-good installed package:** None yet.  
-**Next:** Gate 1.
+**Last qualified gate:** 1.  
+**Last known-good installed package:** 8d7d9c6, see table.  
+**Next:** Gate 2.
 
 Use PASS only for completed required gate checks; use IN PROGRESS, FAILED, BLOCKED or NOT TESTED as appropriate. A local-only success must be explicitly distinguished from remote CI and installed-extension evidence. Gate 0 has no package; for Gates 1–6 retain distinct artifact run references and hashes without overwriting prior passing packages. Report any push, artifact-upload or CI limitation honestly.
 
@@ -49,3 +49,6 @@ reader/ python fixtures.py && python build.py && python test.py --component: one
 ec832a4 [CI 51455469119](https://github.com/thanks-cohn/sign-all/actions/runs/51455469119) setup failed, native test and upload skipped. Split setup for diagnosis. No runtime changes.
 
 a54fb82 [CI 51455681581](https://github.com/thanks-cohn/sign-all/actions/runs/51455681581) npm audit, lint and Python dependencies passed. Playwright browser install exited 1 before test. Switch to Chrome for Testing via setup-chrome. Locally git archive HEAD reader LICENSE reproduced identical ZIP and component suite passed again.
+
+## Gate 1 — installed reader
+8d7d9c62ab4a5c3d49209900492d3a99ad2c4a22 [run](https://github.com/thanks-cohn/sign-all/actions/runs/51455830695) PASS, one native suite, no skipped steps. Same v0.1.0 payload as ec832a4, local ZIP hash above. Fresh Xvfb Chrome for Testing, actual toolbar menu, original retained, offline chooser, 1/10/100, thumbnails, search and text selection, zoom, error recovery, six codecs/colors, Greek and real worker. Owner checks pending. Follow-up tightens clipboard and diagnostic assertions with unchanged package.
