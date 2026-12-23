@@ -9,12 +9,12 @@ This ledger is the live GitHub handoff for [CODEX_BUILD_REQUEST.md](../CODEX_BUI
 | 2 | Edit | PASS | 22d2543 | [ZIP](https://github.com/thanks-cohn/sign-all/actions/runs/51456854933/artifacts/17713504668) |
 | 3 | Sign (A foundation) | PASS | 89fcac0 | [ZIP](https://github.com/thanks-cohn/sign-all/actions/runs/51457307049/artifacts/17713254580) |
 | 4 | Page tools | PASS | e03a5f6 | [ZIP](https://github.com/thanks-cohn/sign-all/actions/runs/51457796552/artifacts/17713759991) |
-| 5 | Forms | NOT STARTED | — | — |
+| 5 | Forms | PASS | 28f0b9a | [ZIP](https://github.com/thanks-cohn/sign-all/actions/runs/51458365640/artifacts/17715204646) |
 | 6 | Integrated B product candidate | NOT STARTED | — | — |
 
-**Last qualified gate:** 4.
-**Last known-good installed package:** e03a5f6, see table.
-**Next:** Gate 5.
+**Last qualified gate:** 5.
+**Last known-good installed package:** 28f0b9a, see table.
+**Next:** Gate 6.
 
 Use PASS only for completed required gate checks; use IN PROGRESS, FAILED, BLOCKED or NOT TESTED as appropriate. A local-only success must be explicitly distinguished from remote CI and installed-extension evidence. Gate 0 has no package; for Gates 1–6 retain distinct artifact run references and hashes without overwriting prior passing packages. Report any push, artifact-upload or CI limitation honestly.
 
@@ -78,3 +78,5 @@ Gate 4 PASS at e03a5f6 [CI](https://github.com/thanks-cohn/sign-all/actions/runs
 
 ## Gate 5 — native requested
 0.5.0 4807824/2440268 bytes SHA256 b2b7090c63a1d3e8d11d271eb55e3f4c2a0146438aa3ee77834408c7a1600896. Component suite passed. registration.pdf (ReportLab 4.4.9) independently reopened with all five widget appearances changed, expected values, annotation, editable and resaved text field. xfa.pdf blocked. Prior checkpoint e03a5f6.
+
+Gate 5 PASS at 28f0b9a [CI](https://github.com/thanks-cohn/sign-all/actions/runs/51458365640), one installed suite and 12 transforms passed, artifact 17715204646. Gates 1–4 and all form checks passed, owner manual checks pending.
