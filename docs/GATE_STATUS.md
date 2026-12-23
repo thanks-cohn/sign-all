@@ -6,15 +6,15 @@ This ledger is the live GitHub handoff for [CODEX_BUILD_REQUEST.md](../CODEX_BUI
 | --- | --- | --- | --- | --- |
 | 0 | Preflight / source and architecture | PASS | 6341642 | — |
 | 1 | Open and read | PASS | 8d7d9c6 | [artifact](https://github.com/thanks-cohn/sign-all/actions/runs/51455830695/artifacts/17713008792) |
-| 2 | Edit | NOT STARTED | — | — |
+| 2 | Edit | PASS | 22d2543 | [ZIP](https://github.com/thanks-cohn/sign-all/actions/runs/51456854933/artifacts/17713504668) |
 | 3 | Sign (A foundation) | NOT STARTED | — | — |
 | 4 | Page tools | NOT STARTED | — | — |
 | 5 | Forms | NOT STARTED | — | — |
 | 6 | Integrated B product candidate | NOT STARTED | — | — |
 
-**Last qualified gate:** 1.  
-**Last known-good installed package:** 8d7d9c6, see table.  
-**Next:** Gate 2.
+**Last qualified gate:** 2.
+**Last known-good installed package:** 22d2543, see table.
+**Next:** Gate 3.
 
 Use PASS only for completed required gate checks; use IN PROGRESS, FAILED, BLOCKED or NOT TESTED as appropriate. A local-only success must be explicitly distinguished from remote CI and installed-extension evidence. Gate 0 has no package; for Gates 1–6 retain distinct artifact run references and hashes without overwriting prior passing packages. Report any push, artifact-upload or CI limitation honestly.
 
@@ -61,3 +61,5 @@ cb5ec11 [CI](https://github.com/thanks-cohn/sign-all/actions/runs/51456056382) f
 Same commands plus fields.pdf and mark.png. Fixed triple-click highlight selection after initial failure. One local suite passed including two exports independently reopened with PyMuPDF, green image placement at four rotations with crop offset, field, annotation and text preservation. 0.2.0 local 4795561/2435275 bytes, SHA256 6e92f9e276f11746ea8cbee9099b088962d5efeed43acd502375548e2aca2833.
 
 016dec6 [CI](https://github.com/thanks-cohn/sign-all/actions/runs/51456633630) installed reader passed, upload test raced prior text selection. Wait for mark count increment before drag. Added 12 passing transform units via node geometry.mjs. Last good 9e720b0.
+
+Gate 2 PASS at 22d2543 [CI](https://github.com/thanks-cohn/sign-all/actions/runs/51456854933), one installed suite and 12 transforms passed, artifact 17713504668. Reader regression and both independent reopens passed. Same payload as 016dec6.

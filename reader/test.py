@@ -152,6 +152,12 @@ def exercise(p):
             color=pix.pixel(int(x*pix.width),int(y*pix.height))
             assert color[1]>90 and color[0]<30,(i,color)
         assert len(doc[0].get_images())>=4
+        page=doc[0]
+        for i,im in enumerate(page.get_image_info()[:3]):
+            pixels=page.get_pixmap(clip=fitz.Rect(im['bbox']))
+            colors=zip(*[pixels.samples[j::3] for j in range(3)])
+            if i==0: assert any(r>215 and b<200 for r,g,b in colors)
+            else: assert any(b>r+45 for r,g,b in colors)
     with save('twice.pdf') as doc:
         preserved(doc)
         assert len(doc[0].get_images())>=4
