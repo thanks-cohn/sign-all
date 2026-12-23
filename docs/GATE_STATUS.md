@@ -47,3 +47,5 @@ From c3e3a11. See BASELINE, UPSTREAM and ARCHITECTURE for scope and test plan. I
 reader/ python fixtures.py && python build.py && python test.py --component: one component suite passed, 1/10/100 pages, selection, navigation, search, zoom, malformed recovery, six image pages and Greek. SHA256 2bce2012cbc56da5fd6a359d998853c8c376a3ed4534269b99bd07042ee15550. Local managed Chromium 156 denied unpacked loading; separate Playwright browser download HTTP 403. Native qualification pending CI. Do not advance.
 
 ec832a4 [CI 51455469119](https://github.com/thanks-cohn/sign-all/actions/runs/51455469119) setup failed, native test and upload skipped. Split setup for diagnosis. No runtime changes.
+
+a54fb82 [CI 51455681581](https://github.com/thanks-cohn/sign-all/actions/runs/51455681581) npm audit, lint and Python dependencies passed. Playwright browser install exited 1 before test. Switch to Chrome for Testing via setup-chrome. Locally git archive HEAD reader LICENSE reproduced identical ZIP and component suite passed again.

@@ -1,7 +1,7 @@
 """Native test by default. --component is diagnostic only."""
 from playwright.sync_api import sync_playwright,expect
 from pathlib import Path
-import tempfile,sys,json,mimetypes,time,hashlib
+import os,tempfile,sys,json,mimetypes,time,hashlib
 root=Path('../build/sign-all').resolve()
 fixtures=Path('/tmp/sign-all-tests')
 component='--component' in sys.argv
@@ -81,7 +81,7 @@ with sync_playwright() as pw,tempfile.TemporaryDirectory() as profile:
     before=hashes()
     args=['--window-position=0,0','--window-size=1280,850','--host-resolver-rules=MAP * ~NOTFOUND']
     if not component: args+=['--disable-extensions-except='+str(root),'--load-extension='+str(root)]
-    ctx=pw.chromium.launch_persistent_context(profile,executable_path='/usr/bin/chromium' if component else None,channel=None if component else 'chromium',headless=component,offline=True,no_viewport=True,args=args,timeout=12000)
+    ctx=pw.chromium.launch_persistent_context(profile,executable_path='/usr/bin/chromium' if component else os.getenv("CHROME_PATH"),channel=None if component or os.getenv("CHROME_PATH") else "chromium",headless=component,offline=True,no_viewport=True,args=args,timeout=12000)
     issues=[]
     ctx.on('pageerror',lambda e:issues.append(str(e)))
     ctx.on('console',lambda m:print(m.type,m.text[:240]) if m.type in ['error','warning'] else None)
