@@ -6,3 +6,4 @@
 | TextLayer, find | Selectable text and next matching text run | selection, copy keystroke, page 87, Greek |
 | index.html, app.css | Keyboard controls and local About | owner checklist pending |
 | marks.js and document.js | Text as image, PNG/JPEG, translucent highlight, ink, drag/resize, undo/delete/cancel, export and reload | fields.pdf two saves, independent pixels, editable field and annotation retention |
+| sign.js, marks.js | Draw, type, upload, initials, local date, rotate in 90° steps. One optional remembered PNG. | visual.pdf, signed.pdf, unsigned.pdf, locked.pdf, five pages and profile deletion |

@@ -171,7 +171,7 @@ for(const mode of ['fit','width','plus','minus'])
   $('#'+mode).onclick = ()=>current && show(current,current.number,
     mode==='plus'?current.scale*1.2:mode==='minus'?Math.max(.1,current.scale/1.2):mode)
 window.onkeydown = e=>{
-  if($('dialog').open) return
+  if($('dialog[open]')) return
   if(e.ctrlKey && e.key==='f'){e.preventDefault();$('#query').focus()}
   if(e.target.tagName!=='INPUT' && ['ArrowLeft','ArrowRight'].includes(e.key))
     $(e.key==='ArrowLeft'?'#prev':'#next').click()
@@ -187,14 +187,18 @@ function action(id,run){
   }
 }
 action('text',s=>add(s,label(prompt('Text overlay')),'Text'))
-action('image',()=>$('#picture').click())
+let importing=false, persist=false
+action('image',()=>{importing=false;persist=false;$('#picture').click()})
 $('#picture').onchange=async e=>{
   const file=e.target.files[0],ticket=generation
   e.target.value=''
   if(!file)return
   try{
     const c=await picture(file)
-    if(ticket===generation && !busy)add(current,c,'Image')
+    if(ticket===generation && !busy){
+      add(current,c,importing?'Signature':'Image')
+      if(importing && persist)localStorage.setItem('sign-all.signature',c.toDataURL())
+    }
   }catch(e){if(ticket===generation)status(e.message)}
 }
 $('#highlight').onmousedown=e=>e.preventDefault()
@@ -234,3 +238,12 @@ async function transaction(s,produce,download){
   }finally{document.body.inert=false;busy=false}
 }
 action('save',s=>transaction(s,()=>serialize(s),true))
+import {sign,rotate} from './sign.js'
+action('sign',sign)
+action('rotateMark',rotate)
+$('#import').onclick=()=>{
+  importing=true
+  persist=$('#remember').checked
+  $('#signature').close()
+  $('#picture').click()
+}

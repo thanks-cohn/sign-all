@@ -162,6 +162,61 @@ def exercise(p):
         preserved(doc)
         assert len(doc[0].get_images())>=4
     print('Edit round trip passed')
+    load('signed.pdf')
+    expect(p.locator('#edit')).to_be_hidden()
+    p.set_input_files('#file',fixtures/'locked.pdf')
+    expect(p.locator('footer')).to_contain_text('Cannot open')
+    expect(p.locator('#edit')).to_be_hidden()
+    load('unsigned.pdf')
+    expect(p.locator('#edit')).to_be_visible()
+    load('fields.pdf')
+    p.click('#sign')
+    pad=p.locator('#pad').bounding_box()
+    drag(pad['x']+30,pad['y']+25,150,46)
+    p.click('#drawn')
+    expect(p.locator('.selected')).to_be_visible()
+    assert not p.evaluate('localStorage.length')
+    p.click('#delete')
+    p.click('#undo')
+    for n,button in enumerate(['typed','import','initials','date'],2):
+        p.click('#next')
+        check(n)
+        p.click('#sign')
+        if n==3: upload('#import')
+        elif n==5:p.click('#date')
+        else:type_mark('#'+button)
+        expect(p.locator('.selected')).to_be_visible()
+        if n==3:
+            p.click('#rotateMark')
+            p.wait_for_function("document.querySelector('.selected').offsetHeight>document.querySelector('.selected').offsetWidth")
+            m=p.locator('.selected').bounding_box()
+            drag(m['x']+4,m['y']+4,28,12)
+            h=p.locator('.selected i').bounding_box()
+            drag(h['x']+6,h['y']+6,10,6)
+    with save('visual.pdf') as doc:
+        preserved(doc)
+        for i in range(5):
+            page=doc[i]
+            assert len(page.get_images())==1
+            box=fitz.Rect(page.get_image_info()[0]['bbox'])*page.rotation_matrix
+            assert page.rect.contains(box)
+            if i==2:assert box.height>box.width and box.x0+box.width/2>page.rect.width/2
+            pixels=page.get_pixmap(clip=box)
+            assert min(pixels.samples)<150
+    assert not p.evaluate('localStorage.length')
+    p.click('#sign')
+    p.check('#remember')
+    type_mark('#typed')
+    p.click('#cancel')
+    p.click('#sign')
+    p.click('#reuse')
+    expect(p.locator('.selected')).to_be_visible()
+    p.click('#sign')
+    p.click('#forget')
+    p.locator('#signature form button').click()
+    assert not p.evaluate('localStorage.length')
+    p.click('#cancel')
+    print('Signing and refusal checks passed')
 
 with sync_playwright() as pw,tempfile.TemporaryDirectory() as profile:
     hashes=lambda:[hashlib.sha256(p.read_bytes()).digest() for p in sorted(fixtures.glob('*.pdf'))]

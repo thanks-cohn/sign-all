@@ -63,3 +63,6 @@ Same commands plus fields.pdf and mark.png. Fixed triple-click highlight selecti
 016dec6 [CI](https://github.com/thanks-cohn/sign-all/actions/runs/51456633630) installed reader passed, upload test raced prior text selection. Wait for mark count increment before drag. Added 12 passing transform units via node geometry.mjs. Last good 9e720b0.
 
 Gate 2 PASS at 22d2543 [CI](https://github.com/thanks-cohn/sign-all/actions/runs/51456854933), one installed suite and 12 transforms passed, artifact 17713504668. Reader regression and both independent reopens passed. Same payload as 016dec6.
+
+## Gate 3 — installed checks requested
+0.3.0 4799683/2437054 bytes SHA256 76ccea27e5282db0efa541c7821c85039671a04790c3b27e8620854d68388e1d. Same local suite passed, including five signature/date appearance pages, rotation, deletion and persistence. Added test-only pyHanko 0.31.0. pdfsig on synthetic signed.pdf reported valid signature, unknown self-signed issuer. Actual signed and password-protected inputs refused, unsigned field distinguished. Last good 22d2543.

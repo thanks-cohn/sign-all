@@ -87,3 +87,32 @@ with fitz.open(root/'10.pdf') as doc:
     p.add_text_annot((20,340),'Keep this')
     doc.save(root/'fields.pdf')
     doc.save(root/'locked.pdf',encryption=fitz.PDF_ENCRYPT_AES_256,user_pw='synthetic',owner_pw='test-only')
+
+# Ephemeral test-only identity. No keys saved to disk.
+from datetime import datetime, timedelta, timezone
+from cryptography import x509
+from cryptography.hazmat.primitives import hashes,serialization
+from cryptography.hazmat.primitives.asymmetric import rsa
+from asn1crypto import keys, x509 as asn_x509
+from pyhanko.sign import signers,fields
+from pyhanko.pdf_utils.incremental_writer import IncrementalPdfFileWriter
+from pyhanko_certvalidator.registry import SimpleCertificateStore
+key=rsa.generate_private_key(public_exponent=65537,key_size=2048)
+name=x509.Name([x509.NameAttribute(x509.NameOID.COMMON_NAME,'Synthetic fixture')])
+now=datetime.now(timezone.utc)
+cert=(x509.CertificateBuilder().subject_name(name).issuer_name(name)
+      .public_key(key.public_key()).serial_number(42)
+      .not_valid_before(now-timedelta(days=1)).not_valid_after(now+timedelta(days=1))
+      .sign(key,hashes.SHA256()))
+der=serialization.Encoding.DER
+signer=signers.SimpleSigner(asn_x509.Certificate.load(cert.public_bytes(der)),
+    keys.PrivateKeyInfo.load(key.private_bytes(der,serialization.PrivateFormat.PKCS8,serialization.NoEncryption())),
+    SimpleCertificateStore())
+writer=IncrementalPdfFileWriter(BytesIO((root/'1.pdf').read_bytes()))
+fields.append_signature_field(writer,fields.SigFieldSpec('Certificate'))
+unsigned=BytesIO()
+writer.write(unsigned)
+(root/'unsigned.pdf').write_bytes(unsigned.getvalue())
+signed=signers.sign_pdf(IncrementalPdfFileWriter(BytesIO(unsigned.getvalue())),
+    signers.PdfSignatureMetadata(field_name='Certificate'),signer=signer)
+(root/'signed.pdf').write_bytes(signed.getvalue())
