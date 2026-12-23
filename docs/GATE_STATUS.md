@@ -8,13 +8,13 @@ This ledger is the live GitHub handoff for [CODEX_BUILD_REQUEST.md](../CODEX_BUI
 | 1 | Open and read | PASS | 8d7d9c6 | [artifact](https://github.com/thanks-cohn/sign-all/actions/runs/51455830695/artifacts/17713008792) |
 | 2 | Edit | PASS | 22d2543 | [ZIP](https://github.com/thanks-cohn/sign-all/actions/runs/51456854933/artifacts/17713504668) |
 | 3 | Sign (A foundation) | PASS | 89fcac0 | [ZIP](https://github.com/thanks-cohn/sign-all/actions/runs/51457307049/artifacts/17713254580) |
-| 4 | Page tools | NOT STARTED | — | — |
+| 4 | Page tools | PASS | e03a5f6 | [ZIP](https://github.com/thanks-cohn/sign-all/actions/runs/51457796552/artifacts/17713759991) |
 | 5 | Forms | NOT STARTED | — | — |
 | 6 | Integrated B product candidate | NOT STARTED | — | — |
 
-**Last qualified gate:** 3.
-**Last known-good installed package:** 89fcac0, see table.
-**Next:** Gate 4.
+**Last qualified gate:** 4.
+**Last known-good installed package:** e03a5f6, see table.
+**Next:** Gate 5.
 
 Use PASS only for completed required gate checks; use IN PROGRESS, FAILED, BLOCKED or NOT TESTED as appropriate. A local-only success must be explicitly distinguished from remote CI and installed-extension evidence. Gate 0 has no package; for Gates 1–6 retain distinct artifact run references and hashes without overwriting prior passing packages. Report any push, artifact-upload or CI limitation honestly.
 
@@ -73,3 +73,5 @@ Gate 3 PASS at 89fcac0 [CI](https://github.com/thanks-cohn/sign-all/actions/runs
 
 ## Gate 4 — native requested
 0.4.0 4804424/2438918 bytes SHA256 ba8d34e7987401644c95330b1fbf853733fc39fb10a0f40ecfb47b49495acd91. python build.py and test.py --component passed, including all prior checks and independent rotate, move, delete, extract, append, both split downloads, marked page identity, pending and form refusals. Last good 89fcac0.
+
+Gate 4 PASS at e03a5f6 [CI](https://github.com/thanks-cohn/sign-all/actions/runs/51457796552), one installed suite and 12 transforms passed, artifact 17713759991. All page outputs independently opened and Gates 1–3 regressed.
