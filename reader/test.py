@@ -95,8 +95,10 @@ def exercise(p):
         p.mouse.up()
         p.wait_for_timeout(80)
     def upload(button):
+        previous=p.locator('.mark').count()
         with p.expect_file_chooser() as fc:p.click(button)
         fc.value.set_files(fixtures/'mark.png')
+        expect(p.locator('.mark')).to_have_count(previous+1)
         expect(p.locator('.selected')).to_be_visible()
     def type_mark(button):
         p.once('dialog',lambda dialog:dialog.accept('Example'))

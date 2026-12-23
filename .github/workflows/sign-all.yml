@@ -36,6 +36,7 @@ jobs:
           sha256sum ../build/*.zip > ../build/SHA256SUMS
           python build.py
           sha256sum -c ../build/SHA256SUMS
+          node geometry.mjs
       - run: |
           export CHROME_PATH="${{ steps.chrome.outputs.chrome-path }}"
           set -o pipefail

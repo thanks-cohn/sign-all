@@ -59,3 +59,5 @@ cb5ec11 [CI](https://github.com/thanks-cohn/sign-all/actions/runs/51456056382) f
 
 ## Gate 2 — local suite passed, native pending
 Same commands plus fields.pdf and mark.png. Fixed triple-click highlight selection after initial failure. One local suite passed including two exports independently reopened with PyMuPDF, green image placement at four rotations with crop offset, field, annotation and text preservation. 0.2.0 local 4795561/2435275 bytes, SHA256 6e92f9e276f11746ea8cbee9099b088962d5efeed43acd502375548e2aca2833.
+
+016dec6 [CI](https://github.com/thanks-cohn/sign-all/actions/runs/51456633630) installed reader passed, upload test raced prior text selection. Wait for mark count increment before drag. Added 12 passing transform units via node geometry.mjs. Last good 9e720b0.
