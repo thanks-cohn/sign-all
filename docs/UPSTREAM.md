@@ -9,3 +9,5 @@ Gate 2 adds pdf-lib 1.17.1 ESM bundle (MIT, includes standard-fonts 1.0.0 and up
 Gate 4 adapts src/lib/pdf/processors/{merge,split,rotate,organize}.ts copyPages/addPage, range selection and rotation arithmetic. No worker pool, encryption bypass, or blanket annotation copying. Primary runtime dependencies unchanged.
 
 Gate 5 adapts src/lib/pdf/processors/form-filler.ts setText, check/uncheck, select and appearance updates. No flatten option. ReportLab fixtures are test-only.
+
+v0.6.0 payload e48b3aa, 213 files. API, worker, decoder, CMap and font sizes unchanged from Gate 1. Writer 523417/205670 bytes, additional licenses 4964/2954, app plus root notices 81476/30430 (raw/deflated). Writer SHA256 72c052d97b4d5d9fa6cdbdcb7ad709f03d4ddb1122390cb3afeba4d88651d969. No other npm packages shipped. JS decoder outputs SHA256 jbig2 70150223396487e1ccfef7eac61fc780074ad7fcc9e843b702a8a3bc23107494, openjpeg 2855f1590e7fd7abbbf204cd13a5c09d30c92fe2c9313fb72b64aa763fe8b4f3. Root LICENSE covers the combined adaptation. Supply matching branch source at the artifact commit when conveying binaries.

@@ -10,11 +10,11 @@ This ledger is the live GitHub handoff for [CODEX_BUILD_REQUEST.md](../CODEX_BUI
 | 3 | Sign (A foundation) | PASS | 89fcac0 | [ZIP](https://github.com/thanks-cohn/sign-all/actions/runs/51457307049/artifacts/17713254580) |
 | 4 | Page tools | PASS | e03a5f6 | [ZIP](https://github.com/thanks-cohn/sign-all/actions/runs/51457796552/artifacts/17713759991) |
 | 5 | Forms | PASS | 28f0b9a | [ZIP](https://github.com/thanks-cohn/sign-all/actions/runs/51458365640/artifacts/17715204646) |
-| 6 | Integrated B product candidate | NOT STARTED | — | — |
+| 6 | Integrated B product candidate | PASS | e48b3aa | [ZIP](https://github.com/thanks-cohn/sign-all/actions/runs/51459023564/artifacts/17715387904) |
 
-**Last qualified gate:** 5.
-**Last known-good installed package:** 28f0b9a, see table.
-**Next:** Gate 6.
+**Last qualified gate:** 6.
+**Last known-good installed package:** e48b3aa, see table.
+**Next:** Owner manual checklist. No release.
 
 Use PASS only for completed required gate checks; use IN PROGRESS, FAILED, BLOCKED or NOT TESTED as appropriate. A local-only success must be explicitly distinguished from remote CI and installed-extension evidence. Gate 0 has no package; for Gates 1–6 retain distinct artifact run references and hashes without overwriting prior passing packages. Report any push, artifact-upload or CI limitation honestly.
 
@@ -83,3 +83,6 @@ Gate 5 PASS at 28f0b9a [CI](https://github.com/thanks-cohn/sign-all/actions/runs
 
 ## Gate 6 — integrated CI requested
 0.6.0, 4809560/2441094 bytes, local SHA256 a68c46969962f5a4a39f86ca504caa922df8bb4233f0a9ceffb6a9d61a9c0851. python build.py, node geometry.mjs and python test.py --component passed, 10/10 end-to-end cycles. See TESTING and BASELINE for metrics and six upstream failures. Last qualified 28f0b9a.
+
+## Gate 6 PASS — B PRODUCT CANDIDATE
+e48b3aa4cd0f5cf97d5f9318c88b4aacc2ca1b5e [installed CI](https://github.com/thanks-cohn/sign-all/actions/runs/51459023564) [artifact](https://github.com/thanks-cohn/sign-all/actions/runs/51459023564/artifacts/17715387904). All workflow steps passed. Inner ZIP checksum matches clean local archive above. One integrated installed suite, 12 coordinate cases and 10/10 signing cycles. No skipped extension checks. Upstream-only failures documented separately. Manual owner checks pending. No release.

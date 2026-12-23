@@ -1,3 +1,25 @@
+# Sign-All for Chrome
+
+This branch adapts PDFCraft and SignPDF into a local, offline Manifest V3 editor. Use **reader/** for the extension. The original PDFCraft project documentation follows below for reference.
+
+1. Choose the latest passing build from [the gate ledger](docs/GATE_STATUS.md). Unzip the Actions download, then extract **Sign-All-foundation-unpacked.zip** to a permanent folder. Compare the inner ZIP with SHA256SUMS before installing.
+2. In `chrome://extensions`, enable Developer mode and select **Load unpacked**. Choose the folder containing manifest.json. Open Sign-All from Extensions. The original tab stays open.
+3. Choose a disposable PDF. Use the arrows, thumbnails or page number to navigate. Select text before highlighting. Drag new marks to position them and drag the lower right corner to resize. Signatures are visual only. Remembering a signature is optional and profile-wide.
+4. **Save a copy** writes a new browser download and commits pending marks. Verify Downloads before closing. Save or cancel marks before using Pages or Forms. Apply form values before saving. Split provides two download links.
+
+For a local build, use Node 24 and Python 3.12 from this checkout.
+
+```sh
+cd reader
+npm ci --omit=optional --ignore-scripts
+python build.py
+node geometry.mjs
+```
+
+The build writes the ZIP and extracted extension to `build/` at repository root. See [testing](docs/TESTING.md), [known limits](docs/KNOWN_ISSUES.md), [provenance](docs/UPSTREAM.md) and the [owner checklist](FIRST_EXTENSION_TEST_CHECKLIST.md). Modified work under AGPL-3.0. Preserve the corresponding source and notices.
+
+---
+
 # PDFCraft
 
 <div align="center">
