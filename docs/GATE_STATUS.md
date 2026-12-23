@@ -80,3 +80,6 @@ Gate 4 PASS at e03a5f6 [CI](https://github.com/thanks-cohn/sign-all/actions/runs
 0.5.0 4807824/2440268 bytes SHA256 b2b7090c63a1d3e8d11d271eb55e3f4c2a0146438aa3ee77834408c7a1600896. Component suite passed. registration.pdf (ReportLab 4.4.9) independently reopened with all five widget appearances changed, expected values, annotation, editable and resaved text field. xfa.pdf blocked. Prior checkpoint e03a5f6.
 
 Gate 5 PASS at 28f0b9a [CI](https://github.com/thanks-cohn/sign-all/actions/runs/51458365640), one installed suite and 12 transforms passed, artifact 17715204646. Gates 1–4 and all form checks passed, owner manual checks pending.
+
+## Gate 6 — integrated CI requested
+0.6.0, 4809560/2441094 bytes, local SHA256 a68c46969962f5a4a39f86ca504caa922df8bb4233f0a9ceffb6a9d61a9c0851. python build.py, node geometry.mjs and python test.py --component passed, 10/10 end-to-end cycles. See TESTING and BASELINE for metrics and six upstream failures. Last qualified 28f0b9a.

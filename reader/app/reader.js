@@ -1,6 +1,6 @@
 import {getDocument, GlobalWorkerOptions, TextLayer} from './pdf.min.mjs'
 const local = path => new URL(path, import.meta.url).href
-GlobalWorkerOptions.workerSrc = local('pdf.worker.min.mjs')
+GlobalWorkerOptions.workerSrc = local('worker.js')
 const $ = s => document.querySelector(s)
 const stage = $('section'), rail = $('aside')
 const status = message => $('footer').textContent = message
@@ -70,6 +70,7 @@ async function show(session, number, mode, hit) {
     $('#forms').hidden=!session.hasForm
     $('#edit').hidden=!session.safe
     drawMarks(session)
+    if(session.incomplete)return status('Image decoding incomplete • Editing disabled')
     status('Page '+number+' • '+(session.safe?'Offline':'Read only • '+session.reason))
     return true
   } catch (error) {
@@ -108,7 +109,7 @@ function thumbnails(session) {
 }
 
 async function openFile(file,internal=false,dirty=false) {
-  if(!internal && (busy || ((current?.dirty || current?.marks.length) && !confirm('Discard unsaved edits?'))))return
+  if(!internal && (busy || $('dialog[open]') || ((current?.dirty || current?.marks.length) && !confirm('Discard unsaved edits?'))))return
   if (!file) return
   const ticket = ++generation
   ++searchId
@@ -125,6 +126,20 @@ async function openFile(file,internal=false,dirty=false) {
       cMapUrl:local('cmaps/'),standardFontDataUrl:local('standard_fonts/'),wasmUrl:local('decoders/'),
       useWorkerFetch:true,enableXfa:false})
     const session = pending = {dirty,task,name:file.name,bytes}
+    task.promise.catch(()=>{})
+    // PDF.js 6.5.438 exposes the owned PDFWorker on the loading task.
+    // Refuse a fallback to main-thread parsing.
+    await task._worker.promise
+    if(!(task._worker.port instanceof Worker))throw Error('PDF worker unavailable')
+    task._worker.port.addEventListener('message',event=>{
+      if(!event.data?.incompleteImage)return
+      session.incomplete=true
+      session.safe=false
+      if(current===session){
+        $('#edit').hidden=true
+        status('Image decoding incomplete • Editing disabled')
+      }
+    })
     session.doc = await task.promise
     if(ticket!==generation) {task.destroy();return}
     if(session.doc.numPages>500) throw Error('500 page limit')
@@ -133,7 +148,7 @@ async function openFile(file,internal=false,dirty=false) {
       if(await session.doc.getPermissions())throw Error('Restricted PDF')
       const pdf=await writable(bytes)
       session.hasForm=pdf.catalog.has(key('AcroForm'))
-      session.safe=true
+      session.safe=!session.incomplete
     }catch(error){session.reason=error.message}
     if(ticket!==generation){task.destroy();return}
     return await show(session,1,'fit')
@@ -173,7 +188,7 @@ for(const mode of ['fit','width','plus','minus'])
   $('#'+mode).onclick = ()=>current && show(current,current.number,
     mode==='plus'?current.scale*1.2:mode==='minus'?Math.max(.1,current.scale/1.2):mode)
 window.onkeydown = e=>{
-  if($('dialog[open]')) return
+  if(busy || $('dialog[open]')) return
   if(e.ctrlKey && e.key==='f'){e.preventDefault();$('#query').focus()}
   if(e.target.tagName!=='INPUT' && ['ArrowLeft','ArrowRight'].includes(e.key))
     $(e.key==='ArrowLeft'?'#prev':'#next').click()
@@ -227,8 +242,9 @@ async function transaction(s,produce,download){
   status('Preparing copy…')
   try{
     const bytes=await produce()
+    if(!s.safe)throw Error('Incomplete document. Export refused.')
     const file=new File([bytes],s.name,{type:'application/pdf'})
-    if(!await openFile(file,true,!download))return
+    if(!await openFile(file,true,!download) || !current.safe)return
     if(download){
       const a=document.createElement('a')
       a.href=URL.createObjectURL(file)

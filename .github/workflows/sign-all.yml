@@ -40,13 +40,14 @@ jobs:
       - run: |
           export CHROME_PATH="${{ steps.chrome.outputs.chrome-path }}"
           set -o pipefail
-          xvfb-run -a -s "-screen 0 1280x900x24" python -u test.py 2>&1 | tee /tmp/result || {
+          xvfb-run -a -s "-screen 0 1920x1080x24" python -u test.py 2>&1 | tee /tmp/result || {
             echo "::error::$(tail -c 3000 /tmp/result | tr '\n' ' ')"
             exit 1
           }
+          echo "::notice::$(grep -E 'zoom probe|10 cycles|long tasks' /tmp/result | tr '\n' ' ') $(cat ../build/SHA256SUMS)"
       - uses: actions/upload-artifact@v6
         with:
-          name: Sign-All-gate-05-forms-${{ github.sha }}
+          name: Sign-All-gate-06-candidate-${{ github.sha }}
           retention-days: 60
           path: |
             build/Sign-All-foundation-unpacked.zip

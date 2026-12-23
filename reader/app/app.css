@@ -88,3 +88,13 @@ dialog button{margin-bottom:6px}
 #controls input:not([type=checkbox]),#controls select,#controls textarea{display:block;width:100%;font:inherit;padding:7px}
 #controls input[type=checkbox]{margin-left:15px}
 #fields{margin:auto;width:min(92vw,460px);max-height:85vh}
+button:disabled{opacity:.5;cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid #2c83cd;outline-offset:1px}
+#name{white-space:nowrap}
+#edit{max-height:28vh;overflow:auto}
+@media(max-width:900px),(max-height:600px){
+  header,nav,footer{padding:5px 8px;gap:4px}
+  nav button,nav input,#edit button{padding:4px 6px;font-size:13px}
+  header strong{font-size:16px;margin-right:2px}
+  #query{width:100px}
+}

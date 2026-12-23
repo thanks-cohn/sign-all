@@ -135,3 +135,10 @@ with fitz.open(root/'registration.pdf') as doc:
     ref=int(doc.xref_get_key(doc.pdf_catalog(),'AcroForm')[1].split()[0])
     doc.xref_set_key(ref,'XFA','(synthetic)')
     doc.save(root/'xfa.pdf')
+
+with fitz.open(root/'codecs.pdf') as doc:
+    doc.select([2])
+    ref=doc[0].get_images()[0][0]
+    doc.update_stream(ref,b'not a valid jpeg2000 stream',compress=False)
+    doc.xref_set_key(ref,'Filter','/JPXDecode')
+    doc.save(root/'bad-image.pdf')

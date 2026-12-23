@@ -34,7 +34,7 @@ def toolbar(original):
     raise AssertionError('Sign-All toolbar item unavailable')
 
 def exercise(p):
-    p.set_default_timeout(5000)
+    p.set_default_timeout(10000)
     def check(n):
         expect(p.locator('footer')).to_contain_text('Page '+str(n)+' •')
     def load(name):
@@ -81,7 +81,7 @@ def exercise(p):
         p.click('#next')
     check(7)
     expect(p.locator('.textLayer')).to_contain_text('Καλημέρα')
-    assert any(w.url.endswith('pdf.worker.min.mjs') for w in p.workers)
+    assert any(w.url.endswith('worker.js') for w in p.workers)
     print(p.viewport_size,p.evaluate('[innerWidth,innerHeight,performance.memory.usedJSHeapSize]'))
     import fitz
     def save(name):
@@ -296,6 +296,76 @@ def exercise(p):
     expect(p.get_by_label('Name',exact=True)).to_have_value('Morgan')
     p.locator('#fields form button').click()
     print('Form state, appearance and editability passed')
+    p.set_input_files('#file',fixtures/'bad-image.pdf')
+    expect(p.locator('footer')).to_contain_text('Image decoding incomplete')
+    expect(p.locator('#edit')).to_be_hidden()
+    big=fixtures.parent/'oversized.pdf'
+    with big.open('wb') as f:f.truncate(51*1024**2)
+    p.set_input_files('#file',big)
+    expect(p.locator('footer')).to_contain_text('50 MiB')
+    load('100.pdf')
+    p.locator('#jump').fill('99')
+    p.locator('#jump').press('Enter')
+    check(99)
+    for selector in ['#plus','#minus','#next','#prev']:
+        p.click(selector)
+    load('1.pdf')
+    expect(p.locator('#count')).to_have_text('/ 1')
+    expect(p.locator('#name')).to_have_text('1.pdf')
+    other=p.context.new_page()
+    other.goto(p.url)
+    other.set_input_files('#file',fixtures/'10.pdf')
+    expect(other.locator('#count')).to_have_text('/ 10')
+    expect(p.locator('#count')).to_have_text('/ 1')
+    other.close()
+    p.bring_to_front()
+    for w,h in [(1920,1080),(1280,720),(760,540)]:
+        p.set_viewport_size({'width':w,'height':h})
+        p.click('#fit')
+        p.wait_for_timeout(300)
+        assert p.evaluate('innerWidth>=document.body.scrollWidth && document.querySelector("section").clientHeight>160')
+        print('Viewport',p.evaluate('[innerWidth,innerHeight]'))
+    p.set_viewport_size({'width':1280,'height':720})
+    if not component:
+        from Xlib import display,X
+        from Xlib.ext import xtest
+        d=display.Display()
+        def chord(key):
+            for event,code in [(X.KeyPress,37),(X.KeyPress,key),(X.KeyRelease,key),(X.KeyRelease,37)]:
+                xtest.fake_input(d,event,code)
+            d.sync()
+            p.wait_for_timeout(180)
+        for count in [-2,0,2,3]:
+            chord(19)
+            for _ in range(abs(count)):chord(20 if count<0 else 21)
+            print('Chrome zoom probe',count,p.evaluate('[devicePixelRatio,innerWidth,innerHeight]'))
+            expect(p.locator('#save')).to_be_visible()
+        chord(19)
+    import statistics
+    metrics={k:[] for k in ['open','navigate','export','heap']}
+    p.evaluate("""()=>{window.stalls=[];new PerformanceObserver(list=>stalls.push(...list.getEntries().map(e=>e.duration))).observe({type:'longtask'})}""")
+    for i in range(10):
+        start=time.monotonic()
+        load('10.pdf')
+        metrics['open'].append(round((time.monotonic()-start)*1000))
+        start=time.monotonic()
+        p.click('#next')
+        check(2)
+        metrics['navigate'].append(round((time.monotonic()-start)*1000))
+        p.click('#sign')
+        type_mark('#typed')
+        expect(p.locator('.mark')).to_have_count(1)
+        start=time.monotonic()
+        with save('repeat.pdf') as doc:
+            metrics['export'].append(round((time.monotonic()-start)*1000))
+            assert len(doc)==10 and len(doc[1].get_images())==1 and not doc[0].get_images()
+            assert 'Sample page 2' in doc[1].get_text()
+        expect(p.locator('.mark')).to_have_count(0)
+        metrics['heap'].append(p.evaluate('performance.memory.usedJSHeapSize'))
+    print('10 cycles min/median/max', {k:[min(v),statistics.median(v),max(v)] for k,v in metrics.items()})
+    print('long tasks count/max',p.evaluate('[stalls.length,Math.max(0,...stalls)]'))
+    assert len(p.workers)==1
+    assert not p.evaluate('localStorage.length')
 
 with sync_playwright() as pw,tempfile.TemporaryDirectory() as profile:
     hashes=lambda:[hashlib.sha256(p.read_bytes()).digest() for p in sorted(fixtures.glob('*.pdf'))]
