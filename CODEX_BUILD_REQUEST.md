@@ -5,13 +5,14 @@
 **Immutable upstream reference:** `pdfcraft-baseline`, commit `702960e7ad162ca3d4297356245106c49391eb9a`  
 **Starting merged adaptation branch:** commit `25edb5a48f8a1c3bd8f0aa650367d81fe18b46b4`  
 **Actual upstream:** https://github.com/PDFCraftTool/pdfcraft  
+**Secondary signing reference (read-only):** `signpdf-baseline` (to be imported), [Bros-AI/SignPDF](https://github.com/Bros-AI/SignPDF) pinned at `80dd00895ffb3e894d10fb5faaeae726e3d48825` (MIT).  
 **Review exemplar:** https://github.com/thanks-cohn/paintx/blob/paintx-foundation/CODEX_REQUEST.md
 
 ## 0. Operating instruction and scope
 
 **This file is a proposal for a future Codex execution; its creation does not start Codex.** When Codex is explicitly invoked, carry out the implementation in one comprehensive run, advancing through the evidence gates below without stopping after a plan. If required acceptance tests cannot be run or pass, report a provisional build, not a success claim. Do not modify or merge `main`, change `pdfcraft-baseline`, publish to the Chrome Web Store, add payments or ship releases without owner authorization.
 
-**Do not rewrite the existing PDF editor from scratch.** Preserve and extract proven upstream PDF rendering, document editing, form, signing, import/export and tool implementations. Adapt the smallest viable subset first, then progressively enable safely working tools. Minimize new state systems, dependencies and interface redesign. Do not import SignPDF or any unrelated second foundation unless license and technical due diligence demonstrates it is necessary.
+**Do not rewrite the existing PDF editor from scratch.** Preserve and extract proven upstream PDF rendering, document editing, form, signing, import/export and tool implementations. Adapt the smallest viable subset first, then progressively enable safely working tools. Minimize new state systems, dependencies and interface redesign. Inspect the pinned SignPDF reference for proven visual-signature interaction and export techniques; reuse narrowly scoped, audited MIT code only where it improves or fills a demonstrated gap in PDFCraft. Do not merge the entire application or introduce a parallel editor. Preserve its notices, document each reused path and preserve the applicable AGPL obligations for the combined work.
 
 **Order of priority:** PDF/user-document integrity > lawful distribution and source access > offline, self-contained functionality > genuine installed-extension operation > understandable interface > breadth of tools > cosmetic polish.
 
@@ -22,6 +23,14 @@
 3. The upstream `extension/` is a **website-link launcher**, not an offline PDF engine. Its `extension/background.js` opens `https://pdfcraft.devtoolcafe.com/en`; its popup opens website links. The existing `pdfcraft-extension.zip` cannot count as the target product. Build a separate genuinely local extension output from the application's actual usable code.
 4. PDFCraft currently includes PDF.js, `pdf-lib`, `tesseract.js`, `zgapdfsigner`, frontend PDF editing modules and numerous tests. **Inspect code before claiming particular capabilities or security properties.** Do not call a plain drawn image a cryptographic digital signature.
 5. The PaintX request succeeded as a method because it demanded **an immutable baseline, clean reproducible builds, a narrow MV3 checkpoint before redesign, real browser-origin/input/output tests, pinned artifacts and honest blocked/failed evidence**. Reuse that discipline, not image-editor-specific architecture.
+
+### Secondary reference: SignPDF
+
+Use the unmodified `signpdf-baseline` branch if present; verify it points to upstream commit `80dd00895ffb3e894d10fb5faaeae726e3d48825`. If the branch has not yet been imported, inspect that exact upstream revision if accessible and record the missing reference honestly. Do not modify the reference branch.
+
+SignPDF is a small HTML/CSS/JavaScript application with no build step, using PDF.js, Fabric.js and pdf-lib. Its upstream README describes drawn/imported signatures, initials, page-aware drag/resize/rotation, PDF-point coordinates and export by embedding overlay images rather than rasterizing entire pages. These are upstream claims, not passed tests. Prioritize inspecting `script.js` and `index.html` for the signature workflow and document-space coordinates, and `stamp.js` only if an authorized-use stamp tool is later in scope. Confirm in source and test real PDFs before adopting code. Its CDN dependencies must be bundled locally under the target MV3 CSP; omit optional IP-address lookup, external support/share links, and all network calls from the offline signing workflow. Do not automatically import saved signatures or personally identifying stamp data. Require explicit user consent for persistent signature storage and provide a clear deletion control. Do not create another organization's seal or represent visual marks as verified digital signatures.
+
+Compare PDFCraft's existing signing implementation with SignPDF against the same synthetic PDF fixtures; choose the smallest correct implementation, keep a single application state/editor/export architecture, and record the decision in `docs/UPSTREAM.md` and `docs/FEATURE_MAP.md`. Keep both upstream license notices and audit transitive libraries. MIT code does not change PDFCraft's AGPL status.
 
 ## 1. Qualification gates — separate auditable commits
 
