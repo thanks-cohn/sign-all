@@ -1,0 +1,1 @@
+Work only on sign-all-extension. Keep baselines and main untouched. Follow CODEX_BUILD_REQUEST.md in order, synthetic data only. Use reader/ for the extension. Run npm ci --omit=optional --ignore-scripts there and python fixtures.py. Never ship the site launcher.

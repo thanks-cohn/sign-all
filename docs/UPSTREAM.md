@@ -1,0 +1,3 @@
+Sign-All modifications under root AGPL-3.0. Starting tree c3e3a1174f3cbc6526f18877b61e8fd378c20d1a.
+PDFCraftTool/pdfcraft pdfcraft-baseline 702960e7ad162ca3d4297356245106c49391eb9a (AGPL): adapt src/lib/pdf/loader.ts worker setup and later processors/merge.ts copyPages. Exclude SignPDFTool.tsx's signature-protection.ts (ignoreEncryption and flatten), conflicting .js loader vs scripts/sync-pdfjs-workers.js .mjs, website launcher and legacy 2.x alias.
+Bros-AI/SignPDF signpdf-baseline 80dd00895ffb3e894d10fb5faaeae726e3d48825 (MIT): adapt index.html, styles.css and script.js single-page zoom model. Drop CDN 3.11.174 (CVE-2024-4367), Fabric, IP and persistent signature handling. Page height inversion fails for rotated crop boxes. Use viewport inverse instead.
