@@ -7,14 +7,14 @@ This ledger is the live GitHub handoff for [CODEX_BUILD_REQUEST.md](../CODEX_BUI
 | 0 | Preflight / source and architecture | PASS | 6341642 | — |
 | 1 | Open and read | PASS | 8d7d9c6 | [artifact](https://github.com/thanks-cohn/sign-all/actions/runs/51455830695/artifacts/17713008792) |
 | 2 | Edit | PASS | 22d2543 | [ZIP](https://github.com/thanks-cohn/sign-all/actions/runs/51456854933/artifacts/17713504668) |
-| 3 | Sign (A foundation) | NOT STARTED | — | — |
+| 3 | Sign (A foundation) | PASS | 89fcac0 | [ZIP](https://github.com/thanks-cohn/sign-all/actions/runs/51457307049/artifacts/17713254580) |
 | 4 | Page tools | NOT STARTED | — | — |
 | 5 | Forms | NOT STARTED | — | — |
 | 6 | Integrated B product candidate | NOT STARTED | — | — |
 
-**Last qualified gate:** 2.
-**Last known-good installed package:** 22d2543, see table.
-**Next:** Gate 3.
+**Last qualified gate:** 3.
+**Last known-good installed package:** 89fcac0, see table.
+**Next:** Gate 4.
 
 Use PASS only for completed required gate checks; use IN PROGRESS, FAILED, BLOCKED or NOT TESTED as appropriate. A local-only success must be explicitly distinguished from remote CI and installed-extension evidence. Gate 0 has no package; for Gates 1–6 retain distinct artifact run references and hashes without overwriting prior passing packages. Report any push, artifact-upload or CI limitation honestly.
 
@@ -66,3 +66,7 @@ Gate 2 PASS at 22d2543 [CI](https://github.com/thanks-cohn/sign-all/actions/runs
 
 ## Gate 3 — installed checks requested
 0.3.0 4799683/2437054 bytes SHA256 76ccea27e5282db0efa541c7821c85039671a04790c3b27e8620854d68388e1d. Same local suite passed, including five signature/date appearance pages, rotation, deletion and persistence. Added test-only pyHanko 0.31.0. pdfsig on synthetic signed.pdf reported valid signature, unknown self-signed issuer. Actual signed and password-protected inputs refused, unsigned field distinguished. Last good 22d2543.
+
+925ff3b follow-up [CI](https://github.com/thanks-cohn/sign-all/actions/runs/51457065424) toolbar locator matched Chrome profile Sign in instead of Sign-All and navigation assertion failed. No app execution. Narrow to hyphenated extension name and scan extra positions. Prior 22d2543 installed result retained.
+
+Gate 3 PASS at 89fcac0 [CI](https://github.com/thanks-cohn/sign-all/actions/runs/51457307049), one installed suite and 12 transforms passed, artifact 17713254580. A qualified foundation. All edit and sign checks passed offline. Owner tests pending.

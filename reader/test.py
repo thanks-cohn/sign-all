@@ -18,7 +18,8 @@ def toolbar(original):
         d.sync()
         original.wait_for_timeout(600)
     original.wait_for_timeout(2500)
-    for offset in [115,95,136,75,156,175,55,198]:
+    assert any(w.url.endswith('/launch.js') for w in original.context.service_workers)
+    for offset in [115,156,95,136,175,198,105,125,145,165,185,215]:
         for event in [X.KeyPress,X.KeyRelease]: xtest.fake_input(d,event,9)
         d.sync()
         original.wait_for_timeout(150)
@@ -27,7 +28,7 @@ def toolbar(original):
         data=subprocess.check_output(['tesseract','/tmp/menu.png','stdout','--psm','11','tsv'],text=True)
         print('menu',offset,' '.join(r['text'] for r in csv.DictReader(io.StringIO(data),delimiter='\t'))[:150])
         for row in csv.DictReader(io.StringIO(data),delimiter='\t'):
-            if 'sign' in row['text'].lower() and int(row['top'])>80:
+            if 'sign-' in row['text'].lower() and int(row['top'])>80:
                 click(int(row['left'])+685,int(row['top'])+5)
                 return
     raise AssertionError('Sign-All toolbar item unavailable')
