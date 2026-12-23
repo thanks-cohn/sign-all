@@ -1,0 +1,42 @@
+# Sign-All — Gate status and last known good builds
+
+This ledger is the live GitHub handoff for [CODEX_BUILD_REQUEST.md](../CODEX_BUILD_REQUEST.md). Initialize from the current actual branch head. **This is a preparation record only; no Codex implementation or gate qualification has started.** Do not mark a gate passed without the required evidence. Each gate must have its own source commit and immediate push to `origin/sign-all-extension`, with per-gate artifact/CI details when available. Continue to the next gate without waiting for the owner when the gate passes. Do not modify the reference branches or main.
+
+| Gate | Scope | Status | Verified source commit | CI / installed ZIP / checksum |
+| --- | --- | --- | --- | --- |
+| 0 | Preflight / source and architecture | NOT STARTED | — | — |
+| 1 | Open and read | NOT STARTED | — | — |
+| 2 | Edit | NOT STARTED | — | — |
+| 3 | Sign (A foundation) | NOT STARTED | — | — |
+| 4 | Page tools | NOT STARTED | — | — |
+| 5 | Forms | NOT STARTED | — | — |
+| 6 | Integrated B product candidate | NOT STARTED | — | — |
+
+**Last qualified gate:** None.  
+**Last known-good installed package:** None yet.  
+**Next:** Gate 0.
+
+Use PASS only for completed required gate checks; use IN PROGRESS, FAILED, BLOCKED or NOT TESTED as appropriate. A local-only success must be explicitly distinguished from remote CI and installed-extension evidence. Gate 0 has no package; for Gates 1–6 retain distinct artifact run references and hashes without overwriting prior passing packages. Report any push, artifact-upload or CI limitation honestly.
+
+## Gate history
+
+Append an entry for each gate attempt and every requalification. Keep earlier failures and historical results intact; update the table to reflect latest verified status. A gate's qualification commit cannot contain its own future SHA: record the source commit used for the build and verification; a follow-up evidence commit (if needed) may add the actual CI URL/hash without relabeling the built SHA. Push it promptly too. No release or tag is required.
+
+Template:
+
+### Gate <number> — <scope>
+
+- Status / date:
+- Previous qualified gate and source commit:
+- Source commit tested and remote push confirmed:
+- Exact tests, fixtures, browser and environment:
+- Counts: passed / failed / skipped / blocked / not run:
+- Baseline vs new issues:
+- ZIP name, size, SHA-256 and direct artifact/run URL:
+- Native toolbar and extracted package evidence:
+- Network/CSP/dependency/codec and performance evidence:
+- Limitations / remaining risks:
+- Next gate or concrete repair:
+- Owner manual checks: not tested until owner reports observations.
+
+If interrupted or blocked, push a safe report/checkpoint to the development branch before stopping when possible, preserving the earlier qualified build. Never label a later gate passed before earlier required gates pass. See [owner test checklist](../FIRST_EXTENSION_TEST_CHECKLIST.md).
