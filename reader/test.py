@@ -268,6 +268,34 @@ def exercise(p):
             if i:assert doc[0].get_images()
     p.locator('#organize form button').click()
     print('Page tools passed')
+    load('xfa.pdf')
+    expect(p.locator('#edit')).to_be_hidden()
+    load('registration.pdf')
+    p.click('#forms')
+    p.get_by_label('Name',exact=True).fill('Morgan')
+    p.get_by_label('Accepted').check()
+    p.get_by_label('Plan').select_option('B')
+    p.get_by_label('City').select_option('Lima')
+    p.click('#applyFields')
+    expect(p.locator('#name')).to_contain_text('Unsaved')
+    with save('filled.pdf') as doc:
+        page=doc[0]
+        assert 'Registration' in page.get_text()
+        widgets=list(page.widgets())
+        assert [w.field_value for w in widgets]==['Morgan','Yes','Off','B','Lima'],[w.field_value for w in widgets]
+        assert all(not w.field_flags&1 for w in widgets)
+        assert next(page.annots()).info['content']=='Preserve'
+        with fitz.open(fixtures/'registration.pdf') as before:
+            for w in widgets:
+                assert page.get_pixmap(clip=w.rect).samples!=before[0].get_pixmap(clip=w.rect).samples,w.field_name
+        widgets[0].field_value='Again'
+        widgets[0].update()
+        with fitz.open(stream=doc.tobytes(),filetype='pdf') as reopened:
+            assert next(reopened[0].widgets()).field_value=='Again'
+    p.click('#forms')
+    expect(p.get_by_label('Name',exact=True)).to_have_value('Morgan')
+    p.locator('#fields form button').click()
+    print('Form state, appearance and editability passed')
 
 with sync_playwright() as pw,tempfile.TemporaryDirectory() as profile:
     hashes=lambda:[hashlib.sha256(p.read_bytes()).digest() for p in sorted(fixtures.glob('*.pdf'))]

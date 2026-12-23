@@ -84,3 +84,7 @@ footer{font-size:13px}
 #sign{background:#1d446c;color:white}
 #parts a{display:block;color:#19655a;margin:12px}
 dialog button{margin-bottom:6px}
+#controls label{display:block;margin:12px 0;overflow-wrap:anywhere}
+#controls input:not([type=checkbox]),#controls select,#controls textarea{display:block;width:100%;font:inherit;padding:7px}
+#controls input[type=checkbox]{margin-left:15px}
+#fields{margin:auto;width:min(92vw,460px);max-height:85vh}

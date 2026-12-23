@@ -116,3 +116,22 @@ writer.write(unsigned)
 signed=signers.sign_pdf(IncrementalPdfFileWriter(BytesIO(unsigned.getvalue())),
     signers.PdfSignatureMetadata(field_name='Certificate'),signer=signer)
 (root/'signed.pdf').write_bytes(signed.getvalue())
+
+from reportlab.pdfgen import canvas
+form=canvas.Canvas(str(root/'common.pdf'),pagesize=(420,600),invariant=1)
+form.drawString(35,550,'Registration')
+fields=form.acroForm
+fields.textfield(name='Name',x=40,y=460,width=180,height=26,value='Taylor')
+fields.checkbox(name='Accepted',x=40,y=400,checked=False)
+for i,v in enumerate(['A','B']):
+    fields.radio(name='Plan',value=v,x=40+i*70,y=340,selected=i==0)
+fields.choice(name='City',x=40,y=260,options=['Oslo','Lima'],value='Oslo',fieldFlags='combo')
+form.save()
+with fitz.open(root/'common.pdf') as doc:
+    p=doc[0]
+    p.add_text_annot((250,350),'Preserve')
+    doc.save(root/'registration.pdf')
+with fitz.open(root/'registration.pdf') as doc:
+    ref=int(doc.xref_get_key(doc.pdf_catalog(),'AcroForm')[1].split()[0])
+    doc.xref_set_key(ref,'XFA','(synthetic)')
+    doc.save(root/'xfa.pdf')

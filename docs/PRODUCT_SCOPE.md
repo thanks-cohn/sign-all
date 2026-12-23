@@ -1,1 +1,1 @@
-Local reader with visual editing, electronic signing and page management and Save a copy for ordinary PDFs. No embedded text replacement, form filling, OCR or cloud. Original documents never written. See CODEX_BUILD_REQUEST.md for full acceptance criteria and exclusions.
+Local reader with visual editing, electronic signing , page management, form filling and Save a copy for ordinary PDFs. No embedded text replacement, OCR or cloud. Original documents never written. See CODEX_BUILD_REQUEST.md for full acceptance criteria and exclusions.

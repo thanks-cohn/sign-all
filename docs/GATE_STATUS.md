@@ -75,3 +75,6 @@ Gate 3 PASS at 89fcac0 [CI](https://github.com/thanks-cohn/sign-all/actions/runs
 0.4.0 4804424/2438918 bytes SHA256 ba8d34e7987401644c95330b1fbf853733fc39fb10a0f40ecfb47b49495acd91. python build.py and test.py --component passed, including all prior checks and independent rotate, move, delete, extract, append, both split downloads, marked page identity, pending and form refusals. Last good 89fcac0.
 
 Gate 4 PASS at e03a5f6 [CI](https://github.com/thanks-cohn/sign-all/actions/runs/51457796552), one installed suite and 12 transforms passed, artifact 17713759991. All page outputs independently opened and Gates 1–3 regressed.
+
+## Gate 5 — native requested
+0.5.0 4807824/2440268 bytes SHA256 b2b7090c63a1d3e8d11d271eb55e3f4c2a0146438aa3ee77834408c7a1600896. Component suite passed. registration.pdf (ReportLab 4.4.9) independently reopened with all five widget appearances changed, expected values, annotation, editable and resaved text field. xfa.pdf blocked. Prior checkpoint e03a5f6.

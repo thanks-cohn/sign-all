@@ -7,3 +7,5 @@ ec832a4 ZIP inventory (raw/deflated bytes, excludes ZIP metadata). PDF.js Apache
 Gate 2 adds pdf-lib 1.17.1 ESM bundle (MIT, includes standard-fonts 1.0.0 and upng 1.0.1 MIT, pako 1.0.11 MIT/Zlib, tslib 1.14.1 0BSD). Included licenses/ in package. npm audit --omit=optional zero. Adapted Bros-AI script.js placement cache and embedPng/drawImage loop in document.js, using PDF.js viewport basis instead of pageHeight subtraction. No flattening or ignoreEncryption.
 
 Gate 4 adapts src/lib/pdf/processors/{merge,split,rotate,organize}.ts copyPages/addPage, range selection and rotation arithmetic. No worker pool, encryption bypass, or blanket annotation copying. Primary runtime dependencies unchanged.
+
+Gate 5 adapts src/lib/pdf/processors/form-filler.ts setText, check/uncheck, select and appearance updates. No flatten option. ReportLab fixtures are test-only.

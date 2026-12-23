@@ -67,6 +67,7 @@ async function show(session, number, mode, hit) {
       if(span) { span.dataset.hit = ''; span.scrollIntoView({block:'center'}) }
     }
     session.selected=null
+    $('#forms').hidden=!session.hasForm
     $('#edit').hidden=!session.safe
     drawMarks(session)
     status('Page '+number+' • '+(session.safe?'Offline':'Read only • '+session.reason))
@@ -130,7 +131,8 @@ async function openFile(file,internal=false,dirty=false) {
     Object.assign(session,{marks:[],undo:[]})
     try{
       if(await session.doc.getPermissions())throw Error('Restricted PDF')
-      await writable(bytes)
+      const pdf=await writable(bytes)
+      session.hasForm=pdf.catalog.has(key('AcroForm'))
       session.safe=true
     }catch(error){session.reason=error.message}
     if(ticket!==generation){task.destroy();return}
@@ -177,7 +179,7 @@ window.onkeydown = e=>{
     $(e.key==='ArrowLeft'?'#prev':'#next').click()
 }
 
-import {writable,serialize} from './document.js'
+import {key,writable,serialize} from './document.js'
 import {drawMarks,remember,highlight,ink,add,label,picture} from './marks.js'
 let busy=false
 function action(id,run){
@@ -292,3 +294,18 @@ action('split',async s=>{
   finally{busy=false}
 })
 organizer.addEventListener('close',()=>$('#split').disabled=false)
+
+import {controls} from './forms.js'
+action('forms',async s=>{
+  if(s.marks.length)throw Error('Save or cancel pending marks before filling forms.')
+  const form=await controls(s)
+  if(s!==current || pending || busy || s.marks.length)return
+  const dialog=$('#fields')
+  $('#controls').replaceChildren(form.container)
+  dialog.onclose=()=>{$('#controls').replaceChildren();$('#applyFields').onclick=null}
+  action('applyFields',()=>{
+    dialog.close()
+    return transaction(s,form.apply,false)
+  })
+  dialog.showModal()
+})
