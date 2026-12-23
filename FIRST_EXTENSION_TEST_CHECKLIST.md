@@ -1,17 +1,25 @@
 # Sign-All — First Installed Extension Test Checklist
 
-Owner-facing qualification for the first downloadable foundation and focused product candidate. Follow the tiers in [CODEX_BUILD_REQUEST.md](CODEX_BUILD_REQUEST.md). A = first usable offline foundation (not a completed product); B = full everyday viewer/editor/signer, page manager and common form-filling candidate; C (advanced tools, payments, OCR/Office conversions/certificates) is deferred. Keep this separate from Codex's automated acceptance report. Test with **synthetic or disposable PDFs**, never confidential documents or the only copy of a signed contract. Check a box only after observing the expected result. Record unavailable features as NOT OFFERED, not PASS.
+Follow the sequential gates in [CODEX_BUILD_REQUEST.md](CODEX_BUILD_REQUEST.md) and see [the gate progress ledger](docs/GATE_STATUS.md). Use each installed gate artifact in order. Codex's automated evidence is separate from these owner observations. Check a box only after actually observing a pass; FAIL / BLOCKED / NOT TESTED are distinct. Early reader/editor builds are useful, but not the complete product. Use only **synthetic or disposable PDFs**, never confidential documents, real private keys or the only copy of a contract.
 
-## 1. Download and installation
+## Gate 0 — verify preflight and GitHub progress
 
-- [ ] Record the artifact URL/run, build commit, version and SHA-256; compare the ZIP hash to Codex's published checksum.
-- [ ] Extract the actual extension ZIP. If the download is an outer Actions ZIP, extract the inner `Sign-All-foundation-unpacked.zip` too. Confirm `manifest.json` is directly inside the selected extension directory.
-- [ ] On Chrome/Chromium, open `chrome://extensions`, enable Developer mode, click **Load unpacked**, and select the directory containing `manifest.json`.
-- [ ] Sign-All installs without manifest errors or unexpected permission warnings. Check Details/Errors; verify any actual permissions against the documented manifest.
-- [ ] Pin Sign-All to the toolbar. Open an ordinary tab, then click Sign-All's extension action. A local `chrome-extension://` editor opens; the original tab stays intact.
-- [ ] No developer server, terminal process, account sign-in, native companion or original PDFCraft website is required.
+- [ ] Check recorded exact PDFCraft and SignPDF baseline commits, selected technical architecture, license/security inventory and synthetic fixtures.
+- [ ] Confirm the development branch has a distinct preflight commit and that the gate ledger records actual baseline/build/test outcomes, not assumed passes. No runnable ZIP expected at Gate 0.
 
-Linux example (adjust the filename if downloaded under another name):
+## Common installation and repeat checks — starting at Gate 1, repeat for each new gate
+
+- [ ] Verify the artifact belongs to the stated gate, source commit, CI run, version and SHA-256. The previous passed artifact is still identifiable.
+- [ ] Extract the actual extension ZIP (if GitHub supplies an outer ZIP, extract its inner `Sign-All-foundation-unpacked.zip` too); `manifest.json` is at the selected directory root.
+- [ ] Go to `chrome://extensions`, enable Developer mode, click **Load unpacked** and select the directory containing `manifest.json`. Use a fresh directory/profile as appropriate to avoid loading a stale build.
+- [ ] No manifest errors, unexpected permission warnings or unexplained extension errors. Verify the actual permissions against documentation.
+- [ ] Pin Sign-All. On an ordinary tab, click its action. Local `chrome-extension://` editor opens while the original tab stays intact.
+- [ ] No native companion, terminal server, account, original PDFCraft website or external asset service needed.
+- [ ] From fresh launch with network disconnected, the current gate's introduced functionality and earlier smoke workflows still work. Inspect network/errors if available; no unexpected external requests (including CDN, fonts, IP lookup, update, support or telemetry). Do not change administrator policies or browser security settings.
+- [ ] The actual package and source provenance, licenses, limitations, privacy and permission details are available in About/Transparency.
+- [ ] This gate's distinct source commit has been pushed to `sign-all-extension`; compare with the ledger, CI/artifact status and checksum. If Codex could not push or CI was blocked, do not assume remote qualification.
+
+Linux example (adjust path and filenames per actual downloaded gate):
 
 ```bash
 sha256sum ~/Downloads/Sign-All-foundation-unpacked.zip
@@ -19,98 +27,100 @@ unzip ~/Downloads/Sign-All-foundation-unpacked.zip -d ~/Downloads/Sign-All-exten
 find ~/Downloads/Sign-All-extension -name manifest.json
 ```
 
-## 2. Core workflow — required for checkpoint A
+## Gate 1 — Open and Read
 
-Use a simple one-page PDF and a multi-page PDF with portrait and landscape/rotated pages and known selectable text. Keep originals unchanged.
+Use single-page and multipage text PDFs, mixed portrait/landscape/rotated pages, and scanned/color/font fixtures.
 
-- [ ] Open a local PDF using the file picker. Filename, page count and visible page content are correct.
-- [ ] Drag/drop import if provided; PDF opens correctly. Page navigation, scrolling and zoom work.
-- [ ] Create a drawn signature, place it on a page, move and resize it; controls feel predictable. No clipping or stray overlay.
-- [ ] If offered, separately test typed and image-upload signatures, initials and date/text.
-- [ ] Move the signature while zoomed, switch pages and change zoom; the signature remains on the intended page and location.
-- [ ] If rotate, delete/cancel or undo/redo are offered, try them and verify the on-page result.
-- [ ] Place different marks on two different pages, including a landscape or rotated page.
-- [ ] Export/download a new PDF. No silent overwrite of the source; the original file remains unchanged.
-- [ ] Open the exported file in Chrome's regular PDF viewer (or another independent PDF reader). The marks are embedded in the file, not just displayed by Sign-All; correct placement, page count, order, orientation, original text and visible content survive.
-- [ ] Reopen the exported PDF in Sign-All, make a second edit and export again; the first marks and document contents remain.
-- [ ] Close/reopen editor or create a second document. No marks, data or images unexpectedly leak between documents.
+- [ ] Open local PDF; filename, count and visible contents correct. Drag/drop if provided.
+- [ ] Navigate previous/next, direct page jump, thumbnails/page numbers, scroll, keyboard, zoom and fit page/width.
+- [ ] Select/copy original embedded text, search a known word and navigate multiple matches. Scans honestly lack searchable text without OCR.
+- [ ] Compare representative PDF images, text/local and non-Latin fonts, JPEG 2000/JPX, JBIG2 scans and CMYK/ICC color with a known-good independent viewer; no omitted images, blank/misleading rendering or silent decoder failures. Required fixtures work offline.
+- [ ] Review package/runtime dependency and no-WASM evidence; no unapproved WASM execution or WASM-specific CSP. Workers and local font/decoder assets resolve.
+- [ ] Corrupt/non-PDF input produces clear error and allows recovery. Cancel import preserves current document.
+- [ ] Open 10-page and 100-page synthetic documents; controls remain responsive and memory/time limits are safe and documented. Zoom/page switching does not leave stale images.
+- [ ] Resize window and try Chrome zoom (80%, 100%, 125%, 150%); essential controls remain reachable.
+- [ ] Reader-only gate has no misleading edit or signing controls. Original PDF is unchanged.
 
-## 3. Offline and privacy — required
+**Pass condition:** actually installed, offline, usable PDF reader. A viewer-only ZIP is a qualified Gate 1 checkpoint, not a completed Sign-All.
 
-- [ ] Close the editor, disconnect the network, and start Sign-All again using the Chrome extension toolbar.
-- [ ] Repeat local open → draw signature → place → export → independently reopen. Rendering fonts/workers and downloads work offline.
-- [ ] No login request, external website, blank fonts, missing worker dialog or online-only dependency appears.
-- [ ] Check DevTools Network and extension Errors if possible: no unexpected external requests; report URL/domain and error text, without including document data.
-- [ ] If signature persistence is offered, it is explicit, and deleting saved signatures removes them from the app. New documents do not unexpectedly reuse a signature.
-- [ ] No claim that a visual signature is a cryptographic certificate signature. No hidden upload or background document processing.
+## Gate 2 — Edit
 
-## 4. Focused viewer/editor/signer — required for product candidate B
+Repeat Gate 1 smoke before proceeding. Use a text PDF with existing unrelated annotations and editable form fields.
 
-A passing checkpoint A is useful but not the completed product. Every B check in sections 4 and 5 is required for product-candidate acceptance under supported document conditions. If blocked, record an unmet B requirement, not an optional pass. Run the following on a text PDF with a known word and an unrelated annotation/form field.
+- [ ] Add positioned text and an image; move/resize/delete applicable additions.
+- [ ] Highlight actual selected text and add freehand ink annotation. Move/remove applicable pending marks, undo/cancel pending edits.
+- [ ] Export a new PDF and independently reopen it. Verify added text/images, highlight and ink at intended positions, original text still selectable, existing annotations and form fields intact and editable.
+- [ ] On 0°, 90°, 180°, 270° rotations with mixed sizes and at least one nonzero crop-box origin, add distinct marks at intended positions across zoom changes; export and inspect the resulting positions.
+- [ ] Reopen saved output, make a second edit, export again; first marks remain.
+- [ ] Original PDF hash/bytes unchanged. Cancel export and file picker, recover after invalid input; do not lose current document.
+- [ ] Try replacing a document with unsaved edits; clear warning or documented safe behavior. Pending edits can be canceled.
+- [ ] Rapidly switch pages, zoom, open a new file, and place a mark; no stale document/render/marks. Two editor tabs stay isolated.
+- [ ] Unsupported encrypted/restricted or digitally signed PDF refuses unsafe mutations; no silent invalidation of protection. No claim that an overlay edits existing text or provides redaction.
+- [ ] Repeat editing/export/reopen offline. Gate 1 remains usable.
 
-- [ ] Select and copy original embedded text, search for the known word and navigate multiple search results. Selection/search actually works, rather than only a raster preview. An image-only scan has an honest limitation (no promise of OCR).
-- [ ] Page thumbnails/page numbers, previous/next, direct page jump, scrolling, zoom, fit page and fit width, and keyboard controls are usable. The app has a coherent View/Edit/Sign workflow.
-- [ ] Add positioned text and an image, highlight actual selected text and draw a freehand ink annotation; move/resize/delete applicable added content, undo/cancel pending edits and export. Independently reopen and verify their content/appearance and location with original text still selectable.
-- [ ] Draw, type and import a signature image; add date and initials; place on one and multiple pages, move/resize/rotate/delete pending marks, export and reopen each resulting mark.
-- [ ] Confirm text overlays are not advertised as unrestricted editing of existing text; visual signatures are not described as verified digital signatures.
+**Pass condition:** reader plus a meaningful editor that saves genuine PDF edits; still not full Sign-All.
 
-## 5. Required B page and form tools
+## Gate 3 — Sign (A foundation qualifies only here)
 
-Create/download a separate output for each test on supported everyday PDF fixtures. Inspect it independently, not merely via the editor preview. These are required B workflows, not optional extras.
+Repeat earlier reader/editor smoke.
 
-- [ ] Merge two distinct PDFs: pages and their order match the expected output.
-- [ ] Split/extract pages: output contains exactly the requested pages.
-- [ ] Reorder/delete pages: output order and count are correct.
-- [ ] Rotate page: correct final orientation, unaffected other pages.
-- [ ] Fill an existing common AcroForm text field, checkbox, radio selection and dropdown. Saved values are visible and retained when reopened independently; original fields are still editable and unrelated contents preserved.
-- [ ] Try a supported plain scanned PDF and a text PDF with each applicable page operation; output retains page images and original selectable text where expected.
-- [ ] Deferred compression, OCR, conversion, true redaction, certificate-based signing/verification, complex form restrictions and payment functions are not presented as working tools. No real private keys or sensitive documents during this test.
+- [ ] Draw a signature; move/resize it without clipping or unintended changes.
+- [ ] Type a signature and import an image signature; add initials and date. All three inputs are required.
+- [ ] Place different marks on multiple pages, including landscape/rotated/cropped pages; resize, rotate and remove pending marks, undo/cancel.
+- [ ] Place at known corners/positions on 0°, 90°, 180°, 270° pages with mixed sizes and nonzero crop/media origin; switch pages/zoom and confirm placement after export.
+- [ ] Export new PDF; independently reopen. All marks really embedded, original text/images, page count/order/orientation and unrelated annotations remain.
+- [ ] Sign a fixture with filled/editable AcroForm fields and unrelated annotations; check field values and interactivity, annotation content/flags and positions remain. No blanket flattening/locking.
+- [ ] Preexisting cryptographically signed or unsupported encrypted/restricted PDFs cannot be silently mutated; unsigned signature fields are not confused with a document already signed.
+- [ ] Reopen output, make a second edit, export and confirm previous content.
+- [ ] Default session-only signature handling: close/reopen no remembered signature. If explicit persistence offered, confirm opt-in, deletion/clear of originals and variants, no unexpected placement on a new file.
+- [ ] No claim of certificate-backed verification for a visual signature. No hidden upload. Original untouched.
+- [ ] Repeat entire open → draw/type/import → place → export → independently reopen offline; previous viewer and editing paths remain good.
 
-## 6. Reliability and usability
+**Pass condition:** Gates 1–3 all verified: A QUALIFIED FOUNDATION. Preserve the GitHub artifact as page/form work continues.
 
-- [ ] Test a 10-page PDF and a larger synthetic PDF; no persistent freeze, lost edits or unexpected crash. Long work has clear progress or understandable feedback.
-- [ ] Try a non-PDF or corrupted PDF: clear error, recover by opening a valid PDF.
-- [ ] Try a disposable password-protected or pre-signed PDF; clear safe handling/refusal. No silent removal or invalidation of an existing signature or protection.
-- [ ] Try canceling the file picker and canceling an export; current document is preserved.
-- [ ] Try replacing a document with unsaved changes; warning or clear documented behavior.
-- [ ] Resize Chrome to a smaller window and try browser zoom (e.g. 80%, 100%, 125%, 150%): controls remain reachable, page/signature layout does not break.
-- [ ] Close and reopen the app several times. Normal operations do not generate new uncaught errors.
-- [ ] About/Transparency identifies the actual upstream projects, licenses and source, with documented privacy and limitations.
+## Gate 4 — Page management
 
-## 7. Inherited-risk regression checks (required for affected workflow)
+Repeat earlier smoke. Use disposable ordinary text and scanned PDFs. Create a separate output for every operation.
 
-Use the supplied or generated **synthetic** fixtures, not live confidential contracts.
+- [ ] Merge two distinct PDFs; resulting pages and order correct, text/images retained.
+- [ ] Split PDF and extract chosen pages; exact requested outputs, correct counts and content.
+- [ ] Reorder and delete pages; output order/count correct.
+- [ ] Rotate pages; final orientation correct, unaffected pages unchanged.
+- [ ] Try sign/edit then reorder or delete before export; pending marks are applied/remapped correctly or the app asks to commit/cancel. No misplaced signatures, lost pending content or stale state.
+- [ ] Unsupported complex forms/structures, signed/encrypted/rights-restricted cases are refused or clearly handled safely; no silent loss of fields or annotations.
+- [ ] Independently inspect every output and repeat page tools offline; previous gates regressions pass.
 
-- [ ] A document already has a filled/editable form and unrelated annotations. Add a signature and export; independently reopen, check field value and interactivity and unrelated annotations are unchanged. No blanket flattening or locking.
-- [ ] Use a four-page PDF with 0°, 90°, 180° and 270° rotation, mixed page dimensions and at least one nonzero crop-box origin. Place distinct marks at known corners/locations at different zooms and then export. Check placement and orientation in the independent reader.
-- [ ] On a synthetic pre-signed or unsupported encrypted/restricted PDF, editor refuses mutations clearly instead of saving changes that silently invalidate protections. If view-only operation is supported, original stays unchanged.
-- [ ] Quickly switch pages and zoom, import a new PDF, then place marks. Old images/signatures/rendering must not appear on the new page/document. Open two editor tabs and verify isolation.
-- [ ] If page operations are enabled, try adding a pending signature then reordering/deleting pages; the app safely commits/remaps or asks to cancel, never shifts a mark to the wrong page. Reopen output.
-- [ ] Save a signature only if explicitly opted in; verify Clear/Delete removes both original and processed saved signatures, including across restart. Without opting in, close/reopen and confirm no remembered signature.
-- [ ] On an offline fresh launch, verify no worker errors or fallback requiring remote assets. Developer Tools/extension errors are clear; no unexpected external calls (IP lookup, CDN, support, update or telemetry).
-- [ ] About/feature labels match the actual installed package, including explicit exclusions (no payments, cloud service or unverified advanced tools).
+## Gate 5 — Common forms
 
-## 8. Lightweight, no-WASM and stability checks
+Repeat earlier smoke.
 
-- [ ] Confirm the extracted package does not require a developer server, native companion, massive unrelated toolchain or duplicate app. Compare ZIP size/hash with the published artifact and review the shipped dependency report.
-- [ ] Review Codex's package/runtime no-WASM evidence (do not infer absence from just filenames); normal build has no unapproved WASM execution or WASM-specific CSP requirement. Do not change browser security settings.
-- [ ] Open representative ordinary text PDFs plus supplied JPEG 2000/JPX and JBIG2 scanned examples, CMYK/ICC color and local/non-Latin font fixtures. Compare against a known-good independent reader. Page images/color/text must be present, not blank or silently incomplete. Repeat offline. Record an explicit compatibility failure if any required fixture fails.
-- [ ] Use viewer, editing, signing, pages and forms offline from a fresh editor launch. No remote fonts/decoders, missing assets, worker failures or mandatory connection.
-- [ ] Perform ten ordinary open → sign → export → independently reopen repetitions, including close/reopen and a second tab; no freeze, stale marks, lost data or progressively degraded behavior. Note approximate timings, file size, browser/version and observed errors rather than inventing performance numbers.
-- [ ] Check that one 100-page synthetic document can be navigated with responsive controls and reasonably bounded resources in the tested environment, or that any documented limit fails safely. Cancel long work or recover from errors without losing the current document.
+- [ ] Fill text, checkbox, radio selection and dropdown on an existing supported AcroForm.
+- [ ] Save a copy and independently reopen; values and appearance correct, fields still editable, unrelated fields/annotations preserved.
+- [ ] Repeat form edit on a PDF that also contains visual marks; verify both in exported output, no unintended flattening or protection changes.
+- [ ] XFA and other unsupported types have clear limitations; refuse unsafe mutation. No promise of unsupported form processing or cryptographic verification.
+- [ ] Form fill works offline. All prior gates remain available and functional.
 
-## 9. Owner verdict
+## Gate 6 — Integrated product, stability and package handoff
 
-**A QUALIFIED FOUNDATION:** installation, core signing/export/reopen, offline use and required integrity regressions pass. **B PRODUCT CANDIDATE:** A passes plus ALL required B viewer/edit/sign/page/form checks and relevant lightweight/offline/reliability regressions; list supported document boundaries and any genuine incompatibility. A qualified artifact remains available if B is incomplete. **PROVISIONAL / BLOCKED:** any mandatory A check fails or is unavailable. Any failed required B feature prevents the B product-candidate verdict. Disable an unsafe feature temporarily, preserve A and report the concrete repair; do not pass a reduced product. Record observed results, not assumptions.
+- [ ] Every required operation in Gates 1–5 remains present in this final extracted ZIP; no deletion of core features to claim success.
+- [ ] Full open/read/edit/sign/pages/forms workflows work offline from cold launch, including codec/font fixtures; no missing assets/worker errors or unauthorized network/WASM. Review measured runtime/dependency report and compressed/uncompressed ZIP size.
+- [ ] Ten repeated open → sign → export → independently reopen flows including close/reopen, separate tabs and varied fixtures; no progressively degraded behavior, lost data or unexpected crash. Note actual timings, environment, sizes and errors rather than inventing benchmarks.
+- [ ] Larger documents (10/100 pages), rapid zoom/navigation, errors, cancellation, and safe recovery behave reliably with documented resource limits; appropriate progress feedback, no persistent freeze.
+- [ ] Smaller windows and browser zoom levels behave consistently with accessible controls; UI/labels honest, warnings understandable.
+- [ ] Deferred features (OCR, Office conversion, advanced compression, full text replacement, true redaction, certificate signing, remote/cloud, paid licensing) are not presented as working tools.
+- [ ] Final package fresh extraction test, source SHA, artifact URL/CI result, checksum, exact reproducible build and installation instructions, licenses, source and known limitations match ledger. Earlier qualified gate artifacts remain identifiable.
+- [ ] No unexpected changes to main/baselines, external site, Chrome Web Store or production releases. Confirm only the dedicated branch is the work target.
 
-Record:
-- Build/version/commit and ZIP SHA-256:
-- Browser version, OS and display size:
-- Mandatory tests: PASS / FAIL / BLOCKED
-- Additional features: PASS / FAIL / NOT OFFERED / NOT TESTED
-- Unexpected requests, errors or crashes:
-- Repro steps and synthetic fixture name:
-- Screenshots or console excerpt (sanitize sensitive data):
-- Overall: B PRODUCT CANDIDATE / A QUALIFIED FOUNDATION / PROVISIONAL / BLOCKED / REJECTED
+**Pass condition:** B PRODUCT CANDIDATE only when all earlier gates and integrated qualification pass. A failing required B feature is not optional; record the affected gate, keep the last qualified checkpoint, and repair before calling the product complete.
 
-Do not treat this checklist as completed just because it exists. Codex may produce separate automated evidence, but the owner should mark these manual observations after using the actual downloaded build.
+## Record results per gate
+
+- Gate ID and candidate status:
+- Source commit, ZIP SHA-256, CI run/artifact URL:
+- Browser version, OS, viewport, fixture names:
+- Test counts: PASS / FAIL / BLOCKED / NOT TESTED:
+- Unanticipated requests, errors or crashes (no private data):
+- Reproduction steps and screenshots/console excerpt:
+- Last qualified gate + commit/artifact; unresolved next gate and repair:
+
+Owner verdict: **GATE 1 QUALIFIED / GATE 2 QUALIFIED / A QUALIFIED FOUNDATION (Gate 3 or later) / B PRODUCT CANDIDATE (Gate 6) / PROVISIONAL / BLOCKED / REJECTED**. A completed checklist is evidence of observations, not an automatic endorsement just because the file exists.
