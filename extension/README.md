@@ -53,4 +53,4 @@ This extension:
 
 ## License
 
-MIT License - see the main project for details.
+PDFCraft and Sign-All are AGPL-3.0. See the root LICENSE. This directory is the historical website launcher.

@@ -12,30 +12,34 @@ jobs:
       run:
         working-directory: reader
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with:
           node-version: 24
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
-      - run: |
-          npm ci --omit=optional --ignore-scripts
-          npm audit --omit=optional
-          for f in app/*.js; do node --check "$f"; done
-          pip install pymupdf==1.26.6 pillow==12.2.0 python-xlib==0.33 playwright==1.58.0
-          python -m playwright install --with-deps chromium --no-shell
-          sudo apt-get install -y tesseract-ocr fonts-dejavu-core
+      - run: npm ci --omit=optional --ignore-scripts
+      - run: npm audit --omit=optional
+      - run: for f in app/*.js; do node --check "$f"; done
+      - run: python -m pip install pymupdf==1.26.6 pillow==12.2.0 python-xlib==0.33 playwright==1.58.0
+      - run: python -m playwright install chromium --no-shell
+      - run: sudo apt-get update && sudo apt-get install -y tesseract-ocr fonts-dejavu-core xvfb
       - run: |
           python fixtures.py
           python build.py
           sha256sum ../build/*.zip > ../build/SHA256SUMS
           python build.py
           sha256sum -c ../build/SHA256SUMS
-          xvfb-run -a -s "-screen 0 1280x900x24" python -u test.py
-      - uses: actions/upload-artifact@v4
+      - run: |
+          set -o pipefail
+          xvfb-run -a -s "-screen 0 1280x900x24" python -u test.py 2>&1 | tee /tmp/result || {
+            echo "::error::$(tail -c 1500 /tmp/result | tr '\n' ' ')"
+            exit 1
+          }
+      - uses: actions/upload-artifact@v6
         with:
           name: Sign-All-gate-01-viewer-${{ github.sha }}
           retention-days: 60
