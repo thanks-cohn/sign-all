@@ -17,16 +17,18 @@ def toolbar(original):
         for event in [X.ButtonPress,X.ButtonRelease]: xtest.fake_input(d,event,1)
         d.sync()
         original.wait_for_timeout(600)
-    original.wait_for_timeout(1200)
-    for offset in [115,104,124,95,136,148]:
-        original.keyboard.press('Escape')
+    original.wait_for_timeout(2500)
+    for offset in [115,95,136,75,156,175,55,198]:
+        for event in [X.KeyPress,X.KeyRelease]: xtest.fake_input(d,event,9)
+        d.sync()
+        original.wait_for_timeout(150)
         click(1280-offset,65)
-        ImageGrab.grab().save('/tmp/menu.png')
-        data=subprocess.check_output(['tesseract','/tmp/menu.png','stdout','tsv'],text=True)
+        ImageGrab.grab().crop((680,0,1280,650)).save('/tmp/menu.png')
+        data=subprocess.check_output(['tesseract','/tmp/menu.png','stdout','--psm','11','tsv'],text=True)
         print('menu',offset,' '.join(r['text'] for r in csv.DictReader(io.StringIO(data),delimiter='\t'))[:150])
         for row in csv.DictReader(io.StringIO(data),delimiter='\t'):
             if 'sign' in row['text'].lower() and int(row['top'])>80:
-                click(int(row['left'])+5,int(row['top'])+5)
+                click(int(row['left'])+685,int(row['top'])+5)
                 return
     raise AssertionError('Sign-All toolbar item unavailable')
 
@@ -103,8 +105,11 @@ with sync_playwright() as pw,tempfile.TemporaryDirectory() as profile:
         p=original
         p.goto('https://fixture.invalid/index.html')
     else:
-        with ctx.expect_page(timeout=15000) as opened: toolbar(original)
-        p=opened.value
+        toolbar(original)
+        for _ in range(30):
+            if len(ctx.pages)>1: break
+            original.wait_for_timeout(100)
+        p=ctx.pages[-1]
         p.wait_for_url('chrome-extension://*/index.html')
         assert not original.is_closed()
     exercise(p)

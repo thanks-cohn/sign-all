@@ -52,3 +52,5 @@ a54fb82 [CI 51455681581](https://github.com/thanks-cohn/sign-all/actions/runs/51
 
 ## Gate 1 — installed reader
 8d7d9c62ab4a5c3d49209900492d3a99ad2c4a22 [run](https://github.com/thanks-cohn/sign-all/actions/runs/51455830695) PASS, one native suite, no skipped steps. Same v0.1.0 payload as ec832a4, local ZIP hash above. Fresh Xvfb Chrome for Testing, actual toolbar menu, original retained, offline chooser, 1/10/100, thumbnails, search and text selection, zoom, error recovery, six codecs/colors, Greek and real worker. Owner checks pending. Follow-up tightens clipboard and diagnostic assertions with unchanged package.
+
+cb5ec11 [CI](https://github.com/thanks-cohn/sign-all/actions/runs/51456056382) failed to locate toolbar menu before exercise. Same payload. Retain 8d7d9c6, retry with native Escape and cropped sparse OCR. Enhanced clipboard/CSP component checks passed.

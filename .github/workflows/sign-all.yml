@@ -40,7 +40,7 @@ jobs:
           export CHROME_PATH="${{ steps.chrome.outputs.chrome-path }}"
           set -o pipefail
           xvfb-run -a -s "-screen 0 1280x900x24" python -u test.py 2>&1 | tee /tmp/result || {
-            echo "::error::$(tail -c 1500 /tmp/result | tr '\n' ' ')"
+            echo "::error::$(tail -c 3000 /tmp/result | tr '\n' ' ')"
             exit 1
           }
       - uses: actions/upload-artifact@v6
