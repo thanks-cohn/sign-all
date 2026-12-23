@@ -74,3 +74,16 @@ with fitz.open(root/'codecs.pdf') as doc:
         if p.number<5: assert a[0]>180 and a[1]<100
         elif p.number==5: assert a!=b
         else: assert 'Καλημέρα' in p.get_text()
+
+Image.new('RGB',(120,60),'green').save(root/'mark.png')
+with fitz.open(root/'10.pdf') as doc:
+    p=doc[0]
+    w=fitz.Widget()
+    w.field_name='Reference'
+    w.field_type=fitz.PDF_WIDGET_TYPE_TEXT
+    w.field_value='Original'
+    w.rect=fitz.Rect(35,390,190,420)
+    p.add_widget(w)
+    p.add_text_annot((20,340),'Keep this')
+    doc.save(root/'fields.pdf')
+    doc.save(root/'locked.pdf',encryption=fitz.PDF_ENCRYPT_AES_256,user_pw='synthetic',owner_pw='test-only')

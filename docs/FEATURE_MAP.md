@@ -5,3 +5,4 @@
 | show, thumbnails | Current page, lazy previews, fit/zoom, jump | navigation, zoom, thumbnail, six image classes |
 | TextLayer, find | Selectable text and next matching text run | selection, copy keystroke, page 87, Greek |
 | index.html, app.css | Keyboard controls and local About | owner checklist pending |
+| marks.js and document.js | Text as image, PNG/JPEG, translucent highlight, ink, drag/resize, undo/delete/cancel, export and reload | fields.pdf two saves, independent pixels, editable field and annotation retention |

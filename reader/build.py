@@ -5,6 +5,9 @@ base=Path('../build')
 dest=base/'sign-all'
 dist=Path('node_modules/pdfjs-dist')
 files={p.name:p for p in Path('app').iterdir()}
+files['writer.mjs']=Path('node_modules/pdf-lib/dist/pdf-lib.esm.min.js')
+for key in ['pdf-lib/LICENSE.md','pako/LICENSE','@pdf-lib/standard-fonts/LICENSE.md','@pdf-lib/upng/LICENSE','tslib/LICENSE.txt']:
+    files['licenses/'+key.replace('/','-')]=Path('node_modules')/key
 files['LICENSE']=Path('../LICENSE')
 files['PDFJS-LICENSE']=dist/'LICENSE'
 for name in ['pdf.min.mjs','pdf.worker.min.mjs']:

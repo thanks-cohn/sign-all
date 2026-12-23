@@ -45,7 +45,7 @@ jobs:
           }
       - uses: actions/upload-artifact@v6
         with:
-          name: Sign-All-gate-01-viewer-${{ github.sha }}
+          name: Sign-All-gate-02-edit-${{ github.sha }}
           retention-days: 60
           path: |
             build/Sign-All-foundation-unpacked.zip

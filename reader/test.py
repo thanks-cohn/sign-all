@@ -82,6 +82,78 @@ def exercise(p):
     expect(p.locator('.textLayer')).to_contain_text('Καλημέρα')
     assert any(w.url.endswith('pdf.worker.min.mjs') for w in p.workers)
     print(p.viewport_size,p.evaluate('[innerWidth,innerHeight,performance.memory.usedJSHeapSize]'))
+    import fitz
+    def save(name):
+        with p.expect_download() as dl:p.click('#save')
+        out=fixtures.parent/name
+        dl.value.save_as(out)
+        return fitz.open(out)
+    def drag(x,y,dx,dy):
+        p.mouse.move(x,y)
+        p.mouse.down()
+        p.mouse.move(x+dx,y+dy,steps=8)
+        p.mouse.up()
+        p.wait_for_timeout(80)
+    def upload(button):
+        with p.expect_file_chooser() as fc:p.click(button)
+        fc.value.set_files(fixtures/'mark.png')
+        expect(p.locator('.selected')).to_be_visible()
+    def type_mark(button):
+        p.once('dialog',lambda dialog:dialog.accept('Example'))
+        p.click(button)
+    def preserved(doc):
+        assert len(doc)==10 and 'Sample page 1' in doc[0].get_text()
+        page=doc[0]
+        w=next(page.widgets())
+        assert w.field_value=='Original' and not w.field_flags&1
+        assert next(page.annots()).info['content']=='Keep this'
+        assert page.get_pixmap().pixel(90,130)[0]>200
+    load('fields.pdf')
+    type_mark('#text')
+    p.click('#delete')
+    expect(p.locator('.mark')).to_have_count(0)
+    p.click('#undo')
+    expect(p.locator('.mark')).to_have_count(1)
+    p.click('#cancel')
+    expect(p.locator('.mark')).to_have_count(0)
+    p.locator('.textLayer span').first.click(click_count=3)
+    p.click('#highlight')
+    expect(p.locator('.mark').first).to_be_visible()
+    p.click('#ink')
+    box=p.locator('.sheet').bounding_box()
+    drag(box['x']+30,box['y']+210,70,20)
+    type_mark('#text')
+    m=p.locator('.selected').bounding_box()
+    drag(m['x']+4,m['y']+4,20,65)
+    expected=[]
+    for n in range(1,5):
+        if n>1:
+            p.click('#next')
+            check(n)
+        if n==3:
+            prev=p.inner_text('#zoom')
+            p.click('#plus')
+            expect(p.locator('#zoom')).not_to_have_text(prev)
+        upload('#image')
+        m=p.locator('.selected').bounding_box()
+        drag(m['x']+8,m['y']+8,25,-25)
+        handle=p.locator('.selected i').bounding_box()
+        drag(handle['x']+6,handle['y']+6,15,9)
+        moved=p.locator('.selected').bounding_box()
+        assert moved['width']>m['width']+10 and moved['x']>m['x']+20
+        sheet=p.locator('.sheet').bounding_box()
+        expected.append([(moved[k]-sheet[k]+moved[d]/2)/sheet[d] for k,d in [('x','width'),('y','height')]])
+    with save('edits.pdf') as doc:
+        preserved(doc)
+        for i,(x,y) in enumerate(expected):
+            pix=doc[i].get_pixmap()
+            color=pix.pixel(int(x*pix.width),int(y*pix.height))
+            assert color[1]>90 and color[0]<30,(i,color)
+        assert len(doc[0].get_images())>=4
+    with save('twice.pdf') as doc:
+        preserved(doc)
+        assert len(doc[0].get_images())>=4
+    print('Edit round trip passed')
 
 with sync_playwright() as pw,tempfile.TemporaryDirectory() as profile:
     hashes=lambda:[hashlib.sha256(p.read_bytes()).digest() for p in sorted(fixtures.glob('*.pdf'))]

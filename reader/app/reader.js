@@ -66,7 +66,11 @@ async function show(session, number, mode, hit) {
       const span = text.textDivs[hit.index]
       if(span) { span.dataset.hit = ''; span.scrollIntoView({block:'center'}) }
     }
-    status('Page '+number+' • Read only • Offline')
+    session.selected=null
+    $('#edit').hidden=!session.safe
+    drawMarks(session)
+    status('Page '+number+' • '+(session.safe?'Offline':'Read only • '+session.reason))
+    return true
   } catch (error) {
     if (ticket===generation) status('Cannot display page. '+error.message)
   } finally {
@@ -102,7 +106,8 @@ function thumbnails(session) {
   }
 }
 
-async function openFile(file) {
+async function openFile(file,internal=false) {
+  if(!internal && (busy || (current?.marks.length && !confirm('Discard unsaved edits?'))))return
   if (!file) return
   const ticket = ++generation
   ++searchId
@@ -122,7 +127,14 @@ async function openFile(file) {
     session.doc = await task.promise
     if(ticket!==generation) {task.destroy();return}
     if(session.doc.numPages>500) throw Error('500 page limit')
-    await show(session,1,'fit')
+    Object.assign(session,{marks:[],undo:[]})
+    try{
+      if(await session.doc.getPermissions())throw Error('Restricted PDF')
+      await writable(bytes)
+      session.safe=true
+    }catch(error){session.reason=error.message}
+    if(ticket!==generation){task.destroy();return}
+    return await show(session,1,'fit')
   } catch(error) {
     task?.destroy()
     if(ticket===generation){pending=null;status('Cannot open PDF. '+error.message)}
@@ -164,3 +176,61 @@ window.onkeydown = e=>{
   if(e.target.tagName!=='INPUT' && ['ArrowLeft','ArrowRight'].includes(e.key))
     $(e.key==='ArrowLeft'?'#prev':'#next').click()
 }
+
+import {writable,serialize} from './document.js'
+import {drawMarks,remember,highlight,ink,add,label,picture} from './marks.js'
+let busy=false
+function action(id,run){
+  $('#'+id).onclick=async()=>{
+    if(!current?.safe || busy || pending)return
+    try{await run(current)}catch(e){status(e.message)}
+  }
+}
+action('text',s=>add(s,label(prompt('Text overlay')),'Text'))
+action('image',()=>$('#picture').click())
+$('#picture').onchange=async e=>{
+  const file=e.target.files[0],ticket=generation
+  e.target.value=''
+  if(!file)return
+  try{
+    const c=await picture(file)
+    if(ticket===generation && !busy)add(current,c,'Image')
+  }catch(e){if(ticket===generation)status(e.message)}
+}
+$('#highlight').onmousedown=e=>e.preventDefault()
+action('highlight',highlight)
+action('ink',ink)
+action('delete',s=>{
+  remember(s)
+  s.marks=s.marks.filter(m=>m!==s.selected)
+  drawMarks(s)
+})
+action('undo',s=>{s.marks=s.undo.pop()||[];s.selected=null;drawMarks(s)})
+action('cancel',s=>{s.undo=[];s.marks=[];drawMarks(s)})
+window.addEventListener('keydown',e=>{
+  if(e.key==='Escape' && current){current.selected=null;drawMarks(current)}
+})
+window.onbeforeunload=e=>{if(current?.marks.length){e.preventDefault();e.returnValue=true}}
+
+async function transaction(s,produce,download){
+  busy=true
+  document.body.inert=true
+  ++generation
+  ++searchId
+  render?.cancel()
+  status('Preparing copy…')
+  try{
+    const bytes=await produce()
+    const file=new File([bytes],s.name,{type:'application/pdf'})
+    if(!await openFile(file,true))return
+    if(download){
+      const a=document.createElement('a')
+      a.href=URL.createObjectURL(file)
+      a.download=s.name.replace(/\.pdf$/i,'')+'-Sign-All.pdf'
+      a.click()
+      setTimeout(()=>URL.revokeObjectURL(a.href),60000)
+      status('Copy prepared • Check Downloads')
+    }
+  }finally{document.body.inert=false;busy=false}
+}
+action('save',s=>transaction(s,()=>serialize(s),true))
