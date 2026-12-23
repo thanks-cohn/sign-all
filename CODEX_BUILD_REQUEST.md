@@ -5,7 +5,7 @@
 **Immutable upstream reference:** `pdfcraft-baseline`, commit `702960e7ad162ca3d4297356245106c49391eb9a`  
 **Starting merged adaptation branch:** commit `25edb5a48f8a1c3bd8f0aa650367d81fe18b46b4`  
 **Actual upstream:** https://github.com/PDFCraftTool/pdfcraft  
-**Secondary signing reference (read-only):** `signpdf-baseline` (to be imported), [Bros-AI/SignPDF](https://github.com/Bros-AI/SignPDF) pinned at `80dd00895ffb3e894d10fb5faaeae726e3d48825` (MIT).  
+**Secondary signing reference (read-only):** `signpdf-baseline` (imported; exact upstream commit verified), [Bros-AI/SignPDF](https://github.com/Bros-AI/SignPDF) pinned at `80dd00895ffb3e894d10fb5faaeae726e3d48825` (MIT).  
 **Review exemplar:** https://github.com/thanks-cohn/paintx/blob/paintx-foundation/CODEX_REQUEST.md
 
 ## 0. Operating instruction and scope
@@ -26,7 +26,7 @@
 
 ### Secondary reference: SignPDF
 
-Use the unmodified `signpdf-baseline` branch if present; verify it points to upstream commit `80dd00895ffb3e894d10fb5faaeae726e3d48825`. If the branch has not yet been imported, inspect that exact upstream revision if accessible and record the missing reference honestly. Do not modify the reference branch.
+Use the unmodified `signpdf-baseline` branch, now imported and verified on GitHub; verify it still points to upstream commit `80dd00895ffb3e894d10fb5faaeae726e3d48825`. If the branch has not yet been imported, inspect that exact upstream revision if accessible and record the missing reference honestly. Do not modify the reference branch.
 
 SignPDF is a small HTML/CSS/JavaScript application with no build step, using PDF.js, Fabric.js and pdf-lib. Its upstream README describes drawn/imported signatures, initials, page-aware drag/resize/rotation, PDF-point coordinates and export by embedding overlay images rather than rasterizing entire pages. These are upstream claims, not passed tests. Prioritize inspecting `script.js` and `index.html` for the signature workflow and document-space coordinates, and `stamp.js` only if an authorized-use stamp tool is later in scope. Confirm in source and test real PDFs before adopting code. Its CDN dependencies must be bundled locally under the target MV3 CSP; omit optional IP-address lookup, external support/share links, and all network calls from the offline signing workflow. Do not automatically import saved signatures or personally identifying stamp data. Require explicit user consent for persistent signature storage and provide a clear deletion control. Do not create another organization's seal or represent visual marks as verified digital signatures.
 
