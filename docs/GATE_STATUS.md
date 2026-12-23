@@ -1,11 +1,11 @@
 # Sign-All — Gate status and last known good builds
 
-This ledger is the live GitHub handoff for [CODEX_BUILD_REQUEST.md](../CODEX_BUILD_REQUEST.md). Initialize from the current actual branch head. **This is a preparation record only; no Codex implementation or gate qualification has started.** Do not mark a gate passed without the required evidence. Each gate must have its own source commit and immediate push to `origin/sign-all-extension`, with per-gate artifact/CI details when available. Continue to the next gate without waiting for the owner when the gate passes. Do not modify the reference branches or main.
+This ledger is the live GitHub handoff for [CODEX_BUILD_REQUEST.md](../CODEX_BUILD_REQUEST.md). Initialize from the current actual branch head. Do not mark a gate passed without the required evidence. Each gate must have its own source commit and immediate push to `origin/sign-all-extension`, with per-gate artifact/CI details when available. Continue to the next gate without waiting for the owner when the gate passes. Do not modify the reference branches or main.
 
 | Gate | Scope | Status | Verified source commit | CI / installed ZIP / checksum |
 | --- | --- | --- | --- | --- |
-| 0 | Preflight / source and architecture | NOT STARTED | — | — |
-| 1 | Open and read | NOT STARTED | — | — |
+| 0 | Preflight / source and architecture | PASS | 6341642 | — |
+| 1 | Open and read | IN PROGRESS | — | — |
 | 2 | Edit | NOT STARTED | — | — |
 | 3 | Sign (A foundation) | NOT STARTED | — | — |
 | 4 | Page tools | NOT STARTED | — | — |
@@ -14,7 +14,7 @@ This ledger is the live GitHub handoff for [CODEX_BUILD_REQUEST.md](../CODEX_BUI
 
 **Last qualified gate:** None.  
 **Last known-good installed package:** None yet.  
-**Next:** Gate 0.
+**Next:** Gate 1.
 
 Use PASS only for completed required gate checks; use IN PROGRESS, FAILED, BLOCKED or NOT TESTED as appropriate. A local-only success must be explicitly distinguished from remote CI and installed-extension evidence. Gate 0 has no package; for Gates 1–6 retain distinct artifact run references and hashes without overwriting prior passing packages. Report any push, artifact-upload or CI limitation honestly.
 
@@ -42,3 +42,6 @@ Template:
 If interrupted or blocked, push a safe report/checkpoint to the development branch before stopping when possible, preserving the earlier qualified build. Never label a later gate passed before earlier required gates pass. See [owner test checklist](../FIRST_EXTENSION_TEST_CHECKLIST.md).
 ## Gate 0 — preflight
 From c3e3a11. See BASELINE, UPSTREAM and ARCHITECTURE for scope and test plan. In reader/ npm ci --omit=optional --ignore-scripts and npm audit --omit=optional passed, python fixtures.py (PyMuPDF 1.26.6) passed 3/3 round trips, generated corrupt input. Full site suite unrun. No ZIP yet.
+
+## Gate 1 — provisional attempt after 4bb77a5
+reader/ python fixtures.py && python build.py && python test.py --component: one component suite passed, 1/10/100 pages, selection, navigation, search, zoom, malformed recovery, six image pages and Greek. SHA256 2bce2012cbc56da5fd6a359d998853c8c376a3ed4534269b99bd07042ee15550. Local managed Chromium 156 denied unpacked loading; separate Playwright browser download HTTP 403. Native qualification pending CI. Do not advance.

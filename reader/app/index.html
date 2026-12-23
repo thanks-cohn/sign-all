@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>Sign-All</title>
+<link rel="stylesheet" href="app.css">
+<header><strong>✦ Sign-All</strong><button id="open">Open PDF</button><input id="file" type="file" accept="application/pdf" hidden>
+<span id="name">Local workspace</span><button id="about">About</button></header>
+<nav><button id="prev" aria-label="Previous page">←</button><input id="jump" type="number" min="1" aria-label="Page"><span id="count">/ 0</span><button id="next" aria-label="Next page">→</button>
+<button id="minus" aria-label="Zoom out">−</button><output id="zoom">100%</output><button id="plus" aria-label="Zoom in">+</button><button id="fit">Fit page</button><button id="width">Fit width</button>
+<input id="query" type="search" placeholder="Find text" aria-label="Find text"><button id="find">Find next</button></nav>
+<main><aside aria-label="Pages"></aside><section tabindex="0"><article><h1>Read a PDF</h1>Drop a file here or choose Open PDF.<p>Your document stays in this tab.</p></article></section></main>
+<footer role="status">Offline • Read only</footer>
+<dialog><h2>Sign-All · Reader</h2>Local PDF viewing with PDF.js. No uploads, scripts in documents, or saved history by this app. No OCR. Color profiles may be approximated.<p>Adapted from PDFCraft and SignPDF. AGPL-3.0. See LICENSE and SignPDF-LICENSE in the install folder.</p>Source: github.com/thanks-cohn/sign-all (sign-all-extension)<form method="dialog"><button>Close</button></form></dialog>
+<script type="module" src="reader.js"></script></html>

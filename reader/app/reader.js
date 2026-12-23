@@ -1,0 +1,166 @@
+import {getDocument, GlobalWorkerOptions, TextLayer} from './pdf.min.mjs'
+const local = path => new URL(path, import.meta.url).href
+GlobalWorkerOptions.workerSrc = local('pdf.worker.min.mjs')
+const $ = s => document.querySelector(s)
+const stage = $('section'), rail = $('aside')
+const status = message => $('footer').textContent = message
+let current, pending, generation = 0, render, searchId = 0
+
+async function paint(page, scale) {
+  const viewport = page.getViewport({scale})
+  if (!(viewport.width * viewport.height <= 16000000 && Math.max(viewport.width,viewport.height)<=8192))
+    throw Error('Page too large. Reduce zoom.')
+  const canvas = document.createElement('canvas')
+  canvas.width = Math.ceil(viewport.width)
+  canvas.height = Math.ceil(viewport.height)
+  const task = page.render({canvas, viewport})
+  return {canvas, task, viewport}
+}
+
+async function show(session, number, mode, hit) {
+  if (!session || number < 1 || number > session.doc.numPages || !Number.isInteger(number)) return
+  const ticket = ++generation
+  ++searchId
+  render?.cancel()
+  status('Rendering page '+number+'…')
+  try {
+    const page = await session.doc.getPage(number)
+    if (ticket !== generation) return
+    const unit = page.getViewport({scale:1})
+    const width = (stage.clientWidth-32)/unit.width
+    const scale = mode==='width'?width:mode==='fit'?Math.min(width,(stage.clientHeight-32)/unit.height):mode
+    const {canvas,task,viewport} = await paint(page,scale)
+    render = task
+    const sheet = document.createElement('div')
+    sheet.className = 'sheet'
+    sheet.style.width = canvas.width+'px'
+    const layer = document.createElement('div')
+    layer.className = 'textLayer'
+    layer.style.setProperty('--total-scale-factor',scale*page.userUnit)
+    sheet.append(canvas,layer)
+    await task.promise
+    if (ticket !== generation) return
+    const text = new TextLayer({container:layer, viewport,textContentSource:page.streamTextContent()})
+    await text.render()
+    if (ticket !== generation) return
+    if (session !== current) {
+      current?.task.destroy()
+      current = session
+      pending = null
+      $('#name').textContent = session.name
+      $('#query').value = ''
+      thumbnails(session)
+    }
+    Object.assign(session,{number,scale,viewport,hit})
+    stage.replaceChildren(sheet)
+    stage.scrollTop = stage.scrollLeft = 0
+    $('#jump').value = number
+    $('#jump').max = session.doc.numPages
+    $('#count').textContent = '/ '+session.doc.numPages
+    $('#zoom').textContent = Math.round(scale*100)+'%'
+    rail.querySelector('.current')?.classList.remove('current')
+    const button = rail.children[number-1]
+    button.classList.add('current')
+    button.scrollIntoView({block:'nearest'})
+    if (hit) {
+      const span = text.textDivs[hit.index]
+      if(span) { span.dataset.hit = ''; span.scrollIntoView({block:'center'}) }
+    }
+    status('Page '+number+' • Read only • Offline')
+  } catch (error) {
+    if (ticket===generation) status('Cannot display page. '+error.message)
+  } finally {
+    if (session!==current && session===pending) {pending=null; session.task.destroy()}
+  }
+}
+
+let observer
+function thumbnails(session) {
+  observer?.disconnect()
+  rail.replaceChildren()
+  let chain = Promise.resolve()
+  observer = new IntersectionObserver(entries=>{
+    for (const {target,isIntersecting} of entries) if(isIntersecting){
+      observer.unobserve(target)
+      chain = chain.then(async()=>{
+        if(current!==session) return
+        const page = await session.doc.getPage(+target.textContent)
+        const unit = page.getViewport({scale:1})
+        const {canvas,task} = await paint(page,68/Math.max(unit.width,unit.height))
+        await task.promise
+        if(current===session) target.prepend(canvas)
+      }).catch(()=>target.title='Preview unavailable')
+    }
+  },{root:rail})
+  for(let i=1;i<=session.doc.numPages;i++){
+    const button = document.createElement('button')
+    button.textContent = i
+    button.style.minHeight = '100px'
+    button.onclick = ()=>show(current,i,current.scale)
+    rail.append(button)
+    observer.observe(button)
+  }
+}
+
+async function openFile(file) {
+  if (!file) return
+  const ticket = ++generation
+  ++searchId
+  render?.cancel()
+  pending?.task.destroy()
+  pending = null
+  status('Opening…')
+  let task
+  try {
+    if(file.size>50*1024*1024) throw Error('50 MiB limit')
+    const bytes = new Uint8Array(await file.arrayBuffer())
+    if(ticket!==generation) return
+    task = getDocument({data:bytes.slice(),useWasm:false,isEvalSupported:false,stopAtErrors:true,
+      cMapUrl:local('cmaps/'),standardFontDataUrl:local('standard_fonts/'),wasmUrl:local('decoders/'),
+      useWorkerFetch:true,enableXfa:false})
+    const session = pending = {task,name:file.name,bytes}
+    session.doc = await task.promise
+    if(ticket!==generation) {task.destroy();return}
+    if(session.doc.numPages>500) throw Error('500 page limit')
+    await show(session,1,'fit')
+  } catch(error) {
+    task?.destroy()
+    if(ticket===generation){pending=null;status('Cannot open PDF. '+error.message)}
+  }
+}
+async function find() {
+  const s = current, query = $('#query').value.trim().toLowerCase()
+  if(!s || !query) return
+  const id = ++searchId
+  status('Searching…')
+  try{
+    for(let i=0;i<=s.doc.numPages;i++){
+      const n = (s.number+i-1)%s.doc.numPages+1
+      const {items} = await (await s.doc.getPage(n)).getTextContent()
+      if(id!==searchId) return
+      const index = items.filter(x=>x.str).findIndex((x,j)=>
+        (i || s.hit?.query!==query || j>s.hit.index) && x.str.toLowerCase().includes(query))
+      if(index>=0) return show(s,n,s.scale,{query,index})
+    }
+    status('No matching text • Scans require OCR')
+  }catch{if(id===searchId)status('Search failed')}
+}
+$('#open').onclick = ()=>$('#file').click()
+$('#file').onchange = e=>{openFile(e.target.files[0]);e.target.value=''}
+window.ondragover = e=>e.preventDefault()
+window.ondrop = e=>{e.preventDefault();openFile(e.dataTransfer.files[0])}
+$('#about').onclick = ()=>$('dialog').showModal()
+$('#jump').onchange = e=>current && show(current,+e.target.value,current.scale)
+$('#find').onclick = find
+$('#query').onkeydown = e=>{if(e.key==='Enter')find()}
+for(const [id,step] of [['prev',-1],['next',1]])
+  $('#'+id).onclick = ()=>current && show(current,current.number+step,current.scale)
+for(const mode of ['fit','width','plus','minus'])
+  $('#'+mode).onclick = ()=>current && show(current,current.number,
+    mode==='plus'?current.scale*1.2:mode==='minus'?Math.max(.1,current.scale/1.2):mode)
+window.onkeydown = e=>{
+  if($('dialog').open) return
+  if(e.ctrlKey && e.key==='f'){e.preventDefault();$('#query').focus()}
+  if(e.target.tagName!=='INPUT' && ['ArrowLeft','ArrowRight'].includes(e.key))
+    $(e.key==='ArrowLeft'?'#prev':'#next').click()
+}

@@ -18,3 +18,59 @@ for n in [1,10,100]:
             for i,p in enumerate(check):
                 assert p.rotation==90*(i%4) and p.get_text().strip()==f'Sample page {i+1}'
 (root/'broken.pdf').write_bytes(b'%PDF-broken')
+
+from PIL import Image, ImageCms
+from io import BytesIO
+import struct
+# One generic JBIG2 region with Group 4 coding from Pillow.
+def jbig2():
+    bitmap=Image.new('1',(64,64),0)
+    bitmap.paste(1,(0,0,32,64))
+    buf=BytesIO()
+    bitmap.save(buf,'TIFF',compression='group4')
+    tiff=Image.open(buf)
+    start=tiff.tag_v2[273][0]
+    payload=buf.getvalue()[start:start+tiff.tag_v2[279][0]]
+    def segment(i,t,b):
+        return struct.pack('>IBBBI',i,t,0,1,len(b))+b
+    return segment(1,48,struct.pack('>IIIIBH',64,64,0,0,0,0))+segment(2,38,struct.pack('>IIIIBB',64,64,0,0,0,1)+payload)+segment(3,49,b'')
+
+with fitz.open() as doc:
+    for kind in ['PNG','JPEG','JPEG2000','CMYK','ICC','JBIG2']:
+        p=doc.new_page(width=200,height=200)
+        im=Image.new('RGB',(64,64),'red')
+        buf=BytesIO()
+        im.save(buf,'PNG' if kind in ['CMYK','ICC','JBIG2'] else kind)
+        ref=p.insert_image(fitz.Rect(0,0,200,200),stream=buf.getvalue())
+        if kind in ['JPEG2000','JBIG2','ICC','CMYK']:
+            ref2=doc.get_new_xref()
+            doc.update_object(ref2,doc.xref_object(ref))
+            doc.update_stream(ref2,im.tobytes())
+            resources=int(doc.xref_get_key(p.xref,'Resources')[1].split()[0])
+            key=p.get_images()[0][7]
+            doc.xref_set_key(resources,'XObject/'+key,f'{ref2} 0 R')
+            if kind=='ICC':
+                profile=doc.get_new_xref()
+                doc.update_object(profile,'<< /N 3 >>')
+                doc.update_stream(profile,ImageCms.ImageCmsProfile(ImageCms.createProfile('sRGB')).tobytes())
+                doc.xref_set_key(ref2,'ColorSpace',f'[/ICCBased {profile} 0 R]')
+            if kind=='CMYK':
+                doc.update_stream(ref2,im.convert('CMYK').tobytes())
+                doc.xref_set_key(ref2,'ColorSpace','/DeviceCMYK')
+            if kind in ['JPEG2000','JBIG2']:
+                doc.update_stream(ref2,jbig2() if kind=='JBIG2' else buf.getvalue(),compress=False)
+                doc.xref_set_key(ref2,'Filter','/JBIG2Decode' if kind=='JBIG2' else '/JPXDecode')
+                if kind=='JBIG2':
+                    doc.xref_set_key(ref2,'BitsPerComponent','1')
+                    doc.xref_set_key(ref2,'ColorSpace','/DeviceGray')
+    p=doc.new_page(width=200,height=200)
+    p.insert_text((20,50),'Καλημέρα',fontfile='/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf',fontname='Greek')
+    (root/'codecs.pdf').write_bytes(doc.tobytes())
+with fitz.open(root/'codecs.pdf') as doc:
+    for p in doc:
+        pix=p.get_pixmap()
+        a,b=pix.pixel(50,100),pix.pixel(150,100)
+        print(p.number,a,b)
+        if p.number<5: assert a[0]>180 and a[1]<100
+        elif p.number==5: assert a!=b
+        else: assert 'Καλημέρα' in p.get_text()
