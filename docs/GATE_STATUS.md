@@ -86,3 +86,7 @@ Gate 5 PASS at 28f0b9a [CI](https://github.com/thanks-cohn/sign-all/actions/runs
 
 ## Gate 6 PASS — B PRODUCT CANDIDATE
 e48b3aa4cd0f5cf97d5f9318c88b4aacc2ca1b5e [installed CI](https://github.com/thanks-cohn/sign-all/actions/runs/51459023564) [artifact](https://github.com/thanks-cohn/sign-all/actions/runs/51459023564/artifacts/17715387904). All workflow steps passed. Inner ZIP checksum matches clean local archive above. One integrated installed suite, 12 coordinate cases and 10/10 signing cycles. No skipped extension checks. Upstream-only failures documented separately. Manual owner checks pending. No release.
+
+## Permanent v0.6.0 handoff
+
+Use the [repository ZIP](../Sign-All-foundation-unpacked.zip) and [six permanent gate archives](../artifacts/gates/README.md) for downloads. Historical CI links above document qualification. All six locked builds reproduced the recorded hashes. The root ZIP matches the Gate 6 ZIP byte for byte. No extension code changed.
