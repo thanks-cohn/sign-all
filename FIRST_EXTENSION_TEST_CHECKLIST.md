@@ -1,6 +1,6 @@
 # Sign-All — First Installed Extension Test Checklist
 
-Owner-facing qualification for the first downloadable foundation. Keep this separate from Codex's automated acceptance report. Test with **synthetic or disposable PDFs**, never confidential documents or the only copy of a signed contract. Check a box only after observing the expected result. Record unavailable features as NOT OFFERED, not PASS.
+Owner-facing qualification for the first downloadable foundation and focused product candidate. Follow the tiers in [CODEX_BUILD_REQUEST.md](CODEX_BUILD_REQUEST.md). A = first usable offline foundation; B = polished viewer/editor/signer candidate; C (advanced tools, payments, OCR/Office conversions/certificates) is deferred. Keep this separate from Codex's automated acceptance report. Test with **synthetic or disposable PDFs**, never confidential documents or the only copy of a signed contract. Check a box only after observing the expected result. Record unavailable features as NOT OFFERED, not PASS.
 
 ## 1. Download and installation
 
@@ -19,7 +19,7 @@ unzip ~/Downloads/Sign-All-foundation-unpacked.zip -d ~/Downloads/Sign-All-exten
 find ~/Downloads/Sign-All-extension -name manifest.json
 ```
 
-## 2. Core workflow — required for first acceptance
+## 2. Core workflow — required for checkpoint A
 
 Use a simple one-page PDF and a multi-page PDF with portrait and landscape/rotated pages and known selectable text. Keep originals unchanged.
 
@@ -44,7 +44,17 @@ Use a simple one-page PDF and a multi-page PDF with portrait and landscape/rotat
 - [ ] If signature persistence is offered, it is explicit, and deleting saved signatures removes them from the app. New documents do not unexpectedly reuse a signature.
 - [ ] No claim that a visual signature is a cryptographic certificate signature. No hidden upload or background document processing.
 
-## 4. Additional PDF tools — test only those offered
+## 4. Focused viewer/editor/signer — required for product candidate B
+
+A passing checkpoint A is useful even if B is still being developed. Run the following on a text PDF with a known word and an unrelated annotation/form field.
+
+- [ ] Select and copy original embedded text, then search for the known word. Selection/search actually works, rather than only a raster preview. An image-only scan has an honest limitation.
+- [ ] Page navigation, thumbnails/page numbers, zoom and fit controls are comfortable. The app has a coherent View/Edit/Sign workflow.
+- [ ] Add positioned text and a highlight/annotation; move/resize/delete added content where supported and export. Independently reopen and verify their content or appearance and location.
+- [ ] Draw and import a signature image, place each successfully and export. Typed signatures, dates, initials and other offered tools work as labeled.
+- [ ] Confirm text overlays are not advertised as unrestricted editing of existing text; visual signatures are not described as verified digital signatures.
+
+## 5. Additional targeted PDF tools — test only those offered
 
 Create/download a separate output for each test. Inspect it independently, not merely via the editor preview.
 
@@ -57,7 +67,7 @@ Create/download a separate output for each test. Inspect it independently, not m
 - [ ] Other compression, OCR, conversion or signing/verification features: test only when explicitly qualified and record independent evidence. Do not test with real private keys or sensitive documents during the first test.
 - [ ] Unavailable features are hidden or clearly explained instead of appearing to work.
 
-## 5. Reliability and usability
+## 6. Reliability and usability
 
 - [ ] Test a 10-page PDF and a larger synthetic PDF; no persistent freeze, lost edits or unexpected crash. Long work has clear progress or understandable feedback.
 - [ ] Try a non-PDF or corrupted PDF: clear error, recover by opening a valid PDF.
@@ -68,9 +78,22 @@ Create/download a separate output for each test. Inspect it independently, not m
 - [ ] Close and reopen the app several times. Normal operations do not generate new uncaught errors.
 - [ ] About/Transparency identifies the actual upstream projects, licenses and source, with documented privacy and limitations.
 
-## 6. Owner verdict
+## 7. Inherited-risk regression checks (required for affected workflow)
 
-**Accept the first foundation** only if installation, core signing/export/reopen, offline use and basic document safety all pass. A failed mandatory item means the build is provisional. Additional feature failures should be recorded and corrected or the features disabled before claiming them as supported.
+Use the supplied or generated **synthetic** fixtures, not live confidential contracts.
+
+- [ ] A document already has a filled/editable form and unrelated annotations. Add a signature and export; independently reopen, check field value and interactivity and unrelated annotations are unchanged. No blanket flattening or locking.
+- [ ] Use a four-page PDF with 0°, 90°, 180° and 270° rotation, mixed page dimensions and at least one nonzero crop-box origin. Place distinct marks at known corners/locations at different zooms and then export. Check placement and orientation in the independent reader.
+- [ ] On a synthetic pre-signed or unsupported encrypted/restricted PDF, editor refuses mutations clearly instead of saving changes that silently invalidate protections. If view-only operation is supported, original stays unchanged.
+- [ ] Quickly switch pages and zoom, import a new PDF, then place marks. Old images/signatures/rendering must not appear on the new page/document. Open two editor tabs and verify isolation.
+- [ ] If page operations are enabled, try adding a pending signature then reordering/deleting pages; the app safely commits/remaps or asks to cancel, never shifts a mark to the wrong page. Reopen output.
+- [ ] Save a signature only if explicitly opted in; verify Clear/Delete removes both original and processed saved signatures, including across restart. Without opting in, close/reopen and confirm no remembered signature.
+- [ ] On an offline fresh launch, verify no worker errors or fallback requiring remote assets. Developer Tools/extension errors are clear; no unexpected external calls (IP lookup, CDN, support, update or telemetry).
+- [ ] About/feature labels match the actual installed package, including explicit exclusions (no payments, cloud service or unverified advanced tools).
+
+## 8. Owner verdict
+
+**A QUALIFIED FOUNDATION:** installation, core signing/export/reopen, offline use and required integrity regressions pass. **B PRODUCT CANDIDATE:** A passes plus the minimum B viewer/edit/sign checks; list exactly which optional page/form tools passed. **PROVISIONAL / BLOCKED:** any mandatory A check fails or is unavailable. An optional feature that fails must be disabled or corrected before advertising it. Record observed results, not assumptions.
 
 Record:
 - Build/version/commit and ZIP SHA-256:
@@ -80,6 +103,6 @@ Record:
 - Unexpected requests, errors or crashes:
 - Repro steps and synthetic fixture name:
 - Screenshots or console excerpt (sanitize sensitive data):
-- Overall: ACCEPTED FOUNDATION / PROVISIONAL / REJECTED
+- Overall: B PRODUCT CANDIDATE / A QUALIFIED FOUNDATION / PROVISIONAL / BLOCKED / REJECTED
 
 Do not treat this checklist as completed just because it exists. Codex may produce separate automated evidence, but the owner should mark these manual observations after using the actual downloaded build.
