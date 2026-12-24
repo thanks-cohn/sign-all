@@ -85,6 +85,7 @@ jobs:
           sha256sum ../build/*.zip > ../build/SHA256SUMS
           python build.py
           sha256sum -c ../build/SHA256SUMS
+          python campaign/audit.py
           node geometry.mjs
   crypto:
     runs-on: ubuntu-latest
@@ -106,7 +107,7 @@ jobs:
       - run: |
           python -m pip install reportlab==4.4.9 pyhanko==0.31.0 pymupdf==1.26.6 pillow==12.2.0
           sudo apt-get update && sudo apt-get install -y poppler-utils
-          pdfsig -v
+          pdfsig -v 2>&1 | grep -F "pdfsig version 26.01.0"
           python fixtures.py
           cd campaign
           npm ci --omit=optional --ignore-scripts
@@ -152,6 +153,7 @@ jobs:
           sha256sum ../build/*.zip > ../build/SHA256SUMS
           python build.py
           sha256sum -c ../build/SHA256SUMS
+          python campaign/audit.py
 
           node geometry.mjs
       - run: |
@@ -190,7 +192,7 @@ jobs:
       - run: |
           python -m pip install reportlab==4.4.9 pyhanko==0.31.0 pymupdf==1.26.6 pillow==12.2.0
           sudo apt-get update && sudo apt-get install -y poppler-utils
-          pdfsig -v
+          pdfsig -v 2>&1 | grep -F "pdfsig version 26.01.0"
           cd campaign
           npm ci --omit=optional --ignore-scripts
           python interop.py
@@ -232,6 +234,7 @@ jobs:
           sha256sum ../build/*.zip > ../build/SHA256SUMS
           python build.py
           sha256sum -c ../build/SHA256SUMS
+          python campaign/audit.py
 
           node geometry.mjs
       - run: |
@@ -289,6 +292,7 @@ jobs:
           sha256sum ../build/*.zip > ../build/SHA256SUMS
           python build.py
           sha256sum -c ../build/SHA256SUMS
+          python campaign/audit.py
 
           node geometry.mjs
       - run: |
@@ -300,3 +304,32 @@ jobs:
             exit 1
           }
           echo "::notice::$(grep -E 'UPGRADE' /tmp/result | tr '\n' ' ') $(cat ../build/SHA256SUMS)"
+
+  final:
+    if: contains(github.event.head_commit.message, '[endurance]')
+    needs: [build, baseline, installed, crypto, interoperability, endurance, lifecycle]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: Certified-metrics-*-${{ github.sha }}
+          path: metrics
+      - run: |
+          python - <<'PY'
+          from pathlib import Path
+          import json
+          from collections import Counter
+          runs=[json.loads(f.read_text()) for f in Path('metrics').rglob('metrics-*.json')]
+          assert len(runs)==9
+          assert {r['summary']['seed'] for r in runs}=={701,809,919,1021,1123,1229,1327,1429,1531}
+          counts=Counter()
+          for r in runs:
+              s=r['summary']
+              assert s['sha256']=='71ef4ecbbfbf1d940e21233578b3d1ffbdcdbd3af7b91aa46cce24d275611836'
+              assert not s['issues'] and len(r['cycles'])==s['cycles']==112
+              counts.update(s['counts'])
+          assert min(counts[k] for k in ['sign','interop','tamper','form','visual','undo','annotation','reopen','read'])>=100
+          assert min(counts[k] for k in ['multi','structure','switch'])>=50
+          print('::notice::1008 cycles',dict(counts))
+          PY

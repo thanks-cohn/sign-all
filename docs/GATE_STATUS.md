@@ -138,3 +138,6 @@ Preflight component tab switch retained Lock / Identity in headless Chromium. Ex
 
 ## Gate 14 · institutional evaluation
 0.14.0 71ef4ecbbfbf1d940e21233578b3d1ffbdcdbd3af7b91aa46cce24d275611836 2723013 bytes. About provenance, focus and visible staged checksum added. Two-signature component smoke independently verified. Local loopback responder.py passed 50 DER OCSP comparisons, 50 connection closures and consent refusal. Test harness only, no extension network support. See trust-center/TEXAS.md for dated professional gaps. Gate 15 must rerun full matrix on these bytes.
+
+## Gate 15 · immutable engineering trial requested
+Gate 14 8438be6 [CI](https://github.com/thanks-cohn/sign-all/actions/runs/51569678800) build passed, remaining checks in progress at request time. No runtime change. Verify 71ef4ecbbfbf1d940e21233578b3d1ffbdcdbd3af7b91aa46cce24d275611836 across installation, endurance, upgrade and build. Independent package audit passed locally for 228 files. Qualification withheld pending coverage and external work detailed in the handoff.
