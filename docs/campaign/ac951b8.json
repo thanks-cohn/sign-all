@@ -1,0 +1,24 @@
+{
+  "source": "ac951b84a75fd1954c540db62a1d39c7437565b3",
+  "run": "https://github.com/thanks-cohn/sign-all/actions/runs/51566204043",
+  "jobs": [
+    {
+      "name": "baseline",
+      "url": "https://github.com/thanks-cohn/sign-all/actions/runs/51566204043/job/159373342757",
+      "outcome": "success",
+      "notes": [
+        "Chrome zoom probe -2 [0.800000011920929, 1600, 900] Chrome zoom probe 0 [1, 1280, 720] Chrome zoom probe 2 [1.25, 1024, 576] Chrome zoom probe 3 [1.5, 853, 480] 10 cycles min/median/max {'open': [152, 159.0, 380], 'navigate': [124, 138.0, 151], 'export': [166, 184.5, 195], 'heap': [8950671, 9334572.0, 11719454]} long tasks count/max [0, 0]  a68c46969962f5a4a39f86ca504caa922df8bb4233f0a9ceffb6a9d61a9c0851  ../build/Sign-All-foundation-unpacked.zip"
+      ]
+    }
+  ],
+  "totals": {
+    "success": 1
+  },
+  "artifacts": [
+    {
+      "name": "Certified-baseline-ac951b84a75fd1954c540db62a1d39c7437565b3",
+      "url": "https://github.com/thanks-cohn/sign-all/actions/runs/51566204043/artifacts/17759577655",
+      "outerDigest": "sha256:a7670a01f76454f8e09523fe327cd8060c7ff5461e026803ee4f27789901fd82"
+    }
+  ]
+}

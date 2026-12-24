@@ -1,0 +1,48 @@
+{
+  "source": "747030200737f2c384f2870a9efbfd61d93c4fcb",
+  "run": "https://github.com/thanks-cohn/sign-all/actions/runs/51567323951",
+  "jobs": [
+    {
+      "name": "installed",
+      "url": "https://github.com/thanks-cohn/sign-all/actions/runs/51567323951/job/159377106318",
+      "outcome": "success",
+      "notes": [
+        "Chrome zoom probe -2 [0.800000011920929, 1600, 900] Chrome zoom probe 0 [1, 1280, 720] Chrome zoom probe 2 [1.25, 1024, 576] Chrome zoom probe 3 [1.5, 853, 480] 10 cycles min/median/max {'open': [129, 153.5, 405], 'navigate': [120, 143.0, 146], 'export': [133, 142.0, 173], 'heap': [9030801, 9582271.0, 12180472]} long tasks count/max [0, 0]  e71d4e2a6323deaf971084578f499ca1bb783cb36c150af3f1df82c6bfe817fd  ../build/Certified-0.8.0.zip",
+        "Google Chrome for Testing 159.0.8154.112 "
+      ]
+    },
+    {
+      "name": "build",
+      "url": "https://github.com/thanks-cohn/sign-all/actions/runs/51567323951/job/159377106625",
+      "outcome": "success"
+    },
+    {
+      "name": "baseline",
+      "url": "https://github.com/thanks-cohn/sign-all/actions/runs/51567323951/job/159377106701",
+      "outcome": "success",
+      "notes": [
+        "Chrome zoom probe -2 [0.800000011920929, 1600, 900] Chrome zoom probe 0 [1, 1280, 720] Chrome zoom probe 2 [1.25, 1024, 576] Chrome zoom probe 3 [1.5, 853, 480] 10 cycles min/median/max {'open': [130, 151.5, 403], 'navigate': [126, 142.0, 144], 'export': [133, 134.0, 136], 'heap': [8968103, 9503046.5, 10734661]} long tasks count/max [0, 0]  a68c46969962f5a4a39f86ca504caa922df8bb4233f0a9ceffb6a9d61a9c0851  ../build/Sign-All-foundation-unpacked.zip"
+      ]
+    },
+    {
+      "name": "crypto",
+      "url": "https://github.com/thanks-cohn/sign-all/actions/runs/51567323951/job/159377106854",
+      "outcome": "success"
+    }
+  ],
+  "totals": {
+    "success": 4
+  },
+  "artifacts": [
+    {
+      "name": "Certified-baseline-747030200737f2c384f2870a9efbfd61d93c4fcb",
+      "url": "https://github.com/thanks-cohn/sign-all/actions/runs/51567323951/artifacts/17760136889",
+      "outerDigest": "sha256:d0d4ea84510d3a13aff260663ca692c9d421bbb2014a73420ab05fa30df0ff8c"
+    },
+    {
+      "name": "Certified-candidate-747030200737f2c384f2870a9efbfd61d93c4fcb",
+      "url": "https://github.com/thanks-cohn/sign-all/actions/runs/51567323951/artifacts/17760074756",
+      "outerDigest": "sha256:c7111c89fe43dd2ee7566ab49d13b1a31fda4894653d4921dc85b61d726a1a86"
+    }
+  ]
+}

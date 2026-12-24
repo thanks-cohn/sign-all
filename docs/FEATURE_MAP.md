@@ -1,4 +1,7 @@
 | Reader path | Output | reader/test.py coverage |
+
+**Campaign I · synthetic evaluation only** — [Handoff and outstanding requirements](CAMPAIGN_I_HANDOFF.md) · [Regression evidence](REGRESSION_REPORT.md)
+The campaign handoff supersedes earlier product descriptions below.
 |---|---|---|
 | launch.js | Action opens local tab | toolbar, native only |
 | reader.js openFile | Per-tab immutable input copy, first render or refusal | chooser, broken replacement, hashes |

@@ -1,0 +1,144 @@
+{
+  "source": "2ba16da13771a088ce737be715df18ee40ba5434",
+  "run": "https://github.com/thanks-cohn/sign-all/actions/runs/51568681439",
+  "jobs": [
+    {
+      "name": "interoperability",
+      "url": "https://github.com/thanks-cohn/sign-all/actions/runs/51568681439/job/159381677405",
+      "outcome": "success"
+    },
+    {
+      "name": "crypto",
+      "url": "https://github.com/thanks-cohn/sign-all/actions/runs/51568681439/job/159381677710",
+      "outcome": "success"
+    },
+    {
+      "name": "installed",
+      "url": "https://github.com/thanks-cohn/sign-all/actions/runs/51568681439/job/159381677806",
+      "outcome": "success",
+      "notes": [
+        "Chrome zoom probe -2 [0.800000011920929, 1600, 900] Chrome zoom probe 0 [1, 1280, 720] Chrome zoom probe 2 [1.25, 1024, 576] Chrome zoom probe 3 [1.5, 853, 480] 10 cycles min/median/max {'open': [125, 151.5, 163], 'navigate': [56, 140.0, 146], 'export': [133, 135.0, 159], 'heap': [9571693, 10507242.0, 12986657]} long tasks count/max [0, 0]  02f95d733453734e4b1f9786f5e7a26292911ed03b652f2e690bdf69081295cf  ../build/Certified-0.13.0.zip",
+        "Google Chrome for Testing 159.0.8154.112 "
+      ]
+    },
+    {
+      "name": "build",
+      "url": "https://github.com/thanks-cohn/sign-all/actions/runs/51568681439/job/159381677859",
+      "outcome": "success"
+    },
+    {
+      "name": "endurance (1531)",
+      "url": "https://github.com/thanks-cohn/sign-all/actions/runs/51568681439/job/159381677975",
+      "outcome": "failure"
+    },
+    {
+      "name": "endurance (1123)",
+      "url": "https://github.com/thanks-cohn/sign-all/actions/runs/51568681439/job/159381677980",
+      "outcome": "failure"
+    },
+    {
+      "name": "baseline",
+      "url": "https://github.com/thanks-cohn/sign-all/actions/runs/51568681439/job/159381678025",
+      "outcome": "success",
+      "notes": [
+        "Chrome zoom probe -2 [0.800000011920929, 1600, 900] Chrome zoom probe 0 [1, 1280, 720] Chrome zoom probe 2 [1.25, 1024, 576] Chrome zoom probe 3 [1.5, 853, 480] 10 cycles min/median/max {'open': [153, 275.0, 431], 'navigate': [118, 132.5, 141], 'export': [167, 183.5, 186], 'heap': [9062809, 10155506.0, 10847504]} long tasks count/max [0, 0]  a68c46969962f5a4a39f86ca504caa922df8bb4233f0a9ceffb6a9d61a9c0851  ../build/Sign-All-foundation-unpacked.zip"
+      ]
+    },
+    {
+      "name": "endurance (919)",
+      "url": "https://github.com/thanks-cohn/sign-all/actions/runs/51568681439/job/159381678123",
+      "outcome": "failure"
+    },
+    {
+      "name": "endurance (1229)",
+      "url": "https://github.com/thanks-cohn/sign-all/actions/runs/51568681439/job/159381678182",
+      "outcome": "failure"
+    },
+    {
+      "name": "endurance (701)",
+      "url": "https://github.com/thanks-cohn/sign-all/actions/runs/51568681439/job/159381678186",
+      "outcome": "failure"
+    },
+    {
+      "name": "endurance (809)",
+      "url": "https://github.com/thanks-cohn/sign-all/actions/runs/51568681439/job/159381678187",
+      "outcome": "failure"
+    },
+    {
+      "name": "endurance (1021)",
+      "url": "https://github.com/thanks-cohn/sign-all/actions/runs/51568681439/job/159381678210",
+      "outcome": "failure"
+    },
+    {
+      "name": "endurance (1327)",
+      "url": "https://github.com/thanks-cohn/sign-all/actions/runs/51568681439/job/159381678218",
+      "outcome": "failure"
+    },
+    {
+      "name": "endurance (1429)",
+      "url": "https://github.com/thanks-cohn/sign-all/actions/runs/51568681439/job/159381678337",
+      "outcome": "failure"
+    }
+  ],
+  "totals": {
+    "success": 5,
+    "failure": 9
+  },
+  "artifacts": [
+    {
+      "name": "Certified-metrics-1021-2ba16da13771a088ce737be715df18ee40ba5434",
+      "url": "https://github.com/thanks-cohn/sign-all/actions/runs/51568681439/artifacts/17761365541",
+      "outerDigest": "sha256:b73bd441e47841c13b1c46ec3dc52ece74f79959712c36e68cde0531d21f77ac"
+    },
+    {
+      "name": "Certified-metrics-1229-2ba16da13771a088ce737be715df18ee40ba5434",
+      "url": "https://github.com/thanks-cohn/sign-all/actions/runs/51568681439/artifacts/17761331656",
+      "outerDigest": "sha256:c36a0b4aa86b5a7b682593045b09d9fbf79ff59b913afd5a43799aee0ac6de31"
+    },
+    {
+      "name": "Certified-metrics-1327-2ba16da13771a088ce737be715df18ee40ba5434",
+      "url": "https://github.com/thanks-cohn/sign-all/actions/runs/51568681439/artifacts/17761068062",
+      "outerDigest": "sha256:168e8cd104af7df305d6f192d6ab42f57f175b97a0d33872a6dd21bd95aa6684"
+    },
+    {
+      "name": "Certified-metrics-701-2ba16da13771a088ce737be715df18ee40ba5434",
+      "url": "https://github.com/thanks-cohn/sign-all/actions/runs/51568681439/artifacts/17760861941",
+      "outerDigest": "sha256:3e1faeabf06d8d51a2e062408a3ec4b6771b823614444e98137297c6de5ef8cf"
+    },
+    {
+      "name": "Certified-metrics-919-2ba16da13771a088ce737be715df18ee40ba5434",
+      "url": "https://github.com/thanks-cohn/sign-all/actions/runs/51568681439/artifacts/17760594715",
+      "outerDigest": "sha256:0e8cbe7b5a8d126f051941598f34169431dd1f22f803eb36cff04f0ca04ebad9"
+    },
+    {
+      "name": "Certified-candidate-2ba16da13771a088ce737be715df18ee40ba5434",
+      "url": "https://github.com/thanks-cohn/sign-all/actions/runs/51568681439/artifacts/17760354730",
+      "outerDigest": "sha256:519c90b0e70663956a70a33a7e751155fe632881104bd5de3a54ac1d42968537"
+    },
+    {
+      "name": "Certified-baseline-2ba16da13771a088ce737be715df18ee40ba5434",
+      "url": "https://github.com/thanks-cohn/sign-all/actions/runs/51568681439/artifacts/17760113862",
+      "outerDigest": "sha256:24309e8b80cc924af6e3f573e8fe4c4df2e0f0afba794d70cb66cae86ff704dd"
+    },
+    {
+      "name": "Certified-metrics-1429-2ba16da13771a088ce737be715df18ee40ba5434",
+      "url": "https://github.com/thanks-cohn/sign-all/actions/runs/51568681439/artifacts/17759944520",
+      "outerDigest": "sha256:fe7a4e563fc8668a03a48e9195f1bc8106753aed46596e40de30aa5abad93a7f"
+    },
+    {
+      "name": "Certified-metrics-1531-2ba16da13771a088ce737be715df18ee40ba5434",
+      "url": "https://github.com/thanks-cohn/sign-all/actions/runs/51568681439/artifacts/17759834740",
+      "outerDigest": "sha256:338e8ed6fbbe3bcf97d6d6ed56fb7be1b81f834a7320b504b35b9a77b4a82fb4"
+    },
+    {
+      "name": "Certified-metrics-1123-2ba16da13771a088ce737be715df18ee40ba5434",
+      "url": "https://github.com/thanks-cohn/sign-all/actions/runs/51568681439/artifacts/17759808602",
+      "outerDigest": "sha256:d38b5ae81b7060af20609fddb8472e739dfd06aed063ce2f940ed76efb348d03"
+    },
+    {
+      "name": "Certified-metrics-809-2ba16da13771a088ce737be715df18ee40ba5434",
+      "url": "https://github.com/thanks-cohn/sign-all/actions/runs/51568681439/artifacts/17759643784",
+      "outerDigest": "sha256:f0f5e348d366258aa87f4605c9e945a356984564fa776768a8bee6b3d7c99707"
+    }
+  ]
+}

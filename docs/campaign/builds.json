@@ -1,0 +1,82 @@
+[
+  {
+    "gate": "6.5",
+    "commit": "4c3c2df05c21d1c8ee0eaea1bc1cb4c0b8c969f5",
+    "version": "0.6.5",
+    "bytes": 2441094,
+    "sha256": "7ea0807c7104de2a6919ed9f6e9fdd920bd5c0a1961753b9506c201d6492e7c6",
+    "filename": "Certified-gate-6.5-4c3c2df.zip"
+  },
+  {
+    "gate": "7",
+    "commit": "d015574652af06a89d38969ad541f2ac3102dbc9",
+    "version": "0.7.0",
+    "bytes": 2716213,
+    "sha256": "b64e07c5d2718a536d6f2af2ddfe3ea967ec6e5679ec1d42949bf3409b1dcd20",
+    "filename": "Certified-gate-7-d015574.zip"
+  },
+  {
+    "gate": "8",
+    "commit": "747030200737f2c384f2870a9efbfd61d93c4fcb",
+    "version": "0.8.0",
+    "bytes": 2719487,
+    "sha256": "e71d4e2a6323deaf971084578f499ca1bb783cb36c150af3f1df82c6bfe817fd",
+    "filename": "Certified-gate-8-7470302.zip"
+  },
+  {
+    "gate": "9",
+    "commit": "e632bf9788f0eb6a80635ec882d5fee1ec9a0312",
+    "version": "0.9.0",
+    "bytes": 2720937,
+    "sha256": "e8dd61a4c5b8532c225e28ba2c501da1258aece93f0ba8bc7b4ca2d943f488ac",
+    "filename": "Certified-gate-9-e632bf9.zip"
+  },
+  {
+    "gate": "10",
+    "commit": "6cc2b5216520d3457b0318832576ef66b4d1d3bb",
+    "version": "0.10.0",
+    "bytes": 2721146,
+    "sha256": "f4488e08cb9076b7701dacb1d7be606d3e138f58edcd83902bb9ffe7575bea14",
+    "filename": "Certified-gate-10-6cc2b52.zip"
+  },
+  {
+    "gate": "11",
+    "commit": "79a5eac0a88f20b6aabad2e78bca6bcba5c78335",
+    "version": "0.10.0",
+    "bytes": 2721146,
+    "sha256": "f4488e08cb9076b7701dacb1d7be606d3e138f58edcd83902bb9ffe7575bea14",
+    "filename": "Certified-gate-11-79a5eac.zip"
+  },
+  {
+    "gate": "12",
+    "commit": "79f9ec01ae8d3185fe450eeffcc162eaea256f2f",
+    "version": "0.12.0",
+    "bytes": 2722377,
+    "sha256": "e7535b5f287dab5c7878f243c2d3a6380b0cf15d26bfd244d2e9ae7526ca79bf",
+    "filename": "Certified-gate-12-79f9ec0.zip"
+  },
+  {
+    "gate": "13",
+    "commit": "9aa299c0d189d5c96795caa94a6d6e8f57ffa03d",
+    "version": "0.13.1",
+    "bytes": 2722632,
+    "sha256": "de5fe982fba98fd4a0119615a6574fa46e15a47f9273fc1beeaf81e9b206e18f",
+    "filename": "Certified-gate-13-9aa299c.zip"
+  },
+  {
+    "gate": "14",
+    "commit": "8438be6d85dd27dffb764b290a0b898c4bb1b270",
+    "version": "0.14.0",
+    "bytes": 2723013,
+    "sha256": "71ef4ecbbfbf1d940e21233578b3d1ffbdcdbd3af7b91aa46cce24d275611836",
+    "filename": "Certified-gate-14-8438be6.zip"
+  },
+  {
+    "gate": "15",
+    "commit": "85d4dea45efb5ce0132cb0b92b22047243e3d88e",
+    "version": "0.14.0",
+    "bytes": 2723013,
+    "sha256": "71ef4ecbbfbf1d940e21233578b3d1ffbdcdbd3af7b91aa46cce24d275611836",
+    "filename": "Certified-gate-15-85d4dea.zip"
+  }
+]

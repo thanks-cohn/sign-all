@@ -1,0 +1,64 @@
+{
+  "source": "8438be6d85dd27dffb764b290a0b898c4bb1b270",
+  "run": "https://github.com/thanks-cohn/sign-all/actions/runs/51569678800",
+  "jobs": [
+    {
+      "name": "crypto",
+      "url": "https://github.com/thanks-cohn/sign-all/actions/runs/51569678800/job/159384999563",
+      "outcome": "success"
+    },
+    {
+      "name": "build",
+      "url": "https://github.com/thanks-cohn/sign-all/actions/runs/51569678800/job/159385000107",
+      "outcome": "success"
+    },
+    {
+      "name": "installed",
+      "url": "https://github.com/thanks-cohn/sign-all/actions/runs/51569678800/job/159385000148",
+      "outcome": "success",
+      "notes": [
+        "Chrome zoom probe -2 [0.800000011920929, 1600, 900] Chrome zoom probe 0 [1, 1280, 720] Chrome zoom probe 2 [1.25, 1024, 576] Chrome zoom probe 3 [1.5, 853, 480] 10 cycles min/median/max {'open': [133, 155.0, 399], 'navigate': [127, 139.0, 151], 'export': [155, 166.5, 291], 'heap': [9252908, 9882559.0, 11065401]} long tasks count/max [0, 0]  71ef4ecbbfbf1d940e21233578b3d1ffbdcdbd3af7b91aa46cce24d275611836  ../build/Certified-0.14.0.zip",
+        "Google Chrome for Testing 159.0.8154.112 "
+      ]
+    },
+    {
+      "name": "interoperability",
+      "url": "https://github.com/thanks-cohn/sign-all/actions/runs/51569678800/job/159385000171",
+      "outcome": "success"
+    },
+    {
+      "name": "baseline",
+      "url": "https://github.com/thanks-cohn/sign-all/actions/runs/51569678800/job/159385000253",
+      "outcome": "success",
+      "notes": [
+        "Chrome zoom probe -2 [0.800000011920929, 1600, 900] Chrome zoom probe 0 [1, 1280, 720] Chrome zoom probe 2 [1.25, 1024, 576] Chrome zoom probe 3 [1.5, 853, 480] 10 cycles min/median/max {'open': [127, 147.5, 154], 'navigate': [129, 142.5, 146], 'export': [119, 134.5, 389], 'heap': [8838401, 9310989.5, 12118143]} long tasks count/max [0, 0]  a68c46969962f5a4a39f86ca504caa922df8bb4233f0a9ceffb6a9d61a9c0851  ../build/Sign-All-foundation-unpacked.zip"
+      ]
+    },
+    {
+      "name": "endurance",
+      "url": "https://github.com/thanks-cohn/sign-all/actions/runs/51569678800/job/159385002154",
+      "outcome": "skipped"
+    },
+    {
+      "name": "lifecycle",
+      "url": "https://github.com/thanks-cohn/sign-all/actions/runs/51569678800/job/159385002894",
+      "outcome": "skipped"
+    }
+  ],
+  "totals": {
+    "success": 5,
+    "skipped": 2
+  },
+  "artifacts": [
+    {
+      "name": "Certified-candidate-8438be6d85dd27dffb764b290a0b898c4bb1b270",
+      "url": "https://github.com/thanks-cohn/sign-all/actions/runs/51569678800/artifacts/17761059683",
+      "outerDigest": "sha256:831751461c5509563f83f48cca36ec4d46cb213091763c244c0780a49e3c7d22"
+    },
+    {
+      "name": "Certified-baseline-8438be6d85dd27dffb764b290a0b898c4bb1b270",
+      "url": "https://github.com/thanks-cohn/sign-all/actions/runs/51569678800/artifacts/17760727454",
+      "outerDigest": "sha256:7c6effc2f7dddda3fdc98ebf80509907d46b83d751e7c53931347dca94808112"
+    }
+  ]
+}

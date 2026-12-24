@@ -1,5 +1,7 @@
 # Certified! Campaign I • provisional engineering branch
 
+**Campaign I · synthetic evaluation only** — [Handoff and outstanding requirements](docs/CAMPAIGN_I_HANDOFF.md) · [Regression evidence](docs/REGRESSION_REPORT.md) · [Download trial ZIP](https://raw.githubusercontent.com/thanks-cohn/sign-all/certified-cryptographic-trust/artifacts/campaign/Certified-gate-15-85d4dea.zip)
+
 Use `certified-cryptographic-trust` only. This is an offline evaluation build for synthetic documents and disposable identities. **No public release, professional certification, notarization or independent identity assurance.** The original v0.6.0 reader and archives remain unchanged.
 
 [Trust Center](docs/trust-center/README.md) · [Gate evidence](docs/GATE_STATUS.md) · [Manual checks](docs/trust-center/ACCEPTANCE.md) · [Source decisions](docs/CRYPTO_EXTRACTION_INVENTORY.md)

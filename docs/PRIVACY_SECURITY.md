@@ -1,5 +1,8 @@
 No API or host permissions. chrome.action creates a packaged tab. Document bytes and search stay in that tab, except explicit clipboard use. No scripting manager, annotation links or attachment UI. CSP restricts connections/scripts to self, permits inline styling for positioning, denies objects and frames. No storage, no document write path. Close the tab to release its session. Limit 50 MiB, 500 pages, 16M canvas pixels and 8192 px per edge. These are not total decoded-memory bounds. Use synthetic files during qualification.
 
+**Campaign I · synthetic evaluation only** — [Handoff and outstanding requirements](CAMPAIGN_I_HANDOFF.md) · [Regression evidence](REGRESSION_REPORT.md)
+The campaign handoff supersedes earlier product descriptions below.
+
 Runtime from pdfjs-dist 6.5.438. SHA256 of pdf.min.mjs 3a88402882cfa3e7e72c2c9b5149f52f0f88baf1c5b62aa11a41abdbc2072440 and pdf.worker.min.mjs 1e64c8240e54735ec5913b37acd5134747799cb8c6bb3777c70adbc01232d2aa. Stock worker includes dormant WebAssembly calls. useWasm false, no CSP grant. isEvalSupported passed defensively, not relied on in v6. No sandbox module. Build rejects binary magic and common embedded WASM header.
 
 Gate 3 changes persistence only when the user checks Remember. A single processed PNG replaces any previous saved signature in extension-origin localStorage across tabs. Delete saved signature removes it. No raw file, vector, IP lookup, auto-placement or sync. Pending or downloaded copies are separate. Visual signatures offer no validation.
