@@ -98,3 +98,6 @@ button:focus-visible,input:focus-visible{outline:3px solid #2c83cd;outline-offse
   header strong{font-size:16px;margin-right:2px}
   #query{width:100px}
 }
+#review{max-width:min(94vw,680px);margin:auto;padding:22px}
+#details{white-space:pre-wrap;overflow-wrap:anywhere;max-height:42vh;overflow:auto;font-size:14px}
+#verdict{font-weight:bold}

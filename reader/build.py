@@ -7,7 +7,7 @@ dist=Path('node_modules/pdfjs-dist')
 version=json.loads(Path('package.json').read_text())['version']
 manifest=json.loads(Path('app/manifest.json').read_text())
 assert manifest['version']==version and manifest['manifest_version']==3
-assets='SignPDF-LICENSE app.css document.js forms.js index.html launch.js manifest.json marks.js pages.js reader.js sign.js worker.js'.split()
+assets='SignPDF-LICENSE app.css document.js forms.js index.html launch.js manifest.json marks.js pages.js reader.js sign.js worker.js trust.js'.split()
 files={name:Path('app')/name for name in assets}
 assert set(Path('app').iterdir())==set(files.values())
 assert not Path('app').is_symlink()
@@ -25,6 +25,17 @@ for name in ['jbig2','openjpeg']:
     for f in [name+'_nowasm_fallback.js','LICENSE_'+name.upper(),'LICENSE_PDFJS_'+name.upper()]:
         files['decoders/'+f]=dist/'wasm'/f
 base.mkdir(exist_ok=True)
+tool=Path('campaign/node_modules/.bin/esbuild')
+bundle=base/'trust-worker.mjs'
+subprocess.run([tool,'campaign/worker.mjs','--bundle','--minify','--format=esm','--platform=browser','--outfile='+str(bundle)],check=True)
+assert not re.search(rb'\b(?:eval|import|new Function)\s*\(',bundle.read_bytes())
+files['trust-worker.mjs']=bundle
+lock=json.loads(Path('campaign/package-lock.json').read_text())
+for key,info in lock['packages'].items():
+    if not key or info.get('optional') or 'esbuild' in key:continue
+    folder=Path('campaign')/key
+    license_file=next(folder.glob('LICENSE*'))
+    files['licenses/'+key.replace('/','-')+'-'+info['version']+'.txt']=license_file
 archive=base/f'Certified-{version}.zip'
 assert len(files)==len(set(name.casefold() for name in files))
 for name in assets:

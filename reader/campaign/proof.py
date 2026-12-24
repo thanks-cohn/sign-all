@@ -32,9 +32,11 @@ def check(path,count,expected=True):
         status=validate_pdf_signature(sig,signer_validation_context=ValidationContext(trust_roots=[sig.signer_cert],allow_fetching=False))
         print(sig.field_name,status.summary(),status.coverage)
         assert (status.valid and status.intact)==expected
-    result=subprocess.run(['pdfsig','-nocert',str(path)],capture_output=True,text=True,check=True).stdout
+    proc=subprocess.run(['pdfsig','-nocert',str(path)],capture_output=True,text=True)
+    result=proc.stdout
+    assert proc.returncode in ((0,) if expected else (0,1)),proc.returncode
     assert result.count('Signature is Valid.')==(count if expected else 0),result
-    if not expected: assert 'Digest Mismatch' in result or 'Signature is Invalid' in result
+    if not expected: assert result.count('Digest Mismatch')+result.count('Signature is Invalid')==count,result
     print(path.name, hashlib.sha256(raw).hexdigest())
 
 if __name__=='__main__':

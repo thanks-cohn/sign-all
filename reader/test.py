@@ -163,12 +163,23 @@ def exercise(p):
         preserved(doc)
         assert len(doc[0].get_images())>=4
     print('Edit round trip passed')
+    def inspect_file(name,expected):
+        p.click('#verify')
+        expect(p.locator('#verdict')).to_contain_text(expected)
+        with p.expect_download() as download:p.click('#report')
+        report=json.loads(download.value.path().read_bytes())
+        assert report['sha256']==hashlib.sha256((fixtures/name).read_bytes()).hexdigest()
+        assert report['anchors']=='none' and report['identity']=='unverified'
+        p.locator('#review form button').click()
+        return report
     load('signed.pdf')
+    assert len(inspect_file('signed.pdf','intact signed ranges')['signatures'])==1
     expect(p.locator('#edit')).to_be_hidden()
     p.set_input_files('#file',fixtures/'locked.pdf')
     expect(p.locator('footer')).to_contain_text('Cannot open')
     expect(p.locator('#edit')).to_be_hidden()
     load('unsigned.pdf')
+    inspect_file('unsigned.pdf','unsigned fields')
     expect(p.locator('#edit')).to_be_visible()
     load('fields.pdf')
     p.click('#sign')

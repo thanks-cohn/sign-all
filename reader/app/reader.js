@@ -46,6 +46,7 @@ async function show(session, number, mode, hit) {
     if (session !== current) {
       current?.task.destroy()
       current = session
+      $("#verify").disabled=false
       pending = null
       $('#name').textContent = session.name
       $('#query').value = ''
@@ -325,3 +326,6 @@ action('forms',async s=>{
   })
   dialog.showModal()
 })
+
+import {review} from './trust.js'
+$('#verify').onclick=()=>{if(current && !pending && !busy)review(current)}
