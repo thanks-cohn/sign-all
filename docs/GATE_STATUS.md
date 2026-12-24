@@ -114,3 +114,8 @@ Gate 7 d015574 all four jobs passed, installed median open 407.5 ms over thresho
 
 ## Gate 10 · bounded co-signing candidate
 0.10.0 f4488e08cb9076b7701dacb1d7be606d3e138f58edcd83902bb9ffe7575bea14 2721146 bytes. Only append to an exact tab-prepared digest with a distinct signer, maximum four. No external signed mutations. Reject Lock, FieldMDP and seed restrictions. Local component downloads passed both independent validators, earlier prefix equality and field preservation. Signed output 989bcb8c4e39db75de142b424e510cdbe4fa1a7b9da717a883901e9c781c83c6. External policy semantics still unsupported.
+
+Gate 9 e632bf9 all four jobs passed. Gate 10 6cc2b52 [run](https://github.com/thanks-cohn/sign-all/actions/runs/51567765106) requested.
+
+## Gate 11 · unchanged Gate 10 runtime
+reader/campaign python interop.py passed four synthetic samples (four intact signature checks, two invalid per engine). Exact files and hashes in docs/trust-center/samples. Acrobat review pending. Separate independence of signer identity, time and integrity per ACROBAT.md.
