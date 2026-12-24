@@ -19,7 +19,7 @@ Each row links to job outcomes and available annotations. Skipped jobs give no e
 | [2ba16da](campaign/2ba16da.json) | 5 | 9 | 0 |
 | [9aa299c](campaign/9aa299c.json) | 19 | 0 | 0 |
 | [8438be6](campaign/8438be6.json) | 5 | 0 | 2 |
-| [85d4dea](campaign/85d4dea.json) | 18 | 0 | 0 |
+| [85d4dea](campaign/85d4dea.json) | 20 | 0 | 0 |
 
 ## Final installed matrix
 
@@ -27,6 +27,7 @@ Each seed ran a shuffled mixture of workflows. Times include automation and veri
 
 | Seed | Cycles | Median ms | p95 ms | First / last cleaned heap bytes | Issues |
 |---|---:|---:|---:|---|---|
+| 701 | 112 | 559.5 | 5765 | 5417092 / 6375912 | None |
 | 809 | 112 | 409.0 | 5072 | 5625616 / 6383428 | None |
 | 919 | 112 | 423.0 | 4758 | 5617296 / 6341660 | None |
 | 1021 | 112 | 404.0 | 4796 | 5794856 / 6361552 | None |
@@ -36,7 +37,7 @@ Each seed ran a shuffled mixture of workflows. Times include automation and veri
 | 1429 | 112 | 423.5 | 4960 | 5675072 / 6383828 | None |
 | 1531 | 112 | 414.0 | 4856 | 5590124 / 6369896 | None |
 
-Across 896 completed cycles, overlapping counters were 96 annotation, 96 form, 144 interop, 48 multi, 384 read, 96 reopen, 144 sign, 48 structure, 48 switch, 96 tamper, 96 undo, 96 visual.
+Across 1008 completed cycles, overlapping counters were 108 annotation, 108 form, 162 interop, 54 multi, 432 read, 108 reopen, 162 sign, 54 structure, 54 switch, 108 tamper, 108 undo, 108 visual.
 
 ## Scope and limits
 

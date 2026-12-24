@@ -125,7 +125,11 @@
     {
       "name": "endurance (701)",
       "url": "https://github.com/thanks-cohn/sign-all/actions/runs/51569841828/job/159385552930",
-      "outcome": null
+      "outcome": "success",
+      "notes": [
+        "RESULT {\"seed\": 701, \"cycles\": 112, \"sha256\": \"71ef4ecbbfbf1d940e21233578b3d1ffbdcdbd3af7b91aa46cce24d275611836\", \"counts\": {\"switch\": 6, \"read\": 48, \"sign\": 18, \"interop\": 18, \"tamper\": 12, \"form\": 12, \"visual\": 12, \"undo\": 12, \"annotation\": 12, \"reopen\": 12, \"multi\": 6, \"structure\": 6}, \"p50\": 559.5, \"p95\": 5765, \"heap\": [6984205, 22043867], \"clean_heap\": [5417092, 5834184, 6144688, 6160664, 6314380, 6350504, 6375912], \"issues\": []} stalls [12, 102]  71ef4ecbbfbf1d940e21233578b3d1ffbdcdbd3af7b91aa46cce24d275611836  ../build/Certified-0.14.0.zip",
+        "Google Chrome for Testing 159.0.8154.112 "
+      ]
     },
     {
       "name": "endurance (1021)",
@@ -135,11 +139,18 @@
         "RESULT {\"seed\": 1021, \"cycles\": 112, \"sha256\": \"71ef4ecbbfbf1d940e21233578b3d1ffbdcdbd3af7b91aa46cce24d275611836\", \"counts\": {\"read\": 48, \"sign\": 18, \"interop\": 18, \"tamper\": 12, \"form\": 12, \"visual\": 12, \"undo\": 12, \"annotation\": 12, \"reopen\": 12, \"multi\": 6, \"structure\": 6, \"switch\": 6}, \"p50\": 404.0, \"p95\": 4796, \"heap\": [7502958, 21134797], \"clean_heap\": [5794856, 5984956, 6186804, 6215984, 6311152, 6354368, 6361552], \"issues\": []} stalls [12, 70]  71ef4ecbbfbf1d940e21233578b3d1ffbdcdbd3af7b91aa46cce24d275611836  ../build/Certified-0.14.0.zip",
         "Google Chrome for Testing 159.0.8154.112 "
       ]
+    },
+    {
+      "name": "final",
+      "url": "https://github.com/thanks-cohn/sign-all/actions/runs/51569841828/job/159387952113",
+      "outcome": "success",
+      "notes": [
+        "1008 cycles {'read': 432, 'sign': 162, 'interop': 162, 'tamper': 108, 'form': 108, 'visual': 108, 'undo': 108, 'annotation': 108, 'reopen': 108, 'multi': 54, 'structure': 54, 'switch': 54}"
+      ]
     }
   ],
   "totals": {
-    "success": 18,
-    "in_progress": 1
+    "success": 20
   },
   "artifacts": [
     {
@@ -171,6 +182,11 @@
       "name": "Certified-metrics-1531-85d4dea45efb5ce0132cb0b92b22047243e3d88e",
       "url": "https://github.com/thanks-cohn/sign-all/actions/runs/51569841828/artifacts/17761663538",
       "outerDigest": "sha256:2f2d486cf5bafbc656097ed5960bfde58acf8e2910e335a211f4f8bcfb56f6bf"
+    },
+    {
+      "name": "Certified-metrics-701-85d4dea45efb5ce0132cb0b92b22047243e3d88e",
+      "url": "https://github.com/thanks-cohn/sign-all/actions/runs/51569841828/artifacts/17761424433",
+      "outerDigest": "sha256:fc0c89dfbf5a6421d4306052f3e0e626dfab0fe01e69bc346dddfe081ede071d"
     },
     {
       "name": "Certified-baseline-85d4dea45efb5ce0132cb0b92b22047243e3d88e",
