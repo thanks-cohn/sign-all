@@ -46,6 +46,8 @@ async function show(session, number, mode, hit) {
     if (session !== current) {
       current?.task.destroy()
       current = session
+      $('#signedDownload').hidden=true
+      $('#secure').hidden=!session.safe
       $("#verify").disabled=false
       pending = null
       $('#name').textContent = session.name
@@ -328,5 +330,38 @@ action('forms',async s=>{
   dialog.showModal()
 })
 
-import {review,lock} from './trust.js'
+import {review,lock,prepare,download} from './trust.js'
 $('#verify').onclick=()=>{if(current && !pending && !busy)review(current)}
+
+$('#secure').onclick=async()=>{
+  const s=current,ticket=generation
+  if(!s || busy || pending || !s.safe || s.incomplete)return
+  if(s.dirty || s.marks.length)return status('Save a copy first, then review the committed pages.')
+  if(s.bytes.length>24000000 || s.doc.numPages>100)return status('Secure Sign supports up to 24 MB and 100 pages.')
+  busy=true
+  const valid=()=>ticket===generation && s===current && !s.incomplete
+  try{
+    status('Checking pages before signing…')
+    for(let n=1;n<=s.doc.numPages;n++){
+      const page=await s.doc.getPage(n)
+      const unit=page.getViewport({scale:1})
+      const preview=await paint(page,Math.min(1,512/Math.max(unit.width,unit.height)))
+      await preview.task.promise
+      preview.canvas.width=0
+      if(!valid())throw Error('Incomplete or changed document. Signing stopped.')
+    }
+    const result=await prepare(s,valid)
+    if(!result)return status('Signing canceled.')
+    const file=new File([result.bytes],s.name.replace(/\.pdf$/i,'')+'-signed.pdf',{type:'application/pdf'})
+    if(!await openFile(file,true))return
+    current.prepared=result.sha256
+    $('#signedDownload').hidden=false
+    status('Signed copy prepared • Verify before sharing')
+  }catch(error){status(error.message)}
+  finally{busy=false}
+}
+$('#signedDownload').onclick=()=>{
+  if(!current?.prepared || busy || pending)return
+  download(new Blob([current.bytes],{type:'application/pdf'}),current.name)
+  status('Download requested. Check Downloads. You can retry without signing again.')
+}

@@ -42,12 +42,15 @@ export async function review(session){
   }catch(error){if(!controller.signal.aborted)verdict.textContent=error.message}
 }
 
-let vault,person,timer,attempt=0
+let vault,person,timer,rejectPending,attempt=0
 const identityInfo=$('identityInfo')
 function clearInputs(){
   for(const id of ['credential','passphrase','localName'])$(id).value=''
 }
 export function lock(){
+  if($("intent").open)$("intent").close()
+  rejectPending?.()
+  rejectPending=null
   attempt++
   clearTimeout(timer)
   vault?.terminate()
@@ -63,6 +66,7 @@ function arm(){
 export function request(worker,data){
   return new Promise((resolve,reject)=>{
     const fail=()=>reject(Error('Operation refused. Check password, certificate, validity and file format.'))
+    rejectPending=fail
     worker.onerror=fail
     worker.onmessage=({data})=>data.error?fail():resolve(data)
     worker.postMessage(data)
@@ -98,3 +102,31 @@ $('createLocal').onclick=()=>loadIdentity(true)
 document.addEventListener('visibilitychange',()=>{if(document.hidden)lock()})
 window.addEventListener('pagehide',lock)
 lock()
+
+async function hash(bytes){
+  const result=await crypto.subtle.digest('SHA-256',bytes)
+  return Array.from(new Uint8Array(result),b=>b.toString(16).padStart(2,'0')).join('')
+}
+export async function prepare(session,stillCurrent){
+  if(!person)throw Error('Open Identity to unlock a signing identity for this tab.')
+  const ticket=attempt
+  const approval={sha256:await hash(session.bytes),fingerprint:person?.fingerprint,
+    appearance:'invisible',field:'Certified1'}
+  const valid=()=>ticket===attempt && stillCurrent() && !session.incomplete && !session.marks.length
+  if(!valid())throw Error('Revision changed. Review again.')
+  const dialog=$('intent')
+  $('binding').textContent=[session.name,session.doc.numPages+' pages',person.subjectCN,
+    'Identity unverified · '+person.atCheckTime,'Credential SHA-256 '+approval.fingerprint,
+    'Revision SHA-256 '+approval.sha256,'Field '+approval.field].join('\n')
+  const agreed=await new Promise(resolve=>{
+    $('approve').onclick=()=>{resolve(true);dialog.close()}
+    dialog.onclose=()=>{resolve(false);$('approve').onclick=null}
+    dialog.showModal()
+  })
+  if(!agreed || !valid())return
+  try{
+    const result=await request(vault,{operation:'sign',bytes:session.bytes,approval})
+    if(await hash(result.bytes)!==result.sha256 || !valid())throw Error('Signing interrupted. Original retained.')
+    return result
+  }finally{lock()}
+}

@@ -104,3 +104,6 @@ button:focus-visible,input:focus-visible{outline:3px solid #2c83cd;outline-offse
 #vault{margin:auto;max-height:92vh;max-width:min(92vw,490px);padding:22px}
 #vault input,#vault label,#identityInfo{display:block;width:100%;margin:6px 0 12px}
 #identityInfo{overflow-wrap:anywhere;white-space:pre-wrap}
+#intent{max-width:min(94vw,550px);margin:auto}
+#binding{white-space:pre-wrap;overflow-wrap:anywhere}
+header{flex-wrap:wrap}

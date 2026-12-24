@@ -104,3 +104,8 @@ ac951b8 [golden installed rerun](https://github.com/thanks-cohn/sign-all/actions
 0.7.0 b64e07c5d2718a536d6f2af2ddfe3ea967ec6e5679ec1d42949bf3409b1dcd20, 2716213 bytes. Node checks.mjs on proof.py output passed six cases. Component report downloads matched signed and unsigned fixture SHA256. No chain trust, revocation or timestamps claimed. Later revisions reported separately without permission classification. Only detached SHA-256 profiles. Coverage of ambiguous layouts pending external review.
 
 d015574 [CI](https://github.com/thanks-cohn/sign-all/actions/runs/51567023631) proof corrections passed. Gate 8 0.8.0 local e71d4e2a6323deaf971084578f499ca1bb783cb36c150af3f1df82c6bfe817fd 2719487 bytes. reader/campaign python proof.py passed P12 and encrypted PKCS#8 PEM, wrong-password and truncated-input pairs. Component unlock and manual lock passed. RSA 2048–4096, signing KeyUsage required. Local self-issued RSA 3072 session only. Lock on hide/pagehide/document switch or three-minute deadline. No hardware guarantee or secure browser erasure. Installed result pending.
+
+Gate 7 d015574 all four jobs passed, installed median open 407.5 ms over threshold, provisional. Gate 8 7470302 [run](https://github.com/thanks-cohn/sign-all/actions/runs/51567323951) build and proof passed, installed pending.
+
+## Gate 9 · provisional
+0.9.0 e8dd61a4c5b8532c225e28ba2c501da1258aece93f0ba8bc7b4ca2d943f488ac 2720937 bytes. Synthetic component sign/verify/retry passed after moving synchronous pyHanko out of Playwright's event loop. Exact output 24f43ae75045fc6692ec89e79245b18dd1d92b6fd8967a961177f0b88aa25ad7 passed pyHanko and pdfsig. Separate invisible detached signature transaction. Commit any visible mark first. PAdES B-B is a target only. No authentication claim.
