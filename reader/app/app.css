@@ -101,3 +101,6 @@ button:focus-visible,input:focus-visible{outline:3px solid #2c83cd;outline-offse
 #review{max-width:min(94vw,680px);margin:auto;padding:22px}
 #details{white-space:pre-wrap;overflow-wrap:anywhere;max-height:42vh;overflow:auto;font-size:14px}
 #verdict{font-weight:bold}
+#vault{margin:auto;max-height:92vh;max-width:min(92vw,490px);padding:22px}
+#vault input,#vault label,#identityInfo{display:block;width:100%;margin:6px 0 12px}
+#identityInfo{overflow-wrap:anywhere;white-space:pre-wrap}

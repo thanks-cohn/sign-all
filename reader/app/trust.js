@@ -41,3 +41,60 @@ export async function review(session){
     report.onclick=()=>download(new Blob([json],{type:'application/json'}),'verification.json')
   }catch(error){if(!controller.signal.aborted)verdict.textContent=error.message}
 }
+
+let vault,person,timer,attempt=0
+const identityInfo=$('identityInfo')
+function clearInputs(){
+  for(const id of ['credential','passphrase','localName'])$(id).value=''
+}
+export function lock(){
+  attempt++
+  clearTimeout(timer)
+  vault?.terminate()
+  vault=person=null
+  clearInputs()
+  $('identity').textContent='Identity'
+  identityInfo.textContent='Locked'
+}
+function arm(){
+  clearTimeout(timer)
+  timer=setTimeout(lock,180000)
+}
+export function request(worker,data){
+  return new Promise((resolve,reject)=>{
+    const fail=()=>reject(Error('Operation refused. Check password, certificate, validity and file format.'))
+    worker.onerror=fail
+    worker.onmessage=({data})=>data.error?fail():resolve(data)
+    worker.postMessage(data)
+  })
+}
+async function loadIdentity(generate){
+  const file=$('credential').files[0],password=$('passphrase').value,name=$('localName').value
+  lock()
+  const ticket=attempt
+  identityInfo.textContent='Inspecting…'
+  try{
+    if(!generate && (!file || file.size>1048576 || !password))throw Error('Select a protected file up to 1 MiB and enter its password.')
+    const bytes=generate?null:new Uint8Array(await file.arrayBuffer())
+    if(ticket!==attempt)return
+    vault=new Worker(new URL('./trust-worker.mjs',import.meta.url),{type:'module'})
+    timer=setTimeout(lock,30000)
+    const format=generate?'generate':/\.pem$/i.test(file.name)?'pem':'p12'
+    const info=await request(vault,{operation:'unlock',format,name,bytes,password})
+    if(ticket!==attempt)return
+    person=info
+    arm()
+    $('identity').textContent='Lock / Identity'
+    identityInfo.textContent='Unlocked • untrusted\n'+JSON.stringify(info,null,2)
+  }catch(error){
+    if(ticket===attempt){lock();identityInfo.textContent=error.message}
+  }
+}
+$('identity').onclick=()=>$('vault').showModal()
+$('vault').onclose=()=>{clearInputs();if(!person)lock()}
+$('lock').onclick=lock
+$('unlock').onclick=()=>loadIdentity(false)
+$('createLocal').onclick=()=>loadIdentity(true)
+document.addEventListener('visibilitychange',()=>{if(document.hidden)lock()})
+window.addEventListener('pagehide',lock)
+lock()

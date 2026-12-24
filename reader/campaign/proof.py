@@ -22,7 +22,8 @@ def identity(i):
           .sign(key,hashes.SHA256()))
     password=secrets.token_hex(24)
     pfx=pkcs12.serialize_key_and_certificates(b'fixture',key,cert,None,serialization.BestAvailableEncryption(password.encode()))
-    return dict(password=password,pfx=base64.b64encode(pfx).decode())
+    pem=cert.public_bytes(serialization.Encoding.PEM)+key.private_bytes(serialization.Encoding.PEM,serialization.PrivateFormat.PKCS8,serialization.BestAvailableEncryption(password.encode()))
+    return dict(pem=base64.b64encode(pem).decode(),password=password,pfx=base64.b64encode(pfx).decode())
 
 def check(path,count,expected=True):
     raw=path.read_bytes()
@@ -44,6 +45,7 @@ if __name__=='__main__':
     with tempfile.TemporaryDirectory() as tmp:
         out=Path(sys.argv[1] if len(sys.argv)>1 else tmp)
         out.mkdir(exist_ok=True)
+        subprocess.run(['node','credentials.mjs'],input=json.dumps([identity(3)]),text=True,check=True)
         subprocess.run(['node','proof.mjs',root/'fields.pdf',out],input=json.dumps([identity(1),identity(2)]),text=True,check=True)
         check(out/'1.pdf',1)
         check(out/'2.pdf',2)

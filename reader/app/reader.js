@@ -112,6 +112,7 @@ function thumbnails(session) {
 async function openFile(file,internal=false,dirty=false) {
   if(!internal && (busy || $('dialog[open]') || ((current?.dirty || current?.marks.length) && !confirm('Discard unsaved edits?'))))return
   if (!file) return
+  lock()
   const ticket = ++generation
   ++searchId
   render?.cancel()
@@ -327,5 +328,5 @@ action('forms',async s=>{
   dialog.showModal()
 })
 
-import {review} from './trust.js'
+import {review,lock} from './trust.js'
 $('#verify').onclick=()=>{if(current && !pending && !busy)review(current)}

@@ -1,6 +1,9 @@
+import {unlock} from './identity.mjs'
+let identity
 import {verify} from './verify.mjs'
 self.onmessage=async({data})=>{
   try{
+    if(data.operation==='unlock'){identity=await unlock(data);return self.postMessage(identity.info)}
     if(data.operation==='verify')return self.postMessage(await verify(data.bytes))
   }catch{}
   self.postMessage({error:'Could not inspect this file.'})

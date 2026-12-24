@@ -102,3 +102,5 @@ ac951b8 [golden installed rerun](https://github.com/thanks-cohn/sign-all/actions
 
 ## Gate 7 · read-only candidate
 0.7.0 b64e07c5d2718a536d6f2af2ddfe3ea967ec6e5679ec1d42949bf3409b1dcd20, 2716213 bytes. Node checks.mjs on proof.py output passed six cases. Component report downloads matched signed and unsigned fixture SHA256. No chain trust, revocation or timestamps claimed. Later revisions reported separately without permission classification. Only detached SHA-256 profiles. Coverage of ambiguous layouts pending external review.
+
+d015574 [CI](https://github.com/thanks-cohn/sign-all/actions/runs/51567023631) proof corrections passed. Gate 8 0.8.0 local e71d4e2a6323deaf971084578f499ca1bb783cb36c150af3f1df82c6bfe817fd 2719487 bytes. reader/campaign python proof.py passed P12 and encrypted PKCS#8 PEM, wrong-password and truncated-input pairs. Component unlock and manual lock passed. RSA 2048–4096, signing KeyUsage required. Local self-issued RSA 3072 session only. Lock on hide/pagehide/document switch or three-minute deadline. No hardware guarantee or secure browser erasure. Installed result pending.
