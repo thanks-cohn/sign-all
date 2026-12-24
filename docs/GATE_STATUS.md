@@ -131,3 +131,5 @@ Gate 10 6cc2b52 all four CI jobs passed. Gate 12 79f9ec0 [run](https://github.co
 Runtime frozen at 79f9ec0. Nine independent seeds with 112 mixed installed cycles each requested, 50 independent offline timestamp/CRL/date challenge sets and 50 synthetic credential pairs. See reader/endurance.py and campaign/volume.py. Component diagnostics are not counted.
 
 Preflight component tab switch retained Lock / Identity in headless Chromium. Explicitly focus the second tab and additionally lock an active worker on window blur. Supersede the proposed freeze with 0.13.0 SHA256 02f95d733453734e4b1f9786f5e7a26292911ed03b652f2e690bdf69081295cf (2722386 bytes). Repeat all checks against these bytes.
+
+2ba16da [matrix](https://github.com/thanks-cohn/sign-all/actions/runs/51568681439) failed the existing tab-lock assertion at reader/endurance.py:163, including seed 1229 cycle 5. Do not use 0.13.0. Add tab activation revocation and a same-origin lock-only signal on editor startup, no credentials transferred. Fresh matrix and same-path persistent profile checks requested on 0.13.1 de5fe982fba98fd4a0119615a6574fa46e15a47f9273fc1beeaf81e9b206e18f (2722632 bytes).

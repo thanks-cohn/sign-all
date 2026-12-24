@@ -160,3 +160,10 @@ export async function prepare(session,stillCurrent){
     return result
   }finally{lock()}
 }
+
+globalThis.chrome?.runtime?.onMessage?.addListener(message=>{
+  if(message?.type==='lock-identities' && vault)lock()
+})
+const tabFence=new BroadcastChannel('sign-all-lock')
+tabFence.onmessage=()=>{if(vault)lock()}
+tabFence.postMessage('lock')

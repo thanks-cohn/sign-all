@@ -209,6 +209,7 @@ if __name__=='__main__':
             start=time.monotonic()
             print(seed,i,kind,flush=True)
             cycle(p,kind,f'S{seed}N{i}')
+            assert sha(archive.read_bytes())==digest
             samples.append(dict(case=kind,ms=round(1000*(time.monotonic()-start)),heap=p.evaluate('performance.memory.usedJSHeapSize')))
             Path(f'../build/metrics-{seed}.json').write_text(json.dumps(dict(summary=summary(),cycles=samples)))
         print('RESULT',json.dumps(summary()),'stalls',p.evaluate('[stalls.length,Math.max(0,...stalls)]'))
