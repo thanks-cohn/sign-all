@@ -426,35 +426,36 @@ def exercise(p):
     assert len(p.workers)==1
     assert not p.evaluate('localStorage.length')
 
-with sync_playwright() as pw,tempfile.TemporaryDirectory() as profile:
-    hashes=lambda:[hashlib.sha256(p.read_bytes()).digest() for p in sorted(fixtures.glob('*.pdf'))]
-    before=hashes()
-    args=['--window-position=0,0','--window-size=1280,850','--host-resolver-rules=MAP * ~NOTFOUND']
-    if not component: args+=['--disable-extensions-except='+str(root),'--load-extension='+str(root)]
-    ctx=pw.chromium.launch_persistent_context(profile,executable_path='/usr/bin/chromium' if component else os.getenv("CHROME_PATH"),channel=None if component or os.getenv("CHROME_PATH") else "chromium",headless=component,offline=True,no_viewport=True,args=args,timeout=12000)
-    issues=[]
-    ctx.on('weberror',lambda e:issues.append(str(e.error)))
-    ctx.on('console',lambda m:issues.append(m.text[:150]) if m.type=='error' or any(token in m.text for token in ['fake worker','WebAssembly','Content Security Policy']) else None)
-    ctx.on('request',lambda r:issues.append(r.url) if '.wasm' in r.url else None)
-    ctx.on('console',lambda m:print(m.type,m.text[:240]) if m.type in ['error','warning'] else None)
-    ctx.on('request',lambda r:issues.append(r.url) if r.url.startswith(('http:','https:')) and not r.url.startswith('https://fixture.invalid/') else None)
-    original=ctx.pages[0]
-    if component:
-        def serve(route):
-            path=root/route.request.url.split('/',3)[3]
-            if not path.is_file(): return route.abort()
-            route.fulfill(path=path,content_type=mimetypes.guess_type(path)[0] or 'application/octet-stream',headers={'Content-Security-Policy':json.loads((root/'manifest.json').read_text())['content_security_policy']['extension_pages']})
-        ctx.route('https://fixture.invalid/**',serve)
-        p=original
-        p.goto('https://fixture.invalid/index.html')
-    else:
-        toolbar(original)
-        for _ in range(30):
-            if len(ctx.pages)>1: break
-            original.wait_for_timeout(100)
-        p=ctx.pages[-1]
-        p.wait_for_url('chrome-extension://*/index.html')
-        assert not original.is_closed()
-    exercise(p)
-    assert hashes()==before and not issues,issues
-    ctx.close()
+if __name__=='__main__':
+    with sync_playwright() as pw,tempfile.TemporaryDirectory() as profile:
+        hashes=lambda:[hashlib.sha256(p.read_bytes()).digest() for p in sorted(fixtures.glob('*.pdf'))]
+        before=hashes()
+        args=['--window-position=0,0','--window-size=1280,850','--host-resolver-rules=MAP * ~NOTFOUND']
+        if not component: args+=['--disable-extensions-except='+str(root),'--load-extension='+str(root)]
+        ctx=pw.chromium.launch_persistent_context(profile,executable_path='/usr/bin/chromium' if component else os.getenv("CHROME_PATH"),channel=None if component or os.getenv("CHROME_PATH") else "chromium",headless=component,offline=True,no_viewport=True,args=args,timeout=12000)
+        issues=[]
+        ctx.on('weberror',lambda e:issues.append(str(e.error)))
+        ctx.on('console',lambda m:issues.append(m.text[:150]) if m.type=='error' or any(token in m.text for token in ['fake worker','WebAssembly','Content Security Policy']) else None)
+        ctx.on('request',lambda r:issues.append(r.url) if '.wasm' in r.url else None)
+        ctx.on('console',lambda m:print(m.type,m.text[:240]) if m.type in ['error','warning'] else None)
+        ctx.on('request',lambda r:issues.append(r.url) if r.url.startswith(('http:','https:')) and not r.url.startswith('https://fixture.invalid/') else None)
+        original=ctx.pages[0]
+        if component:
+            def serve(route):
+                path=root/route.request.url.split('/',3)[3]
+                if not path.is_file(): return route.abort()
+                route.fulfill(path=path,content_type=mimetypes.guess_type(path)[0] or 'application/octet-stream',headers={'Content-Security-Policy':json.loads((root/'manifest.json').read_text())['content_security_policy']['extension_pages']})
+            ctx.route('https://fixture.invalid/**',serve)
+            p=original
+            p.goto('https://fixture.invalid/index.html')
+        else:
+            toolbar(original)
+            for _ in range(30):
+                if len(ctx.pages)>1: break
+                original.wait_for_timeout(100)
+            p=ctx.pages[-1]
+            p.wait_for_url('chrome-extension://*/index.html')
+            assert not original.is_closed()
+        exercise(p)
+        assert hashes()==before and not issues,issues
+        ctx.close()

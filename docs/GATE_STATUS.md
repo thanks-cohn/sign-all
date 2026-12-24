@@ -124,3 +124,10 @@ reader/campaign python interop.py passed four synthetic samples (four intact sig
 
 ## Gate 12 · offline evidence candidate
 0.12.0 e7535b5f287dab5c7878f243c2d3a6380b0cf15d26bfd244d2e9ae7526ca79bf 2722377 bytes. reader/campaign python policy.py passed controlled 2026-12-24 12:05 UTC independent issuer, fresh/revoked/stale/missing CRL, different root, expired and future dates, pyHanko synthetic RFC3161 and PKI.js path/imprint comparison. Explicit one-check DER issuer only. No institutional enrollment, OCSP, live requests, timestamp issuance in product, archival profile or Trusted Sign promotion. Identity remains unverified.
+
+Gate 10 6cc2b52 all four CI jobs passed. Gate 12 79f9ec0 [run](https://github.com/thanks-cohn/sign-all/actions/runs/51568236221) installed/crypto/interoperability and build passed.
+
+## Gate 13 · seeded matrix request
+Runtime frozen at 79f9ec0. Nine independent seeds with 112 mixed installed cycles each requested, 50 independent offline timestamp/CRL/date challenge sets and 50 synthetic credential pairs. See reader/endurance.py and campaign/volume.py. Component diagnostics are not counted.
+
+Preflight component tab switch retained Lock / Identity in headless Chromium. Explicitly focus the second tab and additionally lock an active worker on window blur. Supersede the proposed freeze with 0.13.0 SHA256 02f95d733453734e4b1f9786f5e7a26292911ed03b652f2e690bdf69081295cf (2722386 bytes). Repeat all checks against these bytes.

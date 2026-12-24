@@ -130,6 +130,7 @@ $('unlock').onclick=()=>loadIdentity(false)
 $('createLocal').onclick=()=>loadIdentity(true)
 document.addEventListener('visibilitychange',()=>{if(document.hidden)lock()})
 window.addEventListener('pagehide',lock)
+window.addEventListener('blur',()=>{if(vault)lock()})
 lock()
 
 async function hash(bytes){

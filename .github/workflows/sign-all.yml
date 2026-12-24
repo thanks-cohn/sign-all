@@ -113,6 +113,11 @@ jobs:
           python proof.py /tmp/independent
           node checks.mjs /tmp/independent
           python policy.py
+      - if: contains(github.event.head_commit.message, '[endurance]')
+        run: |
+          cd campaign
+          python volume.py
+          python policy.py 50
   installed:
     runs-on: ubuntu-latest
     timeout-minutes: 45
@@ -188,3 +193,60 @@ jobs:
           cd campaign
           npm ci --omit=optional --ignore-scripts
           python interop.py
+  endurance:
+    if: contains(github.event.head_commit.message, '[endurance]')
+    strategy:
+      fail-fast: false
+      matrix:
+        seed: [701, 809, 919, 1021, 1123, 1229, 1327, 1429, 1531]
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    defaults:
+      run:
+        working-directory: reader
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: npm ci --omit=optional --ignore-scripts
+      - run: cd campaign && npm ci --omit=optional --ignore-scripts && npm audit --omit=optional
+      - run: npm audit --omit=optional
+      - run: for f in app/*.js; do node --check "$f"; done
+      - run: python -m pip install reportlab==4.4.9 pyhanko==0.31.0 pymupdf==1.26.6 pillow==12.2.0 python-xlib==0.33 playwright==1.58.0
+      - uses: browser-actions/setup-chrome@v2
+        id: chrome
+        with:
+          chrome-version: stable
+      - run: sudo apt-get update && sudo apt-get install -y tesseract-ocr fonts-dejavu-core xvfb poppler-utils
+      - run: |
+          python fixtures.py
+          python build.py
+          sha256sum ../build/*.zip > ../build/SHA256SUMS
+          python build.py
+          sha256sum -c ../build/SHA256SUMS
+
+          node geometry.mjs
+      - run: |
+          export CHROME_PATH="${{ steps.chrome.outputs.chrome-path }}"
+          echo "::notice::$("$CHROME_PATH" --version)"
+          set -o pipefail
+          xvfb-run -a -s "-screen 0 1920x1080x24" python -u endurance.py ${{ matrix.seed }} 2>&1 | tee /tmp/result || {
+            echo "::error::$(tail -c 3000 /tmp/result | tr '\n' ' ')"
+            exit 1
+          }
+          echo "::notice::$(grep -E 'RESULT' /tmp/result | tr '\n' ' ') $(cat ../build/SHA256SUMS)"
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: Certified-metrics-${{ matrix.seed }}-${{ github.sha }}
+          retention-days: 60
+          path: |
+            build/metrics-*.json
+            build/SHA256SUMS
