@@ -112,6 +112,7 @@ jobs:
           npm ci --omit=optional --ignore-scripts
           python proof.py /tmp/independent
           node checks.mjs /tmp/independent
+          python policy.py
   installed:
     runs-on: ubuntu-latest
     timeout-minutes: 45

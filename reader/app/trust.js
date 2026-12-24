@@ -6,7 +6,7 @@ export function download(blob,name){
   link.click()
   setTimeout(()=>URL.revokeObjectURL(link.href),60000)
 }
-export async function inspect(bytes,signal){
+export async function inspect(bytes,signal,policy){
   const worker=new Worker(new URL('./trust-worker.mjs',import.meta.url),{type:'module'})
   let timeout
   try{
@@ -15,7 +15,7 @@ export async function inspect(bytes,signal){
       worker.onerror=()=>reject(Error('Verification unavailable.'))
       worker.onmessage=({data})=>data.error?reject(Error(data.error)):resolve(data)
       signal.addEventListener('abort',()=>reject(Error('Canceled.')),{once:true})
-      worker.postMessage({operation:'verify',bytes})
+      worker.postMessage({operation:'verify',bytes,policy})
     })
   }finally{clearTimeout(timeout);worker.terminate()}
 }
@@ -31,8 +31,35 @@ export async function review(session){
     report.onclick=null
   }
   dialog.showModal()
+  const clearPolicy=()=>{
+    report.hidden=true
+    report.onclick=null
+    details.textContent=''
+    verdict.textContent='Select Check to recalculate.'
+  }
+  $('rootCert').onchange=$('crl').onchange=clearPolicy
+  dialog.addEventListener('close',()=>{
+    $('rootCert').value=$('crl').value=''
+    $('compare').onclick=null
+  },{once:true})
+  $('compare').onclick=()=>run(true)
+  await run(false)
+  async function run(selected){
+  clearPolicy()
+  const inputs=['compare','rootCert','crl'].map($)
+  inputs.forEach(el=>el.disabled=true)
   try{
-    const result=await inspect(session.bytes,controller.signal)
+    const policy={}
+    if(selected){
+      for(const [id,prop] of [['rootCert','anchor'],['crl','crl']]){
+        const file=$(id).files[0]
+        if(!file && id==='crl')continue
+        if(!file || file.size>1048576)throw Error('Choose a DER issuer. Each file must be under 1 MiB.')
+        policy[prop]=new Uint8Array(await file.arrayBuffer())
+      }
+    }
+    verdict.textContent='Checking offline…'
+    const result=await inspect(session.bytes,controller.signal,policy)
     if(controller.signal.aborted)return
     verdict.textContent=result.verdict+' · No independent identity assurance'
     const json=JSON.stringify(result,null,2)
@@ -40,6 +67,8 @@ export async function review(session){
     report.hidden=false
     report.onclick=()=>download(new Blob([json],{type:'application/json'}),'verification.json')
   }catch(error){if(!controller.signal.aborted)verdict.textContent=error.message}
+  finally{inputs.forEach(el=>el.disabled=false)}
+  }
 }
 
 let vault,person,timer,rejectPending,attempt=0

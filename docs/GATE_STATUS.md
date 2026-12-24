@@ -119,3 +119,8 @@ Gate 9 e632bf9 all four jobs passed. Gate 10 6cc2b52 [run](https://github.com/th
 
 ## Gate 11 · unchanged Gate 10 runtime
 reader/campaign python interop.py passed four synthetic samples (four intact signature checks, two invalid per engine). Exact files and hashes in docs/trust-center/samples. Acrobat review pending. Separate independence of signer identity, time and integrity per ACROBAT.md.
+
+79a5eac Gate 11 [run](https://github.com/thanks-cohn/sign-all/actions/runs/51567941154) all five jobs passed. Open median 271 ms vs matching baseline 267.5. Earlier slow median also observed in version-only candidate. Keep performance investigation open.
+
+## Gate 12 · offline evidence candidate
+0.12.0 e7535b5f287dab5c7878f243c2d3a6380b0cf15d26bfd244d2e9ae7526ca79bf 2722377 bytes. reader/campaign python policy.py passed controlled 2026-12-24 12:05 UTC independent issuer, fresh/revoked/stale/missing CRL, different root, expired and future dates, pyHanko synthetic RFC3161 and PKI.js path/imprint comparison. Explicit one-check DER issuer only. No institutional enrollment, OCSP, live requests, timestamp issuance in product, archival profile or Trusted Sign promotion. Identity remains unverified.

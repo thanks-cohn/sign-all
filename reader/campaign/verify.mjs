@@ -1,3 +1,4 @@
+import {evidence} from './policy.mjs'
 import {PDF} from '@libpdf/core'
 import {ContentInfo,SignedData,Certificate} from 'pkijs'
 import {fromBER} from 'asn1js'
@@ -38,7 +39,7 @@ function rangeOf(field,bytes){
   return {a,b,end:b+c,contents:contents.bytes}
 }
 
-async function revision(bytes,field,at){
+async function revision(bytes,field,at,anchor,crl){
   const {a,b,end,contents}=rangeOf(field,bytes)
   const prefix=bytes.slice(0,end)
   const snapshot=await PDF.load(prefix)
@@ -67,17 +68,23 @@ async function revision(bytes,field,at){
   const valid=intact && await cms.verify({signer:0,data:data.buffer,checkChain:false})
   return {field:field.name,revisionBytes:end,revisionSHA256:await digest(prefix),
     bytesAdded:bytes.length-end,modifications:end===bytes.length?'none after revision':'later bytes, permissions not assessed',
-    signer:await describe(certs[0],at),contentDigest:intact?'matches':'mismatch',
+    evidence:await evidence(certs[0],signer,anchor,crl,at),signer:await describe(certs[0],at),contentDigest:intact?'matches':'mismatch',
     cms:valid?'verified':'failed',verdict:valid&&intact?'intact, untrusted':'invalid'}
 }
 
-export async function verify(bytes){
-  const now=new Date()
+export async function verify(bytes,policy={},now=new Date()){
   const report={engine:'LibPDF 0.5.4 / PKI.js 3.4.3',policy:'Offline integrity v1',anchors:'none',
     checked:now.toISOString(),sha256:await digest(bytes),size:bytes.length,verdict:'indeterminate',
     chain:'not validated',identity:'unverified',revocation:'unknown',timestamp:'not validated',
     limits:'Editable evidence. No legal or change-permission assessment. Reopen the original, click Verify and compare SHA-256 and revisions.',signatures:[]}
   try{
+    const anchor=policy.anchor?certificate(policy.anchor):null
+    if(anchor){
+      report.policy='User-selected direct issuer v1'
+      report.anchors=await digest(policy.anchor)
+      report.chain='see per-signature evidence, no institutional designation'
+      if(policy.crl)report.crlSHA256=await digest(policy.crl)
+    }
     required(bytes.length<=25*1024*1024)
     const pdf=await PDF.load(bytes)
     required(!pdf.isEncrypted)
@@ -86,7 +93,7 @@ export async function verify(bytes){
     report.unsignedFields=fields.length-signed.length
     const markers=new TextDecoder('latin1').decode(bytes).match(/\/ByteRange\b/g)||[]
     required(markers.length===signed.length && signed.length<=8)
-    for(const f of signed)report.signatures.push(await revision(bytes,f,now))
+    for(const f of signed)report.signatures.push(await revision(bytes,f,now,anchor,policy.crl))
     const results=report.signatures.sort((x,y)=>x.revisionBytes-y.revisionBytes)
     if(!results.length)report.verdict=fields.length?'unsigned fields':'no embedded signatures detected'
     else if(results.some(r=>r.verdict==='invalid'))report.verdict='invalid'
