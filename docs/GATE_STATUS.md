@@ -109,3 +109,8 @@ Gate 7 d015574 all four jobs passed, installed median open 407.5 ms over thresho
 
 ## Gate 9 · provisional
 0.9.0 e8dd61a4c5b8532c225e28ba2c501da1258aece93f0ba8bc7b4ca2d943f488ac 2720937 bytes. Synthetic component sign/verify/retry passed after moving synchronous pyHanko out of Playwright's event loop. Exact output 24f43ae75045fc6692ec89e79245b18dd1d92b6fd8967a961177f0b88aa25ad7 passed pyHanko and pdfsig. Separate invisible detached signature transaction. Commit any visible mark first. PAdES B-B is a target only. No authentication claim.
+
+7470302 all four jobs passed. Gate 9 e632bf9 [CI](https://github.com/thanks-cohn/sign-all/actions/runs/51567609583) build and proof passed, native pending.
+
+## Gate 10 · bounded co-signing candidate
+0.10.0 f4488e08cb9076b7701dacb1d7be606d3e138f58edcd83902bb9ffe7575bea14 2721146 bytes. Only append to an exact tab-prepared digest with a distinct signer, maximum four. No external signed mutations. Reject Lock, FieldMDP and seed restrictions. Local component downloads passed both independent validators, earlier prefix equality and field preservation. Signed output 989bcb8c4e39db75de142b424e510cdbe4fa1a7b9da717a883901e9c781c83c6. External policy semantics still unsupported.

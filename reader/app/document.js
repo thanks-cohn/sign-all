@@ -6,7 +6,7 @@ export async function writable(bytes) {
   if(pdf.isEncrypted || pdf.context.trailerInfo.Encrypt) throw Error('Encrypted document')
   for(const [,obj] of pdf.context.enumerateIndirectObjects()){
     if(!(obj instanceof PDFDict)) continue
-    if(['ByteRange','Perms','XFA','DocMDP','JavaScript','JS','OpenAction','AA','EmbeddedFiles'].some(k=>obj.has(key(k))) ||
+    if(['ByteRange','Perms','XFA','DocMDP','FieldMDP','Lock','SV','JavaScript','JS','OpenAction','AA','EmbeddedFiles'].some(k=>obj.has(key(k))) ||
        ['/Sig','/DocTimeStamp'].includes(String(obj.get(key('Type')))) ||
        String(obj.get(key('FT')))==='/Sig' && obj.has(key('V')))
       throw Error('Signed, restricted or interactive document')

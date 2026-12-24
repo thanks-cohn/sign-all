@@ -47,6 +47,7 @@ async function show(session, number, mode, hit) {
       current?.task.destroy()
       current = session
       $('#signedDownload').hidden=true
+      $('#secure').textContent='Secure Sign'
       $('#secure').hidden=!session.safe
       $("#verify").disabled=false
       pending = null
@@ -335,7 +336,7 @@ $('#verify').onclick=()=>{if(current && !pending && !busy)review(current)}
 
 $('#secure').onclick=async()=>{
   const s=current,ticket=generation
-  if(!s || busy || pending || !s.safe || s.incomplete)return
+  if(!s || busy || pending || (!s.safe && !s.prepared) || s.incomplete)return
   if(s.dirty || s.marks.length)return status('Save a copy first, then review the committed pages.')
   if(s.bytes.length>24000000 || s.doc.numPages>100)return status('Secure Sign supports up to 24 MB and 100 pages.')
   busy=true
@@ -355,6 +356,9 @@ $('#secure').onclick=async()=>{
     const file=new File([result.bytes],s.name.replace(/\.pdf$/i,'')+'-signed.pdf',{type:'application/pdf'})
     if(!await openFile(file,true))return
     current.prepared=result.sha256
+    current.signatureCount=result.count
+    $('#secure').textContent='Add signer'
+    $('#secure').hidden=result.count>=4
     $('#signedDownload').hidden=false
     status('Signed copy prepared • Verify before sharing')
   }catch(error){status(error.message)}

@@ -111,7 +111,7 @@ export async function prepare(session,stillCurrent){
   if(!person)throw Error('Open Identity to unlock a signing identity for this tab.')
   const ticket=attempt
   const approval={sha256:await hash(session.bytes),fingerprint:person?.fingerprint,
-    appearance:'invisible',field:'Certified1'}
+    appearance:'invisible',field:'Certified'+((session.signatureCount||0)+1),previous:session.prepared}
   const valid=()=>ticket===attempt && stillCurrent() && !session.incomplete && !session.marks.length
   if(!valid())throw Error('Revision changed. Review again.')
   const dialog=$('intent')
