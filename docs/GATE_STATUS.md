@@ -90,3 +90,6 @@ e48b3aa4cd0f5cf97d5f9318c88b4aacc2ca1b5e [installed CI](https://github.com/thank
 ## Permanent v0.6.0 handoff
 
 Use the [repository ZIP](../Sign-All-foundation-unpacked.zip) and [six permanent gate archives](../artifacts/gates/README.md) for downloads. Historical CI links above document qualification. All six locked builds reproduced the recorded hashes. The root ZIP matches the Gate 6 ZIP byte for byte. No extension code changed.
+
+## Campaign I · Gate 6.5 baseline request
+Clean start df56d343cf6a7cd9db1bf978baa9bf19890f4f4c descends from d4779714140b413591115e1dce481f7519cfa7fc. Golden source ac3f892564ad1ead9b1c0430fa703ffc2d66f883, qualified e48b3aa4cd0f5cf97d5f9318c88b4aacc2ca1b5e. All seven archive paths passed sha256sum -c. See prior TESTING, KNOWN_ISSUES and BASELINE for historical timings, limitations and six unrelated upstream failures. Native rerun pending. No campaign promotion.
