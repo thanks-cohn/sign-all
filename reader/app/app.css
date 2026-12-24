@@ -107,3 +107,10 @@ button:focus-visible,input:focus-visible{outline:3px solid #2c83cd;outline-offse
 #intent{max-width:min(94vw,550px);margin:auto}
 #binding{white-space:pre-wrap;overflow-wrap:anywhere}
 header{flex-wrap:wrap}
+
+#receipt{padding:6px 16px;background:white;overflow-wrap:anywhere}
+#receipt summary{cursor:pointer;color:#135f57}
+#review label{display:block;margin:10px 0}
+#review input{max-width:100%}
+:where(summary,select,textarea,[tabindex]):focus-visible{outline:3px solid #2c83cd;outline-offset:2px}
+@media(max-width:680px){header{font-size:13px}#name{min-width:90px}header button{padding:4px 7px}}

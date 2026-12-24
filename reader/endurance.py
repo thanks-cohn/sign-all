@@ -11,6 +11,7 @@ import fitz
 seed=int(sys.argv[1])
 rng=random.Random(seed)
 samples=[]
+clean_heap=[]
 issues=[]
 counts=Counter()
 sha=lambda data:hashlib.sha256(data).hexdigest()
@@ -74,6 +75,7 @@ def sign(p,label,raw,n):
     expect(p.locator('#edit')).to_be_hidden()
     expect(p.locator('#identity')).to_have_text('Identity')
     result=download(p,'#signedDownload')
+    assert p.locator('#staged').text_content()==sha(result)
     assert result.startswith(raw) and result==download(p,'#signedDownload')
     report(p,result,n,'intact signed ranges')
     pool.submit(check,PathForCheck(result),n).result()
@@ -197,7 +199,7 @@ def summary():
     times=sorted(x['ms'] for x in samples)
     heaps=[x['heap'] for x in samples]
     return dict(seed=seed,cycles=len(samples),sha256=digest,counts=dict(counts),p50=statistics.median(times),
-        p95=times[int(len(times)*.95)],heap=[min(heaps),max(heaps)],issues=issues)
+        p95=times[int(len(times)*.95)],heap=[min(heaps),max(heaps)],clean_heap=clean_heap,issues=issues)
 
 if __name__=='__main__':
     plan=['multi']*6+['single']*6+['structure']*6+['tabs']*6+['locked']*16+['recover']*12+['scan']*12+['read']*48
@@ -205,12 +207,19 @@ if __name__=='__main__':
     with sync_playwright() as pw,tempfile.TemporaryDirectory() as profile:
         ctx,p=launch(pw,profile,root)
         p.evaluate("""()=>{window.stalls=[];new PerformanceObserver(l=>stalls.push(...l.getEntries().map(e=>e.duration))).observe({type:'longtask'})}""")
+        cdp=ctx.new_cdp_session(p)
         for i,kind in enumerate(plan):
             start=time.monotonic()
             print(seed,i,kind,flush=True)
             cycle(p,kind,f'S{seed}N{i}')
             assert sha(archive.read_bytes())==digest
             samples.append(dict(case=kind,ms=round(1000*(time.monotonic()-start)),heap=p.evaluate('performance.memory.usedJSHeapSize')))
+            if (i+1)%16==0:
+                # Standardize the resident document outside timed cycles.
+                load(p,'1.pdf','cleanup'+str(i))
+                p.wait_for_timeout(200)
+                cdp.send('HeapProfiler.collectGarbage')
+                clean_heap.append(cdp.send('Runtime.getHeapUsage')['usedSize'])
             Path(f'../build/metrics-{seed}.json').write_text(json.dumps(dict(summary=summary(),cycles=samples)))
         print('RESULT',json.dumps(summary()),'stalls',p.evaluate('[stalls.length,Math.max(0,...stalls)]'))
         ctx.close()

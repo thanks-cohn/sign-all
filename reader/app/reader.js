@@ -47,6 +47,9 @@ async function show(session, number, mode, hit) {
       current?.task.destroy()
       current = session
       $('#signedDownload').hidden=true
+      $('#receipt').hidden=true
+      $('#receipt').open=false
+      $('#staged').textContent=''
       $('#secure').textContent='Secure Sign'
       $('#secure').hidden=!session.safe
       $("#verify").disabled=false
@@ -356,10 +359,13 @@ $('#secure').onclick=async()=>{
     const file=new File([result.bytes],s.name.replace(/\.pdf$/i,'')+'-signed.pdf',{type:'application/pdf'})
     if(!await openFile(file,true))return
     current.prepared=result.sha256
+    $('#staged').textContent=result.sha256
+    $('#receipt').hidden=false
     current.signatureCount=result.count
     $('#secure').textContent='Add signer'
     $('#secure').hidden=result.count>=4
     $('#signedDownload').hidden=false
+    $('#signedDownload').focus()
     status('Signed copy prepared • Verify before sharing')
   }catch(error){status(error.message)}
   finally{busy=false}

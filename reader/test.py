@@ -335,6 +335,7 @@ def exercise(p):
         event.value.save_as(path)
         with p.expect_download() as retry:p.click('#signedDownload')
         assert retry.value.path().read_bytes()==path.read_bytes()
+        assert p.locator('#staged').text_content()==hashlib.sha256(path.read_bytes()).hexdigest()
         p.click('#verify')
         expect(p.locator('#verdict')).to_contain_text('intact signed ranges')
         result=json.loads(p.inner_text('#details'))
@@ -421,6 +422,7 @@ def exercise(p):
             assert 'Sample page 2' in doc[1].get_text()
         expect(p.locator('.mark')).to_have_count(0)
         metrics['heap'].append(p.evaluate('performance.memory.usedJSHeapSize'))
+    print('Measured cycles',json.dumps(metrics))
     print('10 cycles min/median/max', {k:[min(v),statistics.median(v),max(v)] for k,v in metrics.items()})
     print('long tasks count/max',p.evaluate('[stalls.length,Math.max(0,...stalls)]'))
     assert len(p.workers)==1

@@ -26,6 +26,7 @@ export async function review(session){
   details.textContent=''
   report.hidden=true
   dialog.onclose=()=>{
+    $('verify').focus()
     controller.abort()
     details.textContent=''
     report.onclick=null

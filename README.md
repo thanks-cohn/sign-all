@@ -1,27 +1,33 @@
-# Sign-All for Chrome
+# Certified! Campaign I • provisional engineering branch
 
-This branch adapts PDFCraft and SignPDF into a local, offline Manifest V3 editor. Use **reader/** for the extension. The original PDFCraft project documentation follows below for reference.
+Use `certified-cryptographic-trust` only. This is an offline evaluation build for synthetic documents and disposable identities. **No public release, professional certification, notarization or independent identity assurance.** The original v0.6.0 reader and archives remain unchanged.
 
-**[Download Sign-All v0.6.0 for Chrome](https://raw.githubusercontent.com/thanks-cohn/sign-all/sign-all-extension/Sign-All-foundation-unpacked.zip)** · [SHA-256](Sign-All-foundation-unpacked.zip.sha256) · [All six builds and matching source](artifacts/gates/README.md) · [Gate history](docs/GATE_STATUS.md)
+[Trust Center](docs/trust-center/README.md) · [Gate evidence](docs/GATE_STATUS.md) · [Manual checks](docs/trust-center/ACCEPTANCE.md) · [Source decisions](docs/CRYPTO_EXTRACTION_INVENTORY.md)
 
-1. Download `Sign-All-foundation-unpacked.zip` and verify its SHA-256 against the linked checksum. Extract the ZIP once into a permanent folder. The folder should contain `manifest.json` at its top level.
-2. In `chrome://extensions`, enable Developer mode and select **Load unpacked**. Choose the folder containing manifest.json. Open Sign-All from Extensions. The original tab stays open.
-3. Choose a disposable PDF. Use the arrows, thumbnails or page number to navigate. Select text before highlighting. Drag new marks to position them and drag the lower right corner to resize. Signatures are visual only. Remembering a signature is optional and profile-wide.
-4. **Save a copy** writes a new browser download and commits pending marks. Verify Downloads before closing. Save or cancel marks before using Pages or Forms. Apply form values before saving. Split provides two download links.
-
-For a local build, use Node 24 and Python 3.12 from this checkout.
+Build on Linux x86-64 with Node 24, npm 11 and Python 3.12. The second locked install is required for the local cryptographic worker and Linux bundler.
 
 ```sh
 cd reader
 npm ci --omit=optional --ignore-scripts
+(cd campaign && npm ci --omit=optional --ignore-scripts)
 python build.py
 node geometry.mjs
+sha256sum ../build/Certified-*.zip
 ```
 
-The build writes the ZIP and extracted extension to `build/` at repository root. See [testing](docs/TESTING.md), [known limits](docs/KNOWN_ISSUES.md), [provenance](docs/UPSTREAM.md) and the [owner checklist](FIRST_EXTENSION_TEST_CHECKLIST.md). Modified work under AGPL-3.0. Preserve the corresponding source and notices.
+Load the extracted `build/sign-all` directory in Chrome Developer mode. To install from a CI archive, extract the outer archive and then the inner Certified ZIP. Compare the inner SHA-256 with the tested revision in the ledger. Open a PDF before unlocking any credential. Use Verify on the saved revision. See [the workflow](.github/workflows/sign-all.yml) for native and policy checks.
 
 ---
 
+## Historical v0.6.0 handoff
+
+This branch adapts PDFCraft and SignPDF into a local, offline Manifest V3 editor. Use **reader/** for the extension. The original PDFCraft project documentation follows below for reference.
+
+**[Download Sign-All v0.6.0 for Chrome](https://raw.githubusercontent.com/thanks-cohn/sign-all/d4779714140b413591115e1dce481f7519cfa7fc/Sign-All-foundation-unpacked.zip)** · [SHA-256](Sign-All-foundation-unpacked.zip.sha256) · [All six builds and matching source](artifacts/gates/README.md) · [Gate history](docs/GATE_STATUS.md)
+
+1. Download `Sign-All-foundation-unpacked.zip` and verify its SHA-256 against the linked checksum. Extract the ZIP once into a permanent folder. The folder should contain `manifest.json` at its top level.
+2. In `chrome://extensions`, enable Developer mode and select **Load unpacked**. Choose the folder containing manifest.json. Open Sign-All from Extensions. The original tab stays open.
+3. Choose a disposable PDF. Use the arrows, thumbnails or page number to navigate. Select text before highlighting. Drag new marks to position them and drag the lower right corner to resize. Signatures are visual only. Remembering a signature is optional and profile-wide.
 # PDFCraft
 
 <div align="center">

@@ -133,3 +133,8 @@ Runtime frozen at 79f9ec0. Nine independent seeds with 112 mixed installed cycle
 Preflight component tab switch retained Lock / Identity in headless Chromium. Explicitly focus the second tab and additionally lock an active worker on window blur. Supersede the proposed freeze with 0.13.0 SHA256 02f95d733453734e4b1f9786f5e7a26292911ed03b652f2e690bdf69081295cf (2722386 bytes). Repeat all checks against these bytes.
 
 2ba16da [matrix](https://github.com/thanks-cohn/sign-all/actions/runs/51568681439) failed the existing tab-lock assertion at reader/endurance.py:163, including seed 1229 cycle 5. Do not use 0.13.0. Add tab activation revocation and a same-origin lock-only signal on editor startup, no credentials transferred. Fresh matrix and same-path persistent profile checks requested on 0.13.1 de5fe982fba98fd4a0119615a6574fa46e15a47f9273fc1beeaf81e9b206e18f (2722632 bytes).
+
+9aa299c [run 51569051170](https://github.com/thanks-cohn/sign-all/actions/runs/51569051170) all 19 jobs passed, nine installed sessions of 112 cycles, 25 synthetic profile upgrades and 50 restarts. Separate controlled proof and interoperability jobs passed. No institutional qualification. External audit pending.
+
+## Gate 14 · institutional evaluation
+0.14.0 71ef4ecbbfbf1d940e21233578b3d1ffbdcdbd3af7b91aa46cce24d275611836 2723013 bytes. About provenance, focus and visible staged checksum added. Two-signature component smoke independently verified. Local loopback responder.py passed 50 DER OCSP comparisons, 50 connection closures and consent refusal. Test harness only, no extension network support. See trust-center/TEXAS.md for dated professional gaps. Gate 15 must rerun full matrix on these bytes.
